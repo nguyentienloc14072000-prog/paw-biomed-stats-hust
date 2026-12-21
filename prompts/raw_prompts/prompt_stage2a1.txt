@@ -1,0 +1,1771 @@
+QUY TẮC THỰC THI BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào (tuyệt đối không chạy shell hay đọc file; mọi dữ liệu gốc và kết quả tính đã nhúng đầy đủ bên dưới).
+- Văn phong tiếng Việt học thuật tự nhiên, súc tích, chính xác chuẩn tạp chí Q1. TUYỆT ĐỐI KHÔNG viết văn phong AI sáo rỗng hay phóng đại. Mọi con số và DOI phải khớp 100% JSON/bảng bên dưới.
+- Tôn trọng định vị đề tài: **Kiểm soát mầm bệnh y sinh & an toàn vi sinh thực phẩm (*E. coli*, *Salmonella*, *S. aureus*) bằng nước hoạt hóa plasma (PAW)**, gắn đúng các khái niệm PICO/PECO, FAIR, MAR/MNAR, Power/MDES của Sổ tay học phần *Phương pháp Thống kê và Nền tảng Khoa học Dữ liệu Y sinh*.
+- Thông tin tác giả dùng placeholder sạch: `<Họ và tên sinh viên>` | `<MSSV>` | `<Giảng viên hướng dẫn: ...>`.
+
+Hãy viết đầy đủ nội dung cho **5 biểu mẫu đầu tiên** trong `docs/`, ngăn cách rạch ròi từng file bằng đúng dòng đánh dấu `=== FILE: <path> ===` ở đầu mỗi file:
+1. `=== FILE: docs/01_CLINICAL_QUESTION_TEMPLATE.md ===`
+   Gồm đủ các mục của Sổ tay: Bối cảnh (Background), Các bên liên quan (Stakeholders), Khung cấu trúc PICO/PECO (Quần thể/Nền mẫu P, Phơi nhiễm/Can thiệp I/E, Nhóm đối chứng C, Biến kết cục O), Giả thuyết nghiên cứu H0 & Ha cho cả 3 mục tiêu (MT1–MT3), Tác động kỳ vọng.
+2. `=== FILE: docs/02_DATA_AUDIT_TEMPLATE.md ===`
+   Gồm đủ các mục của Sổ tay: Danh mục dữ liệu (`paw_master_dataset.csv`, `paw_study_level.csv`, `papers_catalog.csv`, `data/raw/raw_metadata.json`), Nguồn gốc & Cấp phép (OpenAlex Open Access / CC-BY, hoàn toàn dữ liệu đã xuất bản), Đánh giá tuân thủ chuẩn FAIR (4 trụ cột Findable, Accessible, Interoperable, Reusable — nêu trung thực điểm đạt và giới hạn của bản tổng hợp thứ cấp), Kiểm toán chất lượng & Dữ liệu khuyết (liệt kê đầy đủ biến khuyết ở 43 cột & 14 cột + kết quả kiểm định Fisher/Mann-Whitney MAR vs MNAR cho `ph` và `activation_time_min` + lưu ý 3/3 bài động vật thiếu `ph`), Kiểm toán ngoại lai IQR (`P33`, `P02`, `P11`, `P04`, `P21`) & Nhật ký làm sạch lỗi in gốc (`P02` 8 ô da trơn trùng, `P08` H2O2 mô phỏng & 20 phút, `P23` mâu thuẫn pH nội bộ, không mã hóa `'ND' = 0`).
+3. `=== FILE: docs/03_LITERATURE_REVIEW_TEMPLATE.md ===`
+   Gồm đủ các mục của Sổ tay: Chiến lược tìm kiếm (2 đợt OpenAlex Open Access 26 + 14 = 40 PDF kèm từ khóa Boolean), Kiểm soát sử dụng AI & Xác minh thủ công 100% PDF (nêu rõ tóm tắt lý do loại 15 bài & tách nền 3 bài P03, P13, P23), và **Ma trận bằng chứng ĐẦY ĐỦ CẢ 22 NGHIÊN CỨU ĐỘC LẬP (`in_study22 == YES`)** kèm `paper_id`, Tác giả/Năm, DOI chính xác 100% từ danh mục dưới, Thiết kế/Nền mẫu, Vi sinh vật, Kết quả chính (`primary_log_reduction`), và Hạn chế từng bài.
+4. `=== FILE: docs/04_REPRODUCIBILITY_PLAN_TEMPLATE.md ===`
+   Gồm đủ các mục của Sổ tay: Quản lý kho lưu trữ 7 thư mục & quy trình GitHub (nhánh, Issues, Kanban, PR, Release `v1.0.0`), Môi trường Python 3.12 (`requirements.txt`) & `RANDOM_SEED = 42`, Dẫn chiếu `data/DATA_DICTIONARY.md`, Quy trình thực thi tái lập từng bước (`scripts/run_statistical_analysis.py` -> `scripts/run_extended_biomed_stats.py` -> 3 notebooks `01..03`).
+5. `=== FILE: docs/05_STATISTICAL_ANALYSIS_PLAN.md ===`
+   Gồm đủ các mục của Sổ tay: Định nghĩa biến số (Outcomes Y, Predictors X, Confounders, Within-study), Phương pháp kiểm định 2 tầng & Giả định kèm theo (Shapiro-Wilk, Levene, Welch t, Mann-Whitney, Fisher, Kruskal-Wallis, Log-Rank, Tobit MLE kiểm duyệt phải LOD, OLS HC3 + VIF), Tính toán Cỡ mẫu & Lực kiểm định (Power `94,70%` Welch / `96,28%` gộp / `93,61%` MC Fisher, MDES `d = 1,393`, và phân tích thẳng thắn bậc tự do / lực Wald tại `N = 16` Tobit cho `pH` `14,3%` và `contact_time` `29,8%`), và Các phân tích thay thế / độ nhạy định trước (6 kịch bản Phụ lục A + độ nhạy biên `P14 = 3,00` + 16 vòng LOSO).
+
+--- DANH MỤC 40 BÀI BÁO ĐÃ KIỂM TOÁN (`papers_catalog.csv`) ---
+paper_id | first_author | year | journal | doi | microbes | initial_status | codex_audit_status | in_study22 | title
+P01 | Shen | 2016 | Scientific Reports | https://doi.org/10.1038/srep28505 | E. coli; S. aureus; P. aeruginosa; B. subtilis/cereus; Biofilm; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Bactericidal Effects against S. aureus and Physicochemical Properties of Plasma Activated Water stor
+P02 | Royintarat | 2020 | Scientific Reports | https://doi.org/10.1038/s41598-020-58199-w | E. coli; S. aureus; L. monocytogenes; Salmonella; Virus/Phage | CANDIDATE_KEEP | KEEP | YES | Chemical-free and synergistic interaction of ultrasound combined with plasma-activated water (PAW) t
+P03 | Xu | 2020 | Microorganisms | https://doi.org/10.3390/microorganisms8071091 | E. coli; S. aureus; Salmonella; P. aeruginosa; Fungi/Yeast | CANDIDATE_DROP | KEEP | NO | Effects of Plasma-Activated Water on Skin Wound Healing in Mice
+P04 | Wang | 2024 | Water Research | https://doi.org/10.1016/j.watres.2024.122541 | E. coli; S. aureus; L. monocytogenes; Biofilm; Virus/Phage | CANDIDATE_KEEP | KEEP | YES | Off-site production of plasma-activated water for efficient disinfection: The crucial role of high v
+P05 | Lin | 2019 | Foods | https://doi.org/10.3390/foods8100520 | E. coli; S. aureus; L. monocytogenes; Salmonella; Biofilm | CANDIDATE_KEEP | KEEP | YES | The Optimization of Plasma-Activated Water Treatments to Inactivate Salmonella Enteritidis (ATCC 130
+P06 | Vaka | 2019 | Foods | https://doi.org/10.3390/foods8120692 | E. coli; S. aureus; L. monocytogenes; Salmonella; B. subtilis/cereus; Virus/Phage | CANDIDATE_KEEP | KEEP | YES | Towards the Next-Generation Disinfectant: Composition, Storability and Preservation Potential of Pla
+P07 | Prez | 2019 | PLoS ONE | https://doi.org/10.1371/journal.pone.0217788 | S. aureus; Virus/Phage; Fungi/Yeast | CANDIDATE_KEEP | DROP | NO | Plasma activated water as resistance inducer against bacterial leaf spot of tomato
+P08 | Rotondo | 2025 | Scientific Reports | https://doi.org/10.1038/s41598-025-88369-7 | E. coli; L. monocytogenes; B. subtilis/cereus; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Physicochemical properties of plasma-activated water and associated antimicrobial activity against f
+P09 | imekov | 2020 | Water | https://doi.org/10.3390/w12092357 | S. aureus | CANDIDATE_DROP | DROP | NO | Influence of Plasma-Activated Water on Physical and Physical–Chemical Soil Properties
+P10 | Lin | 2020 | Foods | https://doi.org/10.3390/foods9101491 | E. coli; S. aureus; L. monocytogenes; Salmonella; B. subtilis/cereus; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | The Antibacterial Efficacy and Mechanism of Plasma-Activated Water Against Salmonella Enteritidis (A
+P11 | Mentheour | 2022 | Frontiers in Physics | https://doi.org/10.3389/fphy.2022.895813 | E. coli; S. aureus | CANDIDATE_KEEP | KEEP | YES | Coupled Antibacterial Effects of Plasma-Activated Water and Pulsed Electric Field
+P12 | Jireov | 2022 | Plants | https://doi.org/10.3390/plants11111471 | E. coli; Fungi/Yeast | CANDIDATE_DROP | DROP | NO | Comparison of the Effect of Plasma-Activated Water and Artificially Prepared Plasma-Activated Water 
+P13 | Terebun | 2021 | Applied Sciences | https://doi.org/10.3390/app11136164 | E. coli; Fungi/Yeast | CANDIDATE_DROP | KEEP | NO | Influence of Plasma Activated Water Generated in a Gliding Arc Discharge Reactor on Germination of B
+P14 | Lee | 2022 | Scientific Reports | https://doi.org/10.1038/s41598-022-10009-1 | E. coli; S. aureus; Salmonella; P. aeruginosa; B. subtilis/cereus; Biofilm; Virus/Phage | CANDIDATE_KEEP | KEEP | YES | Antimicrobial effects of microwave plasma-activated water with skin protective effect for novel disi
+P15 | Miranda | 2023 | Water | https://doi.org/10.3390/w15234045 | E. coli; S. aureus; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Physicochemical Characteristics and Antimicrobial Efficacy of Plasma-Activated Water Produced by an 
+P16 | Charoux | 2020 | Scientific Reports | https://doi.org/10.1038/s41598-020-74504-z | E. coli; S. aureus; L. monocytogenes; Salmonella; P. aeruginosa; Biofilm; Fungi/Yeast | CANDIDATE_KEEP | DROP | NO | Antimicrobial effects of airborne acoustic ultrasound and plasma activated water from cold and therm
+P17 | Zhou | 2019 | Applied Microbiology and Biotechnology | https://doi.org/10.1007/s00253-019-10106-8 | B. subtilis/cereus; Virus/Phage | CANDIDATE_DROP | DROP | NO | Preparation of the inactivated Newcastle disease vaccine by plasma activated water and evaluation of
+P18 | Dysjaland | 2022 | Molecules | https://doi.org/10.3390/molecules27238356 | E. coli; S. aureus | CANDIDATE_KEEP | DROP | NO | Mechanical, Barrier, Antioxidant and Antimicrobial Properties of Alginate Films: Effect of Seaweed P
+P19 | Wang | 2021 | Biophysica | https://doi.org/10.3390/biophysica1030022 | S. aureus; P. aeruginosa | CANDIDATE_DROP | DROP | NO | Plasma-Activated Water Promotes Wound Healing by Regulating Inflammatory Responses
+P20 | Tsoukou | 2021 | Applied Sciences | https://doi.org/10.3390/app11031178 | E. coli; S. aureus; L. monocytogenes; Virus/Phage; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Distinct Chemistries Define the Diverse Biological Effects of Plasma Activated Water Generated with 
+P21 | Simon | 2021 | Plasma Chemistry and Plasma Processing | https://doi.org/10.1007/s11090-021-10221-3 | E. coli; S. aureus; Biofilm; Virus/Phage; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Influence of Potable Water Origin on the Physicochemical and Antimicrobial Properties of Plasma Acti
+P22 | Rathore | 2023 | Plasma Chemistry and Plasma Processing | https://doi.org/10.1007/s11090-023-10356-5 | L. monocytogenes; Virus/Phage; Fungi/Yeast | CANDIDATE_KEEP | DROP | NO | Enhancement of Shelf Life of Citrus Limon L. (Lemon) Using Plasma Activated Water
+P23 | Ki | 2020 | Applied Sciences | https://doi.org/10.3390/app10186378 | E. coli; Salmonella; B. subtilis/cereus; Fungi/Yeast | CANDIDATE_DROP | KEEP | NO | Influence of Nonthermal Atmospheric Plasma-Activated Water on the Structural, Optical, and Biologica
+P24 | Zhai | 2019 | Applied Sciences | https://doi.org/10.3390/app9204223 | E. coli; S. aureus; B. subtilis/cereus; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Effect of Plasma-Activated Water on the Microbial Decontamination and Food Quality of Thin Sheets of
+P25 | Sharmin | 2021 | Nanomaterials | https://doi.org/10.3390/nano11092306 | E. coli; S. aureus; B. subtilis/cereus; Fungi/Yeast | CANDIDATE_KEEP | DROP | NO | Synthesis of Sodium Alginate–Silver Nanocomposites Using Plasma Activated Water and Cold Atmospheric
+P26 | Yao | 2023 | Foods | https://doi.org/10.3390/foods12132490 | S. aureus; B. subtilis/cereus; Virus/Phage; Fungi/Yeast | CANDIDATE_KEEP | KEEP | YES | Inhibition of Fungal Growth and Aflatoxin B1 Synthesis in Aspergillus flavus by Plasma-Activated Wat
+P27 | Joe | 2026 | Food Engineering Progress | https://doi.org/10.13050/foodengprog.260008 | radish, sprouts | CANDIDATE_KEEP | KEEP | YES | Effects of the integrated treatment of plasma-activated water and ultrasound on the microbial inacti
+P28 | Bakla | 2025 | International Journal of Innovative Approaches in Agricultural Research | https://doi.org/10.29329/ijiaar.2025.1321.1 | strawberry, strawberries | CANDIDATE_KEEP | KEEP | YES | Effect of Plasma Activated Water on Microbiological Quality and Shelf-life of Strawberries
+P29 | Yoon | 2026 | Food Engineering Progress | https://doi.org/10.13050/foodengprog.260009 | sprouts | CANDIDATE_KEEP | KEEP | YES | Microbial decontamination of mung bean sprouts by washing with plasma-activated water produced using
+P30 | Evran | 2024 | Food and Bioprocess Technology | https://doi.org/10.1007/s11947-024-03355-7 | lettuce, produce | CANDIDATE_KEEP | KEEP | YES | Effect of Sequential Treatment of Plasma Activated Water and Bacteriophage on Decontamination of Sal
+P31 | Locatelli | 2025 | Agronomy | https://doi.org/10.3390/agronomy15010209 | lettuce, tomato, vegetable, cabbage | DROP | DROP | NO | Non-Thermal Plasma-Activated Water Enhances Nursery Production of Vegetables: A Species-Specific Stu
+P32 | Vichiansan | 2023 | Food and Bioprocess Technology | https://doi.org/10.1007/s11947-023-03282-z | shrimp | DROP | DROP | NO | Effect of Plasma-Activated Water (PAW) on the Shelf Lives of Whiteleg Shrimp (Litopenaeus vannamei) 
+P33 | Du | 2024 | Coatings | https://doi.org/10.3390/coatings14101306 | fillet | CANDIDATE_KEEP | KEEP | YES | Plasma-Activated Water Combined with Chitosan–Oregano Essential Oil Coating to Prolong the Shelf Lif
+P34 | Hu | 2025 | Foods | https://doi.org/10.3390/foods14132216 | strawberry, strawberries | DROP | DROP | NO | Antimicrobial Effects of Tannic Acid Combined with Plasma-Activated Water and Their Application in S
+P35 | Phanumong | 2022 | The Journal of King Mongkut s University of Technology North Bangkok | https://doi.org/10.14416/j.kmutnb.2022.09.003 | shrimp | CANDIDATE_KEEP | KEEP | YES | Optimization for Growth Inhibition of Microbial in Vannamei White Shrimp by Plasma Activated Water
+P36 | GroePeclum | 2023 | Foods | https://doi.org/10.3390/foods12051113 | chicken, meat | DROP | DROP | NO | Using TRIS-Buffered Plasma-Activated Water to Reduce Pathogenic Microorganisms on Poultry Carcasses 
+P37 | Dhungana | 2025 | Amrit Research Journal | https://doi.org/10.3126/arj.v6i1.87533 | strawberry, strawberries | CANDIDATE_KEEP | KEEP | YES | Effectiveness of Plasma Activated Water Generated by AC Gliding Arc Discharge for Bacterial Inactiva
+P38 | Aihaiti | 2023 | Foods | https://doi.org/10.3390/foods12122285 | fresh-cut, produce | CANDIDATE_KEEP | KEEP | YES | Processing of Fresh-Cut Potato Using Plasma-Activated Water Prepared by Decreasing Discharge Frequen
+P39 | Savi | 2024 | Journal of Pest Science | https://doi.org/10.1007/s10340-024-01791-0 | tomato, seed | DROP | DROP | NO | Indirect effects of plasma-activated water irrigation on Tetranychus urticae populations
+P40 | Moonsub | 2024 | Processes | https://doi.org/10.3390/pr12030567 | chicken, meat | DROP | DROP | NO | Synergistic Effect of Plasma-Activated Water with Micro/Nanobubbles, Ultraviolet Photolysis, and Ult
+
+--- DỮ LIỆU CẤP BÀI (`paw_study_level.csv`) ---
+﻿study_id,is_preprint,matrix_stratum,matrix_binary,paw_mode,control_type,censor_flag,primary_log_reduction,p02_all36_mean,effective_3log,ph,activation_time_min,contact_time_min,selection_note
+P01,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_untreated,approx,5.0,,1,2.3,20.0,20.0,"Fresh PAW (20 min act, 20 min contact), S. aureus"
+P02,0,Food_animal_protein,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,0.1789,0.2447,0,,6.5,45.0,Mean of 9 clean L9 muscle E. coli PAW cells (chicken meat)
+P04,1,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_untreated,approx,6.0,,1,,3.0,3.0,"Off-site fresh PAW (3 min act, 3 min contact), E. coli [arXiv preprint]"
+P05,0,Food_eggshell_insitu,Planktonic_or_Insitu,in_situ_washing,vs_water_control,exact,3.63,,1,3.13,20.0,1.0,On-site eggshell PAW washing 60s (vs sterile water 60s = 3.63 log)
+P06,0,Food_produce_plant,Solid_Food_Offsite,off_site_stored,vs_untreated,approx,1.0,,0,2.4,20.0,4.0,Off-site PAW rinse on baby spinach (~1.0 log)
+P08,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,exact,5.1,,1,3.3,1.0,20.0,"Surface DBD PAW 1 min act / 20 min contact (p.16), X. campestris (5.1 log vs water)"
+P10,0,Food_eggshell_insitu,Planktonic_or_Insitu,in_situ_washing,vs_water_control,exact,3.7,,1,3.2,20.0,1.0,2-jet on-site eggshell PAW 60s 1000 mL 6 slm (vs sterile water = 3.70 log)
+P11,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,exact,0.8,,0,3.5,,10.0,"Open-air TS-ES pure PAW 10 min contact, E. coli (0.8 log vs water)"
+P14,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_pbs_control,approx,3.0,,1,2.45,180.0,5.0,Microwave PAW 5 min contact across 5 bacterial strains (3.0 log vs PBS)
+P15,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_untreated,right_censored,4.0,,1,2.05,10.0,10.0,"Coaxial DBD optimal PAW 10 min, E. coli (99.99% right-censored >=4.0 log)"
+P20,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,approx,4.0,,1,,15.0,15.0,"Glow discharge PAW 15 min act / 15 min contact, E. coli (~4.0 log vs water)"
+P21,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,right_censored,6.0,,1,2.8,20.0,60.0,"Surface DBD UK potable water 20 min, E. coli & S. aureus (>6.0 log right-censored vs filtered water)"
+P24,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_untreated,approx,1.26,,0,,1.5,30.0,Off-site PAW90 30 min on thin bean curd sheets (1.26 log CFU/g vs untreated)
+P26,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,exact,3.22,,1,2.8,2.0,60.0,"Fresh CAP jet PAW 2 min act / 60 min contact, A. flavus spores (3.22 log vs water)"
+P27,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,1.2,,0,2.15,60.0,10.0,Off-site DBD PAW 10 min on radish sprouts (1.20 log net vs DW)
+P28,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control_unreported_baseline,exact,3.13,,1,2.32,,15.0,Authors' p.12 optimal 15 min GAD PAW1 on E. coli strawberries vs matched sterile water p.5 (3.13 log)
+P29,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_untreated,exact,1.6,,0,2.6,30.0,30.0,Off-site pilot DBD PAW 30 min on mung bean sprouts (1.60 log CFU/g)
+P30,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,3.46,,1,2.8,,10.0,"Off-site plasma-jet PAW 10 min on lettuce, S. Typhimurium (3.46 log; p.5 SDW 0-reduction self-control)"
+P33,0,Food_animal_protein,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,-0.01,,0,,2.0,8.0,"Off-site PAW120 8 min on carp fillets, Day 0 TVC (-0.01 log CFU/g vs SDW)"
+P35,0,Food_animal_protein,Solid_Food_Offsite,off_site_fresh,vs_untreated,exact,2.49,,0,,120.0,10.0,Off-site Ar/O2 jet PAW 10 min on whiteleg shrimp (2.49 log CFU/g vs initial untreated control p.2/p.8)
+P37,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,1.51,,0,4.06,10.0,2.0,Off-site AC-GAD PAW 2 min on strawberries (1.510 log10 vs DW)
+P38,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_untreated,exact,0.84,,0,2.64,10.0,2.0,Off-site 200 Hz DBD PAW 2 min on fresh-cut potato (0.84 log CFU/g)
+
+
+--- KẾT QUẢ THỐNG KÊ ĐÃ TÍNH BẰNG PYTHON (PHẦN 1) ---
+{
+  "metadata": {
+    "seed": 42,
+    "B": 10000,
+    "ci_level": 0.95,
+    "threshold_log10": 3.0,
+    "dimensions": {
+      "master": [
+        120,
+        43
+      ],
+      "study": [
+        22,
+        14
+      ],
+      "catalog": [
+        40,
+        26
+      ]
+    },
+    "censor_counts": {
+      "exact": 14,
+      "approx": 6,
+      "right_censored": 2
+    },
+    "eligible_conditions": 117,
+    "excluded_from_cross_study": [
+      "P01_D1_M80",
+      "P01_D1_25C",
+      "P26_STORED_1H"
+    ],
+    "group_order": [
+      "Planktonic_or_Insitu",
+      "Solid_Food_Offsite"
+    ],
+    "predictors": [
+      "ph",
+      "contact_time_min",
+      "is_solid_offsite"
+    ],
+    "software": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2"
+    },
+    "input_sha256": {
+      "paw_master_dataset.csv": "3f03d7aeb90587332c021b2dfc41a2730cbfa5f3e7099eb906070b5e686153e0",
+      "paw_study_level.csv": "59d5d448da78a1e87d04187a6e4d4c6066058eb845f943411a5ac53eaa7236ab",
+      "papers_catalog.csv": "90e36dd0d4a4b4a8a5a05e655d3554872a228557769c10a6169fee29492712bd",
+      "stats_results.json": "90edc25e094c15adcbdab6af705f669d00cfdc089d4f1cd824bf9898c0a5841b"
+    },
+    "bootstrap": "Study percentile intervals. Stratify group contrasts by matrix, AUROC by outcome. Refit regressions on complete study rows. RNG restarted at seed per analysis."
+  },
+  "missingness_study": {
+    "study_id": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "is_preprint": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "matrix_stratum": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "matrix_binary": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "paw_mode": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "control_type": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "censor_flag": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "primary_log_reduction": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "p02_all36_mean": {
+      "n_missing": 21,
+      "percent": 95.45454545454545
+    },
+    "effective_3log": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "ph": {
+      "n_missing": 6,
+      "percent": 27.272727272727273
+    },
+    "activation_time_min": {
+      "n_missing": 3,
+      "percent": 13.636363636363637
+    },
+    "contact_time_min": {
+      "n_missing": 0,
+      "percent": 0.0
+    },
+    "selection_note": {
+      "n_missing": 0,
+      "percent": 0.0
+    }
+  },
+  "missingness_master_nonzero": {
+    "log_red_vs_water": {
+      "n_missing": 23,
+      "percent": 19.166666666666668
+    },
+    "log_red_vs_unwashed": {
+      "n_missing": 66,
+      "percent": 55.0
+    },
+    "sd": {
+      "n_missing": 40,
+      "percent": 33.333333333333336
+    },
+    "n_rep": {
+      "n_missing": 25,
+      "percent": 20.833333333333332
+    },
+    "activation_time_min": {
+      "n_missing": 11,
+      "percent": 9.166666666666666
+    },
+    "contact_time_min": {
+      "n_missing": 8,
+      "percent": 6.666666666666667
+    },
+    "storage_hours": {
+      "n_missing": 1,
+      "percent": 0.8333333333333334
+    },
+    "temp_c": {
+      "n_missing": 79,
+      "percent": 65.83333333333333
+    },
+    "thickness_mm": {
+      "n_missing": 84,
+      "percent": 70.0
+    },
+    "water_volume_ml": {
+      "n_missing": 37,
+      "percent": 30.833333333333332
+    },
+    "flow_rate_slm": {
+      "n_missing": 47,
+      "percent": 39.166666666666664
+    },
+    "jets": {
+      "n_missing": 93,
+      "percent": 77.5
+    },
+    "power_w": {
+      "n_missing": 75,
+      "percent": 62.5
+    },
+    "ph": {
+      "n_missing": 48,
+      "percent": 40.0
+    },
+    "orp_mv": {
+      "n_missing": 54,
+      "percent": 45.0
+    },
+    "ec_us_cm": {
+      "n_missing": 61,
+      "percent": 50.833333333333336
+    },
+    "h2o2_mg_l": {
+      "n_missing": 83,
+      "percent": 69.16666666666667
+    },
+    "no2_mg_l": {
+      "n_missing": 81,
+      "percent": 67.5
+    },
+    "no3_mg_l": {
+      "n_missing": 83,
+      "percent": 69.16666666666667
+    },
+    "o3_mg_l": {
+      "n_missing": 103,
+      "percent": 85.83333333333333
+    },
+    "missing_reason": {
+      "n_missing": 18,
+      "percent": 15.0
+    }
+  },
+  "missingness_tests": {
+    "all_lower_bounds": {
+      "ph": {
+        "n": 22,
+        "missing_ids": [
+          "P02",
+          "P04",
+          "P20",
+          "P24",
+          "P33",
+          "P35"
+        ],
+        "rows": [
+          "Planktonic_or_Insitu",
+          "Solid_Food_Offsite"
+        ],
+        "columns": [
+          "missing",
+          "reported"
+        ],
+        "counts": [
+          [
+            2,
+            9
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "odds_ratio_missing": 0.3888888888888889,
+        "fisher_p": 0.6351172047766476,
+        "median_missing": 1.875,
+        "median_reported": 3.175,
+        "mann_whitney_U_missing": 38.0,
+        "mann_whitney_p_scipy_auto": 0.48346211677846407,
+        "permutations": 74613,
+        "mann_whitney_p_exact_permutation": 0.4820205594199402,
+        "interpretation": "Kiểm tra liên hệ với các biến quan sát. MAR và MNAR không định danh được."
+      },
+      "activation_time_min": {
+        "n": 22,
+        "missing_ids": [
+          "P11",
+          "P28",
+          "P30"
+        ],
+        "rows": [
+          "Planktonic_or_Insitu",
+          "Solid_Food_Offsite"
+        ],
+        "columns": [
+          "missing",
+          "reported"
+        ],
+        "counts": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            9
+          ]
+        ],
+        "odds_ratio_missing": 0.45,
+        "fisher_p": 1.0,
+        "median_missing": 3.13,
+        "median_reported": 3.0,
+        "mann_whitney_U_missing": 23.0,
+        "mann_whitney_p_scipy_auto": 0.6321981635408849,
+        "permutations": 1540,
+        "mann_whitney_p_exact_permutation": 0.637012987012987,
+        "interpretation": "Kiểm tra liên hệ với các biến quan sát. MAR và MNAR không định danh được."
+      }
+    },
+    "uncensored": {
+      "ph": {
+        "n": 20,
+        "missing_ids": [
+          "P02",
+          "P04",
+          "P20",
+          "P24",
+          "P33",
+          "P35"
+        ],
+        "rows": [
+          "Planktonic_or_Insitu",
+          "Solid_Food_Offsite"
+        ],
+        "columns": [
+          "missing",
+          "reported"
+        ],
+        "counts": [
+          [
+            2,
+            7
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "odds_ratio_missing": 0.5,
+        "fisher_p": 0.6424148606811146,
+        "median_missing": 1.875,
+        "median_reported": 3.065,
+        "mann_whitney_U_missing": 36.0,
+        "mann_whitney_p_scipy_auto": 0.6589783281733748,
+        "permutations": 38760,
+        "mann_whitney_p_exact_permutation": 0.6589783281733747,
+        "interpretation": "Kiểm tra liên hệ với các biến quan sát. MAR và MNAR không định danh được."
+      },
+      "activation_time_min": {
+        "n": 20,
+        "missing_ids": [
+          "P11",
+          "P28",
+          "P30"
+        ],
+        "rows": [
+          "Planktonic_or_Insitu",
+          "Solid_Food_Offsite"
+        ],
+        "columns": [
+          "missing",
+          "reported"
+        ],
+        "counts": [
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            9
+          ]
+        ],
+        "odds_ratio_missing": 0.5625,
+        "fisher_p": 1.0,
+        "median_missing": 3.13,
+        "median_reported": 2.49,
+        "mann_whitney_U_missing": 23.0,
+        "mann_whitney_p_scipy_auto": 0.8421052631578948,
+        "permutations": 1140,
+        "mann_whitney_p_exact_permutation": 0.8421052631578947,
+        "interpretation": "Kiểm tra liên hệ với các biến quan sát. MAR và MNAR không định danh được."
+      }
+    }
+  },
+  "outliers": {
+    "uncensored": {
+      "overall": {
+        "n": 20,
+        "q1": 1.15,
+        "q3": 3.6475,
+        "iqr": 2.4975,
+        "lower": -2.59625,
+        "upper": 7.39375,
+        "flagged": []
+      },
+      "by_matrix": {
+        "Planktonic_or_Insitu": {
+          "n": 9,
+          "q1": 3.22,
+          "q3": 5.0,
+          "iqr": 1.7799999999999998,
+          "lower": 0.5500000000000003,
+          "upper": 7.67,
+          "flagged": []
+        },
+        "Solid_Food_Offsite": {
+          "n": 11,
+          "q1": 0.9199999999999999,
+          "q3": 2.045,
+          "iqr": 1.125,
+          "lower": -0.7675000000000001,
+          "upper": 3.7325,
+          "flagged": []
+        }
+      },
+      "focus": {
+        "P33": {
+          "reported": -0.01,
+          "censor_flag": "exact",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ chênh lệch âm nhỏ so với nước. Cắt về 0 sẽ làm tăng ước lượng.",
+          "difference_if_omitted": 2.160887777777778,
+          "welch_p_if_omitted": 0.002833050656456798
+        },
+        "P02": {
+          "reported": 0.1789,
+          "censor_flag": "exact",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ một trung bình đại diện đã kiểm toán, tránh tăng trọng số theo số dòng.",
+          "difference_if_omitted": 2.179777777777778,
+          "welch_p_if_omitted": 0.002765821134122815
+        },
+        "P11": {
+          "reported": 0.8,
+          "censor_flag": "exact",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ đáp ứng thấp ở huyền phù. Giá trị này phản ánh biến thiên nội nhóm.",
+          "difference_if_omitted": 2.6918045454545463,
+          "welch_p_if_omitted": 6.410647093680782e-05
+        },
+        "P04": {
+          "reported": 6.0,
+          "censor_flag": "approx",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ ước lượng xấp xỉ của bản tiền ấn phẩm và kiểm tra khi loại bài.",
+          "difference_if_omitted": 2.0418045454545455,
+          "welch_p_if_omitted": 0.003730327149396541
+        },
+        "P21": {
+          "reported": 6.0,
+          "censor_flag": "right_censored",
+          "included": false,
+          "overall_flag": null,
+          "group_flag": null,
+          "decision": "Dùng cận dưới cho kiểm tra độ nhạy, dùng hàm sống cho Tobit và nhãn đạt cho phân loại."
+        }
+      }
+    },
+    "all_lower_bounds": {
+      "overall": {
+        "n": 22,
+        "q1": 1.2149999999999999,
+        "q3": 3.925,
+        "iqr": 2.71,
+        "lower": -2.8499999999999996,
+        "upper": 7.989999999999999,
+        "flagged": []
+      },
+      "by_matrix": {
+        "Planktonic_or_Insitu": {
+          "n": 11,
+          "q1": 3.425,
+          "q3": 5.05,
+          "iqr": 1.625,
+          "lower": 0.9874999999999998,
+          "upper": 7.4875,
+          "flagged": [
+            "P11"
+          ]
+        },
+        "Solid_Food_Offsite": {
+          "n": 11,
+          "q1": 0.9199999999999999,
+          "q3": 2.045,
+          "iqr": 1.125,
+          "lower": -0.7675000000000001,
+          "upper": 3.7325,
+          "flagged": []
+        }
+      },
+      "focus": {
+        "P33": {
+          "reported": -0.01,
+          "censor_flag": "exact",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ chênh lệch âm nhỏ so với nước. Cắt về 0 sẽ làm tăng ước lượng.",
+          "difference_if_omitted": 2.374019090909091,
+          "welch_p_if_omitted": 0.0004812744935486955
+        },
+        "P02": {
+          "reported": 0.1789,
+          "censor_flag": "exact",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ một trung bình đại diện đã kiểm toán, tránh tăng trọng số theo số dòng.",
+          "difference_if_omitted": 2.392909090909091,
+          "welch_p_if_omitted": 0.0004814222925886052
+        },
+        "P11": {
+          "reported": 0.8,
+          "censor_flag": "exact",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": true,
+          "decision": "Giữ đáp ứng thấp ở huyền phù. Giá trị này phản ánh biến thiên nội nhóm.",
+          "difference_if_omitted": 2.850554545454546,
+          "welch_p_if_omitted": 1.0767411219589425e-05
+        },
+        "P04": {
+          "reported": 6.0,
+          "censor_flag": "approx",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Giữ ước lượng xấp xỉ của bản tiền ấn phẩm và kiểm tra khi loại bài.",
+          "difference_if_omitted": 2.3305545454545458,
+          "welch_p_if_omitted": 0.0006395952199845036
+        },
+        "P21": {
+          "reported": 6.0,
+          "censor_flag": "right_censored",
+          "included": true,
+          "overall_flag": false,
+          "group_flag": false,
+          "decision": "Dùng cận dưới cho kiểm tra độ nhạy, dùng hàm sống cho Tobit và nhãn đạt cho phân loại.",
+          "difference_if_omitted": 2.3305545454545458,
+          "welch_p_if_omitted": 0.0006395952199845036
+        }
+      }
+    }
+  },
+  "continuous": {
+    "comparison": {
+      "group1": "Planktonic_or_Insitu",
+      "group2": "Solid_Food_Offsite",
+      "desc1": {
+        "n": 9,
+        "mean": 3.827777777777778,
+        "sd": 1.5007646199336004,
+        "median": 3.7,
+        "iqr": 1.7799999999999998,
+        "q1": 3.22,
+        "q3": 5.0,
+        "min": 0.8,
+        "max": 6.0,
+        "shapiro_W": 0.946623936339305,
+        "shapiro_p": 0.653072387511493
+      },
+      "desc2": {
+        "n": 11,
+        "mean": 1.5144454545454544,
+        "sd": 1.1110809973747515,
+        "median": 1.26,
+        "iqr": 1.125,
+        "q1": 0.9199999999999999,
+        "q3": 2.045,
+        "min": -0.01,
+        "max": 3.46,
+        "shapiro_W": 0.9375642534871087,
+        "shapiro_p": 0.4923003906877577
+      },
+      "levene_F": 0.34791749750421236,
+      "levene_p": 0.5626262435983539,
+      "welch_t": 3.8423296620765353,
+      "welch_p": 0.001699826531880367,
+      "cohen_d": 1.7811452037917244,
+      "mann_whitney_U": 87.0,
+      "mann_whitney_p": 0.004938355678644229,
+      "rank_biserial_r": 0.7575757575757576
+    },
+    "pooled_sd": 1.2987892948355206,
+    "welch_df": 14.45799821385099,
+    "welch_se": 0.602065029990715,
+    "mean_group1": {
+      "estimate": 3.827777777777778,
+      "t_ci95": [
+        2.6741879712661145,
+        4.981367584289441
+      ],
+      "bootstrap_ci95": [
+        2.861111111111111,
+        4.7033611111111115
+      ]
+    },
+    "mean_group2": {
+      "estimate": 1.5144454545454544,
+      "t_ci95": [
+        0.7680110839306641,
+        2.2608798251602447
+      ],
+      "bootstrap_ci95": [
+        0.9080793181818181,
+        2.158227272727272
+      ]
+    },
+    "mean_difference": {
+      "estimate": 2.3133323232323235,
+      "welch_ci95": [
+        1.0258583529073448,
+        3.6008062935573024
+      ],
+      "bootstrap_ci95": [
+        1.158767626262626,
+        3.4136454545454553
+      ]
+    },
+    "median_difference": {
+      "estimate": 2.4400000000000004,
+      "gaussian_asymptotic_ci95": [
+        0.9610570136293446,
+        3.918942986370656
+      ],
+      "order_stat_bonferroni_ci95": [
+        -2.33,
+        5.8211
+      ],
+      "bootstrap_ci95": [
+        1.21,
+        4.0
+      ]
+    },
+    "cohen_d": {
+      "estimate": 1.7811452037917244,
+      "pooled_nct_ci95": [
+        0.7104541854072675,
+        2.817236038264834
+      ],
+      "bootstrap_ci95": [
+        0.8290171567389317,
+        3.7618687461929037
+      ]
+    },
+    "rank_biserial_r": {
+      "estimate": 0.7575757575757576,
+      "placement_normal_ci95": [
+        0.3896382492036013,
+        1.0
+      ],
+      "bootstrap_ci95": [
+        0.3333333333333333,
+        1.0
+      ]
+    }
+  },
+  "binary": {
+    "groups": [
+      {
+        "n": 11,
+        "hits": 10,
+        "estimate": 0.9090909090909091,
+        "wilson_ci95": [
+          0.6226415635484043,
+          0.9837678271141151
+        ],
+        "bootstrap_ci95": [
+          0.7272727272727273,
+          1.0
+        ]
+      },
+      {
+        "n": 11,
+        "hits": 2,
+        "estimate": 0.18181818181818182,
+        "wilson_ci95": [
+          0.05136768974608505,
+          0.47698056196084415
+        ],
+        "bootstrap_ci95": [
+          0.0,
+          0.45454545454545453
+        ]
+      }
+    ],
+    "rows": [
+      "Planktonic_or_Insitu",
+      "Solid_Food_Offsite"
+    ],
+    "columns": [
+      "ge_3log",
+      "lt_3log"
+    ],
+    "observed": [
+      [
+        10,
+        1
+      ],
+      [
+        2,
+        9
+      ]
+    ],
+    "fisher_p": 0.0019052155275065493,
+    "p14_boundary_sensitivity_n22": {
+      "observed_p14_fail": [
+        [
+          9,
+          2
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "fisher_p": 0.008922192358724868
+    },
+    "risk_difference": {
+      "estimate": 0.7272727272727273,
+      "newcombe_ci95": [
+        0.31596498577834353,
+        0.8775856441072323
+      ],
+      "bootstrap_ci95": [
+        0.45454545454545453,
+        1.0
+      ]
+    },
+    "odds_ratio_pass": {
+      "estimate": 45.0,
+      "log_wald_ci95": [
+        3.4654568246178625,
+        584.3385453873881
+      ],
+      "conditional_mle": 33.97682304885983,
+      "conditional_exact_ci95": [
+        2.661695869810911,
+        2159.9376963837167
+      ],
+      "corrected_estimate": 26.599999999999994,
+      "bootstrap_corrected_ci95": [
+        5.8979591836734695,
+        529.0
+      ],
+      "bootstrap_zero_cell_fraction": 0.4204
+    },
+    "odds_ratio_fail_baseline": {
+      "estimate": 0.022222222222222223,
+      "log_wald_ci95": [
+        0.001711336703514995,
+        0.28856224463574737
+      ]
+    }
+  },
+  "power": {
+    "alpha_two_sided": 0.05,
+    "target_power": 0.8,
+    "n1": 9,
+    "n2": 11,
+    "observed_d": 1.7811452037917244,
+    "rounded_d": 1.78,
+    "pooled": {
+      "df": 18,
+      "noncentrality": 3.962797909697365,
+      "achieved_power": 0.9627694022468694,
+      "power_at_rounded_d": 0.9625740794445432,
+      "mdes_d": 1.331622232771225,
+      "mdes_log10": 1.729496700688241
+    },
+    "welch_approx": {
+      "df": 14.45799821385099,
+      "noncentrality": 3.842329662076536,
+      "achieved_power": 0.9470323566980734,
+      "power_at_rounded_d": 0.9467849984576683,
+      "mdes_d": 1.393421879302471,
+      "mdes_log10": 1.8097614200276424
+    },
+    "fisher": {
+      "rejections": 9361,
+      "mc_power": 0.9361,
+      "mc_se": 0.0024458694216418775,
+      "mc_wilson_ci95": [
+        0.9311369577078953,
+        0.9407281189132005
+      ],
+      "enumerated_power": 0.9350347368330949
+    },
+    "multivariable": {
+      "n": 16,
+      "slopes": 3,
+      "parameters_including_sigma": 5,
+      "studies_per_slope": 5.333333333333333,
+      "linear_design_df": 12,
+      "n_minus_all_parameters": 11,
+      "binary_context_only": {
+        "events": 10,
+        "non_events": 6,
+        "epv": 3.3333333333333335,
+        "non_events_per_slope": 2.0
+      },
+      "local_wald": {
+        "ph": {
+          "power_at_observed_beta": 0.14340822215337068,
+          "mdes_abs_beta": 1.7580802841596748
+        },
+        "contact_time_min": {
+          "power_at_observed_beta": 0.29764335572294126,
+          "mdes_abs_beta": 0.05283957369146684
+        },
+        "is_solid_offsite": {
+          "power_at_observed_beta": 0.8377323208533238,
+          "mdes_abs_beta": 1.901006952171038
+        }
+      }
+    }
+  },
+  "tobit_coefficients": {
+    "Intercept": {
+      "term": "Intercept",
+      "beta": 5.042572299993418,
+      "se": 1.956949249049181,
+      "wald_z": 2.5767516977987257,
+      "p": 0.009973356500217087,
+      "wald_ci95": [
+        1.2070222522843186,
+        8.878122347702519
+      ]
+    },
+    "ph": {
+      "term": "ph",
+      "beta": -0.5553419838881745,
+      "se": 0.6275313083162466,
+      "wald_z": -0.8849629915330184,
+      "p": 0.3761765919397029,
+      "wald_ci95": [
+        -1.7852807473593182,
+        0.6745967795829694
+      ]
+    },
+    "contact_time_min": {
+      "term": "contact_time_min",
+      "beta": 0.026928365409496263,
+      "se": 0.01886062150189459,
+      "wald_z": 1.427755994509049,
+      "p": 0.15336210299162475,
+      "wald_ci95": [
+        -0.010037773460258876,
+        0.0638945042792514
+      ]
+    },
+    "is_solid_offsite": {
+      "term": "is_solid_offsite",
+      "beta": -1.9984198854926838,
+      "se": 0.6785477264961041,
+      "wald_z": -2.9451427032438193,
+      "p": 0.0032280574075403243,
+      "wald_ci95": [
+        -3.3283489912165827,
+        -0.6684907797687849
+      ],
+      "bootstrap_ci95": [
+        -3.4414540205300033,
+        -0.61173283612255
+      ],
+      "valid": 10000,
+      "attempted": 10003,
+      "rejected": {
+        "rank_deficient_uncensored": 3
+      }
+    }
+  },
+  "tobit_fit": {
+    "n": 16,
+    "n_censored": 2,
+    "sigma": 1.246666476529236,
+    "loglik": -24.56404709415748,
+    "lr_p": 0.011688996141713247
+  },
+  "ols_coefficients": {
+    "Intercept": {
+      "term": "Intercept",
+      "beta": 4.529390526815739,
+      "se_ols": 2.3343122699225263,
+      "t_ols": 1.940353304558548,
+      "p_ols": 0.08103351313658745,
+      "se_hc3": 2.1314780071495,
+      "p_hc3": 0.05952042370314491,
+      "vif": null,
+      "hc3_ci95": [
+        -0.2198384330683405,
+        9.278619486699817
+      ]
+    },
+    "ph": {
+      "term": "ph",
+      "beta": -0.3948107074368892,
+      "se_ols": 0.727072142484116,
+      "t_ols": -0.5430144883394628,
+      "p_ols": 0.5990136652077938,
+      "se_hc3": 0.7438314893083929,
+      "p_hc3": 0.6071571897624113,
+      "vif": 1.1166596417476944,
+      "hc3_ci95": [
+        -2.0521705480957326,
+        1.2625491332219543
+      ]
+    },
+    "contact_time_min": {
+      "term": "contact_time_min",
+      "beta": 0.007768818308415204,
+      "se_ols": 0.024626190722211904,
+      "t_ols": 0.3154697531603221,
+      "p_ols": 0.7588900911001836,
+      "se_hc3": 0.03841768182129539,
+      "p_hc3": 0.8437995867472997,
+      "vif": 1.1020284795086743,
+      "hc3_ci95": [
+        -0.07783111116085986,
+        0.09336874777769028
+      ]
+    },
+    "is_solid_offsite": {
+      "term": "is_solid_offsite",
+      "beta": -1.7204711863066877,
+      "se_ols": 0.7658997037401302,
+      "t_ols": -2.2463400598082015,
+      "p_ols": 0.04847987539034563,
+      "se_hc3": 0.7325085529081115,
+      "p_hc3": 0.040728151852520406,
+      "vif": 1.1314485013728819,
+      "hc3_ci95": [
+        -3.3526019524534942,
+        -0.0883404201598812
+      ],
+      "bootstrap_ci95": [
+        -3.1771621507644547,
+        -0.17479998791472237
+      ],
+      "valid": 10000,
+      "attempted": 10000,
+      "rejected": {}
+    }
+  },
+  "ols_fit": {
+    "n": 14,
+    "df_resid": 10,
+    "residual_standard_error": 1.3470649245497597,
+    "global_p": 0.1831681202490615,
+    "in_sample": {
+      "n": 14,
+      "rmse": 1.1384776523787774,
+      "mae": 0.9691550631316935,
+      "r2": 0.3709609826319299
+    }
+  },
+  "sensitivity_two_group": {
+    "study_level_sens_lod_bound_22": {
+      "group1": "Planktonic_or_Insitu_LOD22 (n=11)",
+      "group2": "Solid_Food_Offsite (n=11)",
+      "desc1": {
+        "n": 11,
+        "mean": 4.040909090909091,
+        "sd": 1.4922094661638798,
+        "median": 4.0,
+        "iqr": 1.625,
+        "q1": 3.425,
+        "q3": 5.05,
+        "min": 0.8,
+        "max": 6.0,
+        "shapiro_W": 0.9292394068676781,
+        "shapiro_p": 0.40321052060976637
+      },
+      "desc2": {
+        "n": 11,
+        "mean": 1.5144454545454544,
+        "sd": 1.1110809973747515,
+        "median": 1.26,
+        "iqr": 1.125,
+        "q1": 0.9199999999999999,
+        "q3": 2.045,
+        "min": -0.01,
+        "max": 3.46,
+        "shapiro_W": 0.9375642533531499,
+        "shapiro_p": 0.4923003891609222
+      },
+      "levene_F": 0.45087039319023425,
+      "levene_p": 0.5096039763827829,
+      "welch_t": 4.503982242534217,
+      "welch_p": 0.00025861276920474495,
+      "cohen_d": 1.920504481122488,
+      "mann_whitney_U": 109.0,
+      "mann_whitney_p": 0.0016121374337913221,
+      "rank_biserial_r": 0.8016528925619835
+    },
+    "study_level_sens_excl_p04_21": {
+      "group1": "Planktonic_or_Insitu_LOD21 (n=10)",
+      "group2": "Solid_Food_Offsite (n=11)",
+      "desc1": {
+        "n": 10,
+        "mean": 3.845,
+        "sd": 1.4159821875841359,
+        "median": 3.85,
+        "iqr": 1.4274999999999998,
+        "q1": 3.3225000000000002,
+        "q3": 4.75,
+        "min": 0.8,
+        "max": 6.0,
+        "shapiro_W": 0.9375443999103574,
+        "shapiro_p": 0.5260268419548323
+      },
+      "desc2": {
+        "n": 11,
+        "mean": 1.5144454545454544,
+        "sd": 1.1110809973747515,
+        "median": 1.26,
+        "iqr": 1.125,
+        "q1": 0.9199999999999999,
+        "q3": 2.045,
+        "min": -0.01,
+        "max": 3.46,
+        "shapiro_W": 0.9375642533531499,
+        "shapiro_p": 0.4923003891609222
+      },
+      "levene_F": 0.17537153650122247,
+      "levene_p": 0.6800773676916894,
+      "welch_t": 4.1675032322483,
+      "welch_p": 0.0006395952199845048,
+      "cohen_d": 1.842766441656677,
+      "mann_whitney_U": 98.0,
+      "mann_whitney_p": 0.002755878923688929,
+      "rank_biserial_r": 0.7818181818181817
+    },
+    "study_level_sens_alt_rep_20": {
+      "group1": "Planktonic_or_Insitu_altRep (n=9)",
+      "group2": "Solid_Food_Offsite_altRep (n=11)",
+      "desc1": {
+        "n": 9,
+        "mean": 3.661028806584362,
+        "sd": 1.5970227763589078,
+        "median": 3.63,
+        "iqr": 2.0,
+        "q1": 3.0,
+        "q3": 5.0,
+        "min": 0.8,
+        "max": 6.0,
+        "shapiro_W": 0.9802465384531546,
+        "shapiro_p": 0.9655300391539314
+      },
+      "desc2": {
+        "n": 11,
+        "mean": 1.408611111111111,
+        "sd": 0.9419209669737113,
+        "median": 1.26,
+        "iqr": 0.9700000000000002,
+        "q1": 0.9199999999999999,
+        "q3": 1.8900000000000001,
+        "min": -0.01,
+        "max": 3.1799999999999997,
+        "shapiro_W": 0.9750639199728287,
+        "shapiro_p": 0.9325793410589999
+      },
+      "levene_F": 2.108659740501798,
+      "levene_p": 0.16367622679330435,
+      "welch_t": 3.733126611850226,
+      "welch_p": 0.002707879638463551,
+      "cohen_d": 1.7661568754829045,
+      "mann_whitney_U": 87.0,
+      "mann_whitney_p": 0.004938355678644229,
+      "rank_biserial_r": 0.7575757575757576
+    },
+    "study_level_sens_alt_rep_6studies_20": {
+      "group1": "Planktonic_or_Insitu_alt6 (n=9)",
+      "group2": "Solid_Food_Offsite_alt6 (n=11)",
+      "desc1": {
+        "n": 9,
+        "mean": 3.6832510288065845,
+        "sd": 1.6207636324659869,
+        "median": 3.63,
+        "iqr": 2.0,
+        "q1": 3.0,
+        "q3": 5.0,
+        "min": 0.8,
+        "max": 6.0,
+        "shapiro_W": 0.9795446864175953,
+        "shapiro_p": 0.9618902284609488
+      },
+      "desc2": {
+        "n": 11,
+        "mean": 1.5227020202020205,
+        "sd": 1.1467771405311902,
+        "median": 1.26,
+        "iqr": 1.2075,
+        "q1": 0.8375,
+        "q3": 2.045,
+        "min": -0.01,
+        "max": 3.6,
+        "shapiro_W": 0.9381784552327339,
+        "shapiro_p": 0.4993264085336226
+      },
+      "levene_F": 0.9961782656322384,
+      "levene_p": 0.331466299158186,
+      "welch_t": 3.3683445060968973,
+      "welch_p": 0.004587224914462097,
+      "cohen_d": 1.5682072527939899,
+      "mann_whitney_U": 85.0,
+      "mann_whitney_p": 0.007835432803250966,
+      "rank_biserial_r": 0.7171717171717171
+    },
+    "study_level_sens_water_ctrl_only": {
+      "group1": "WaterCtrl_PI (n=7)",
+      "group2": "WaterCtrl_SF (n=6)",
+      "desc1": {
+        "n": 7,
+        "mean": 3.35,
+        "sd": 1.3119832316001603,
+        "median": 3.63,
+        "iqr": 0.7399999999999998,
+        "q1": 3.1100000000000003,
+        "q3": 3.85,
+        "min": 0.8,
+        "max": 5.1,
+        "shapiro_W": 0.9007939033253023,
+        "shapiro_p": 0.33581578974040543
+      },
+      "desc2": {
+        "n": 6,
+        "mean": 1.57815,
+        "sd": 1.4544662715236816,
+        "median": 1.355,
+        "iqr": 2.290825,
+        "q1": 0.434175,
+        "q3": 2.725,
+        "min": -0.01,
+        "max": 3.46,
+        "shapiro_W": 0.9008695605026591,
+        "shapiro_p": 0.3790953766028298
+      },
+      "levene_F": 0.3305390002568034,
+      "levene_p": 0.5769117028309989,
+      "welch_t": 2.2903539737999847,
+      "welch_p": 0.04438200033942322,
+      "cohen_d": 1.2852764218795116,
+      "mann_whitney_U": 35.0,
+      "mann_whitney_p": 0.05128205128205128,
+      "rank_biserial_r": 0.6666666666666667
+    },
+    "study_level_sens_water_ctrl_strict_7v5": {
+      "group1": "WaterCtrl_strict_PI (n=7)",
+      "group2": "WaterCtrl_strict_SF (n=5)",
+      "desc1": {
+        "n": 7,
+        "mean": 3.35,
+        "sd": 1.3119832316001603,
+        "median": 3.63,
+        "iqr": 0.7399999999999998,
+        "q1": 3.1100000000000003,
+        "q3": 3.85,
+        "min": 0.8,
+        "max": 5.1,
+        "shapiro_W": 0.9007939033253023,
+        "shapiro_p": 0.33581578974040543
+      },
+      "desc2": {
+        "n": 5,
+        "mean": 1.26778,
+        "sd": 1.3863147701730656,
+        "median": 1.2,
+        "iqr": 1.3311,
+        "q1": 0.1789,
+        "q3": 1.51,
+        "min": -0.01,
+        "max": 3.46,
+        "shapiro_W": 0.8981021522655295,
+        "shapiro_p": 0.3994852022549572
+      },
+      "levene_F": 0.05732938668879088,
+      "levene_p": 0.8156039913973849,
+      "welch_t": 2.6227808930982675,
+      "welch_p": 0.029151562929199473,
+      "cohen_d": 1.5513370719616046,
+      "mann_whitney_U": 30.0,
+      "mann_whitney_p": 0.04797979797979798,
+      "rank_biserial_r": 0.7142857142857142
+    },
+    "p02_paired_gram": {
+      "pair": "E_coli - S_aureus",
+      "k_pairs": 18,
+      "mean_a": 0.28,
+      "mean_b": 0.20944444444444443,
+      "mean_diff": 0.07055555555555558,
+      "sd_diff": 0.040069384267237704,
+      "median_diff": 0.06999999999999999,
+      "diff_shapiro_p": 0.28286698946684335,
+      "paired_t": 7.470588235294119,
+      "paired_p": 9.152721456812364e-07,
+      "cohen_dz": 1.7608345335429714,
+      "wilcoxon_W": 0.0,
+      "wilcoxon_p": 0.00019438312233538687
+    },
+    "p02_paired_matrix": {
+      "pair": "Rough_skin - Muscle",
+      "k_pairs": 18,
+      "mean_a": 0.335,
+      "mean_b": 0.15444444444444447,
+      "mean_diff": 0.18055555555555555,
+      "sd_diff": 0.06566154055835677,
+      "median_diff": 0.19,
+      "diff_shapiro_p": 0.8872696664404474,
+      "paired_t": 11.6663779096778,
+      "paired_p": 1.5470241699329476e-09,
+      "cohen_dz": 2.7497916439393713,
+      "wilcoxon_W": 0.0,
+      "wilcoxon_p": 7.62939453125e-06
+    },
+    "p10_paired_jets_k12": {
+      "pair": "2_jets - 1_jet",
+      "k_pairs": 12,
+      "mean_a": 2.9858333333333333,
+      "mean_b": 1.4683333333333335,
+      "mean_diff": 1.5175,
+      "sd_diff": 1.4709250336252542,
+      "median_diff": 1.46,
+      "diff_shapiro_p": 0.3365775365824241,
+      "paired_t": 3.573787977498522,
+      "paired_p": 0.004365958433287029,
+      "cohen_dz": 1.03166372541771,
+      "wilcoxon_W": 5.0,
+      "wilcoxon_p": 0.0048828125
+    },
+    "p10_1000mL_60s_summary_welch_n6": {
+      "mean_diff": 3.75,
+      "welch_t": 6.719861805223016,
+      "df": 5.405324330444523,
+      "p": 0.0008109557161343335
+    }
+  },
+  "multi_group": {
+    "study_level_3strata_kw_uncensored_20": {
+      "N": 20,
+      "H": 8.16790352504637,
+      "p": 0.016840783206950365,
+      "epsilon_sq": 0.3628178544144923,
+      "pairwise_mw_holm": [
+        {
+          "g1": "Planktonic",
+          "g2": "Eggshell_insitu",
+          "U": 8.0,
+          "p_raw": 0.8888888888888888,
+          "p_holm": 0.8888888888888888
+        },
+        {
+          "g1": "Planktonic",
+          "g2": "Solid_offsite",
+          "U": 65.0,
+          "p_raw": 0.015397184514831573,
+          "p_holm": 0.046191553544494716
+        },
+        {
+          "g1": "Eggshell_insitu",
+          "g2": "Solid_offsite",
+          "U": 22.0,
+          "p_raw": 0.02564102564102564,
+          "p_holm": 0.05128205128205128
+        }
+      ]
+    },
+    "study_level_3strata_kw_lod22": {
+      "N": 22,
+      "H": 10.163831646024967,
+      "p": 0.0062080041785362765,
+      "epsilon_sq": 0.42967534979078775,
+      "pairwise_mw_holm": [
+        {
+          "g1": "Planktonic",
+          "g2": "Eggshell_insitu",
+          "U": 12.0,
+          "p_raw": 0.5538824049945985,
+          "p_holm": 0.5538824049945985
+        },
+        {
+          "g1": "Planktonic",
+          "g2": "Solid_offsite",
+          "U": 87.0,
+          "p_raw": 0.004905975305606134,
+          "p_holm": 0.014717925916818402
+        },
+        {
+          "g1": "Eggshell_insitu",
+          "g2": "Solid_offsite",
+          "U": 22.0,
+          "p_raw": 0.02564102564102564,
+          "p_holm": 0.05128205128205128
+        }
+      ]
+    },
+    "p05_table2_anova_n6": {
+      "k_groups": 4,
+      "N_total": 24,
+      "df_between": 3,
+      "df_within": 20,
+      "F": 244.60606060606062,
+      "p": 6.317566484741062e-16,
+      "eta_sq": 0.9734684032802702,
+      "pairwise_welch_holm": [
+        {
+          "g1": "30s",
+          "g2": "60s",
+          "diff": -2.0200000000000005,
+          "welch_t": -14.183444235664187,
+          "df": 7.48737939269425,
+          "p_raw": 1.1131142443520413e-06,
+          "p_holm": 3.339342733056124e-06
+        },
+        {
+          "g1": "30s",
+          "g2": "90s",
+          "diff": -1.6100000000000003,
+          "welch_t": -19.718392429404588,
+          "df": 9.272997032640948,
+          "p_raw": 6.9272759596037034e-09,
+          "p_holm": 3.463637979801852e-08
+        },
+        {
+          "g1": "30s",
+          "g2": "120s",
+          "diff": -3.13,
+          "welch_t": -32.84140371794631,
+          "df": 9.963470350268691,
+          "p_raw": 1.7322782785662745e-11,
+          "p_holm": 1.0393669671397647e-10
+        },
+        {
+          "g1": "60s",
+          "g2": "90s",
+          "diff": 0.41000000000000014,
+          "welch_t": 3.0211921173528102,
+          "df": 6.465533218181067,
+          "p_raw": 0.021308658183261293,
+          "p_holm": 0.021308658183261293
+        },
+        {
+          "g1": "60s",
+          "g2": "120s",
+          "diff": -1.1099999999999994,
+          "welch_t": -7.6903055856058105,
+          "df": 7.757869085897112,
+          "p_raw": 6.835428366795735e-05,
+          "p_holm": 0.0001367085673359147
+        },
+        {
+          "g1": "90s",
+          "g2": "120s",
+          "diff": -1.5199999999999996,
+          "welch_t": -17.892674646475264,
+          "df": 8.991674419943026,
+          "p_raw": 2.44602844744849e-08,
+          "p_holm": 9.78411378979396e-08
+        }
+      ]
+    },
+    "p05_table2_anova_n3_sens": {
+      "k_groups": 4,
+      "N_total": 12,
+      "df_between": 3,
+      "df_within": 8,
+      "F": 122.3030303030303,
+      "p": 5.058445586149137e-07,
+      "eta_sq": 0.9786614936954413,
+      "pairwise_welch_holm": [
+        {
+          "g1": "30s",
+          "g2": "60s",
+          "diff": -2.0200000000000005,
+          "welch_t": -10.029209599619396,
+          "df": 2.994951757077701,
+          "p_raw": 0.002125489728103016,
+          "p_holm": 0.006376469184309048
+        },
+        {
+          "g1": "30s",
+          "g2": "90s",
+          "diff": -1.6100000000000003,
+          "welch_t": -13.943009000929466,
+          "df": 3.7091988130563793,
+          "p_raw": 0.00024374531751367588,
+          "p_holm": 0.0012187265875683794
+        },
+        {
+          "g1": "30s",
+          "g2": "120s",
+          "diff": -3.13,
+          "welch_t": -23.222379272644925,
+          "df": 3.985388140107476,
+          "p_raw": 2.1004230112477847e-05,
+          "p_holm": 0.00012602538067486708
+        },
+        {
+          "g1": "60s",
+          "g2": "90s",
+          "diff": 0.41000000000000014,
+          "welch_t": 2.136305433447516,
+          "df": 2.5862132872724266,
+          "p_raw": 0.13660910394254,
+          "p_holm": 0.13660910394254
+        },
+        {
+          "g1": "60s",
+          "g2": "120s",
+          "diff": -1.1099999999999994,
+          "welch_t": -5.437867228978653,
+          "df": 3.1031476343588444,
+          "p_raw": 0.011176475443586529,
+          "p_holm": 0.022352950887173057
+        },
+        {
+          "g1": "90s",
+          "g2": "120s",
+          "diff": -1.5199999999999996,
+          "welch_t": -12.652031576087271,
+          "df": 3.5966697679772106,
+          "p_raw": 0.0004125624063698164,
+          "p_holm": 0.0016502496254792655
+        }
+      ]
+    },
+    "p10_volume_by_jets": {
+      "jets_1": {
+        "group_means": [
+          2.76,
+          2.3833333333333333,
+          0.6933333333333334,
+          0.03666666666666667
+        ],
+        "group_sds": [
+          0.34394767043839664,
+          0.4864497233356531,
+          0.20256686138984664,
+          0.07505553499465135
+        ],
+        "anova_F": 51.35380699424522,
+        "anova_p": 1.4321510600243914e-05,
+        "kruskal_H": 9.700584795321635,
+        "kruskal_p": 0.02129049011169501
+      },
+      "jets_2": {
+        "group_means": [
+          2.8533333333333335,
+          2.733333333333333,
+          3.1333333333333333,
+          3.223333333333333
+        ],
+        "group_sds": [
+          0.48180217240412426,
+          0.3750111109465069,
+          0.5300314456080257,
+          0.7241776945842321
+        ],
+        "anova_F": 0.5414497510185605,
+        "anova_p": 0.6672768214176672,
+        "kruskal_H": 1.7692307692307736,
+        "kruskal_p": 0.6216534439956096
+      }
+    },
+    "p10_t2_blocked_two_way": {
+      "n_cells": 24,
+      "df_resid": 14,
+      "jets": {
+        "SS": 13.816837500000013,
+        "df": 1,
+        "F": 109.21116469453546,
+        "p": 5.398134578948539e-08,
+        "partial_eta_sq": 0.8863739334441912
+      },
+      "water_volume_ml": {
+        "SS": 5.403545833333329,
+        "df": 3,
+        "F": 14.236917672336054,
+        "p": 0.00015543494450329844,
+        "partial_eta_sq": 0.7531332374338029
+      },
+      "interaction_jets_x_volume": {
+        "SS": 10.542645833333324,
+        "df": 3,
+        "F": 27.777090341653135,
+        "p": 3.7421502499546843e-06,
+        "partial_eta_sq": 0.8561613358936834
+      },
+      "contact_time_block": {
+        "SS": 1.3882583333333316,
+        "df": 2,
+        "F": 5.486541673527956,
+        "p": 0.017401676204718018,
+        "partial_eta_sq": 0.4393964171168128
+      }
+    }
+  },
+  "within_study_regressions": {
+    "p02_pooled36": {
+      "n": 36,
+      "rank": 6,
+      "df_resid": 30,
+      "n_clusters": 18,
+      "R2": 0.9075303626137026,
+      "adj_R2": 0.892118756382653,
+      "RMSE": 0.043364912432855306,
+      "F": 58.886163389336524,
+      "F_p": 1.3287263300011825e-14,
+      "bp_LM": 3.5891629728233116,
+      "bp_p": 0.6099411548449752,
+      "resid_shapiro_W": 0.9563538031667195,
+      "resid_shapiro_p": 0.16559488531896832,
+      "max_leverage": 0.2126656472986747,
+      "max_cooks_d": 0.12190056178441805,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "beta": -0.24753312945973677,
+          "se_ols": 0.041156455713818714,
+          "t_ols": -6.014442331500983,
+          "p_ols": 1.3391199766543434e-06,
+          "se_hc3": 0.04923491159080553,
+          "p_hc3": 2.155042436503935e-05,
+          "vif": null,
+          "se_cluster": 0.055813886637782126,
+          "p_cluster_df_G_1": 0.000362916652771651
+        },
+        {
+          "term": "temp_c",
+          "beta": 0.002573904179408769,
+          "se_ols": 0.0004895070788177554,
+          "t_ols": 5.258155174436281,
+          "p_ols": 1.1236860642451087e-05,
+          "se_hc3": 0.0005406140737502012,
+          "p_hc3": 4.570669494020325e-05,
+          "vif": 1.0000000000000002,
+          "se_cluster": 0.0006070269272730034,
+          "p_cluster_df_G_1": 0.0005516752687292232
+        },
+        {
+          "term": "contact_time_min",
+          "beta": 0.0015555555555555644,
+          "se_ols": 0.0005901217122276099,
+          "t_ols": 2.6359910562917683,
+          "p_ols": 0.01315374697610099,
+          "se_hc3": 0.0005565148473859513,
+          "p_hc3": 0.008958183644101779,
+          "vif": 1.0,
+          "se_cluster": 0.0005855712614199311,
+          "p_cluster_df_G_1": 0.01661546954318489
+        },
+        {
+          "term": "thickness_mm",
+          "beta": 0.0791666666666668,
+          "se_ols": 0.008851825683414149,
+          "t_ols": 8.943541083847036,
+          "p_ols": 5.763238931050382e-10,
+          "se_hc3": 0.010169845942197444,
+          "p_hc3": 1.0981514540360067e-08,
+          "vif": 1.0,
+          "se_cluster": 0.011680939706126657,
+          "p_cluster_df_G_1": 3.227829263003014e-06
+        },
+        {
+          "term": "is_ecoli",
+          "beta": 0.07055555555555554,
+          "se_ols": 0.014454970810951767,
+          "t_ols": 4.881058320927174,
+          "p_ols": 3.2590014459564654e-05,
+          "se_hc3": 0.015761293588269856,
+          "p_hc3": 0.00010166870539239837,
+          "vif": 1.0,
+          "se_cluster": 0.010201165914160527,
+          "p_cluster_df_G_1": 2.4939108817104175e-06
+        },
+        {
+          "term": "is_rough",
+          "beta": 0.18055555555555555,
+          "se_ols": 0.014454970810951767,
+          "t_ols": 12.490897277963242,
+          "p_ols": 2.0356926373782625e-13,
+          "se_hc3": 0.015761293588269856,
+          "p_hc3": 1.7639486253952483e-12,
+          "vif": 1.0,
+          "se_cluster": 0.018058779806919154,
+          "p_cluster_df_G_1": 1.5523396307387072e-08
+        }
+      ]
+    },
+    "p10_2jet_ols_chem": {
+      "n": 15,
+      "rank": 4,
+      "df_resid": 11,
+      "n_clusters": null,
+      "R2": 0.8460397610032944,
+      "adj_R2": 0.8040506049132837,
+      "RMSE": 0.2849773088805693,
+      "F": 20.149006071702644,
+      "F_p": 8.932589203795392e-05,
+      "bp_LM": 1.7589297222172162,
+      "bp_p": 0.6239128029091239,
+      "resid_shapiro_W": 0.9277483905466257,
+      "resid_shapiro_p": 0.2524657008649306,
+      "max_leverage": 0.5791568572138978,
+      "max_cooks_d": 0.3424158509115992,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "beta": 2.33823696271995,
+          "se_ols": 2.491944214907724,
+          "t_ols": 0.9383183414507271,
+          "p_ols": 0.36822700734516234,
+          "se_hc3": 3.0179881174318384,
+          "p_hc3": 0.4548094359538859,
+          "vif": null
+        },
+        {
+          "term": "orp_mv",
+          "beta": -0.0029573097345525143,
+          "se_ols": 0.005151051928599849,
+          "t_ols": -0.574117631805037,
+          "p_ols": 0.5774392103888469,
+          "se_hc3": 0.006396026124659783,
+          "p_hc3": 0.6528295994036637,
+          "vif": 2.0241342508711813
+        },
+        {
+          "term": "h2o2_mg_l",
+          "beta": 0.06902466356013057,
+          "se_ols": 0.0155197156571493,
+          "t_ols": 4.447546919349242,
+          "p_ols": 0.000982672657090231,
+          "se_hc3": 0.01810986008250765,
+          "p_hc3": 0.0028855580773425094,
+          "vif": 2.0041030819040797
+        },
+        {
+          "term": "contact_time_min",
+          "beta": 1.0036030007147239,
+          "se_ols": 0.18360910981882061,
+          "t_ols": 5.465976071149444,
+          "p_ols": 0.00019604433249559953,
+          "se_hc3": 0.1678995944047546,
+          "p_hc3": 9.220916884712016e-05,
+          "vif": 1.0377862129814792
+        }
+      ]
+    },
+    "p10_2jet_ols_process": {
+      "n": 15,
+      "rank": 4,
+      "df_resid": 11,
+      "n_clusters": null,
+      "R2": 0.8641409127780191,
+      "adj_R2": 0.8270884344447516,
+      "RMSE": 0.2677012129108484,
+      "F": 23.32208131951463,
+      "F_p": 4.529142513579665e-05,
+      "bp_LM": 2.853863014306705,
+      "bp_p": 0.4147096881946648,
+      "resid_shapiro_W": 0.9414758562528711,
+      "resid_shapiro_p": 0.4012917539180697,
+      "max_leverage": 0.4333333333333345,
+      "max_cooks_d": 0.3293434998772974,
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "beta": 3.517833333333365,
+          "se_ols": 0.34646370442637825,
+          "t_ols": 10.15354072703707,
+          "p_ols": 6.347501761449293e-07,
+          "se_hc3": 0.2997923608351654,
+          "p_hc3": 1.463914013060449e-07,
+          "vif": null
+        },
+        {
+          "term": "contact_time_min",
+          "beta": 0.9440000000000002,
+          "se_ols": 0.169309113037591,
+          "t_ols": 5.575600645845967,
+          "p_ols": 0.00016626224038250234,
+          "se_hc3": 0.15525922553772376,
+          "p_hc3": 7.959081294680562e-05,
+          "vif": 1.0
+        },
+        {
+          "term": "flow_rate_slm",
+          "beta": -0.3089166666666685,
+          "se_ols": 0.05037953804408451,
+          "t_ols": -6.131788393858468,
+          "p_ols": 7.395785053767874e-05,
+          "se_hc3": 0.05281862900926345,
+          "p_hc3": 0.00011111140456409448,
+          "vif": 1.36
+        },
+        {
+          "term": "water_volume_ml",
+          "beta": 0.0006040000000000047,
+          "se_ols": 0.0002764806238301978,
+          "t_ols": 2.184601552298851,
+          "p_ols": 0.051450583757148005,
+          "se_hc3": 0.0004181197039631398,
+          "p_hc3": 0.17645633985035256,
+          "vif": 1.3599999999999999
+        }
+      ]
+    }
+  }
+}

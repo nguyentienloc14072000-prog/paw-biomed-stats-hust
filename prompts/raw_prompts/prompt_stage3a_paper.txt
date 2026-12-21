@@ -1,0 +1,1228 @@
+QUY TẮC THỰC THI BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào (toàn bộ `paper_standard_v3.md` và `biomed_stats_v2.json` đã nhúng bên dưới).
+- Viết toàn văn bài báo khoa học hoàn chỉnh bằng tiếng Việt học thuật chuẩn tạp chí Q1, súc tích, mạch lạc, không sáo rỗng AI, giữ nguyên **100% số liệu gốc** từ `paper_standard_v3.md` và chỉ số mở rộng từ JSON dưới.
+- Sử dụng đúng thông tin dòng tác giả ở đầu bài:
+  `> Sinh viên thực hiện: <Họ và tên sinh viên> — <MSSV> | Giảng viên hướng dẫn: <Giảng viên hướng dẫn: ...> | Học phần: Phương pháp Thống kê và Nền tảng Khoa học Dữ liệu Y sinh — Đại học Bách khoa Hà Nội (2026)`
+- Mọi ảnh chèn trong Markdown dùng đúng đường dẫn tương đối `../output/figures/...png` (script `generate_standard_docx.py` đọc đường dẫn này) và giữ bảng biểu 3 đường kẻ chuẩn APA (chú thích Bảng N ở TRÊN bảng, chú thích Hình N ở DƯỚI hình).
+
+## Nhiệm vụ nâng cấp `archive/paper_standard_v3.md` -> `archive/paper_standard_v4.md`:
+Giữ cấu trúc IMRaD sắc bén của `paper_standard_v3.md`, nâng cấp đúng những điểm sau để đạt trọn vẹn tiêu chí Q1 & Rubric Sổ tay Y sinh:
+1. **Tiêu đề, Tóm tắt & Mục 1 (Giới thiệu):**
+   - Định vị rõ hơn khía cạnh **an toàn vi sinh & kiểm soát mầm bệnh y sinh (*E. coli*, *Salmonella* spp., *S. aureus*)**, chèn khéo cấu trúc **PICO/PECO** gọn, tự nhiên vào Mục 1.3 (không biến bài báo thành form hành chính!).
+2. **Mục 2 (Đối tượng & Phương pháp):**
+   - Bổ sung 1 đoạn cô đọng ở cuối Mục 2.1/2.2 về **kiểm toán chất lượng, chuẩn FAIR, phân tích dữ liệu khuyết (`ph` khuyết 6/22 bài gồm 3/3 bài thực phẩm động vật; kiểm định MAR/MNAR Fisher *p* = 0,6351; hoán vị *p* = 0,4820 — kèm trích dẫn Sterne et al., 2009)** và lý do giữ lại các quan sát biên (`P33`, `P11`).
+   - Bổ sung vào Mục 2.3 phần **Lực kiểm định (Power & MDES)** và giao thức **LOOCV không rò rỉ dữ liệu + đánh giá hiệu chuẩn/Brier/rủi ro FP vs FN tại ngưỡng ≥ 3,0 log₁₀** (kèm trích dẫn Newcombe 1998, Geroldinger et al. 2023).
+3. **Mục 3 (Kết quả nghiên cứu):**
+   - Cập nhật **Bảng 3 & Bảng 4** để bổ sung gọn **Khoảng tin cậy 95% (Welch/Bootstrap/Wilson/Newcombe/Wald/HC3)** và chỉ số **Power (`94,7%` Welch; `93,6%` MC Fisher)**.
+   - Giữ nguyên 5 Hình đầu (`Hình 1`..`Hình 5` từ `fig1`, `fig2`, `fig6`, `fig7`, `fig3`).
+   - **Thêm mới Mục 3.5. Đánh giá dự báo ngoài mẫu, hiệu chuẩn xác suất và rủi ro an toàn sinh học**, gồm **Bảng 5** (so sánh OLS vs Tobit LOOCV `RMSE`, `MAE`, `R²` âm; AUROC `0,733 [0,417–1,000]`; Brier `0,2003` vs baseline nền `0,1918`; hiệu chuẩn slope `0,593 [−0,183; 1,368]`; ngưỡng `0,50` và `0,70`: FP `P11`, FN `P28, P30`; độ nhạy biên `P14 = 3,00` -> AUROC `0,6508`) và chèn **Hình 6**: `![Hiệu năng dự báo ngoài mẫu LOOCV và hiệu chuẩn ngưỡng 3 log10](../output/figures/fig8_calibration_risk_v2.png)`.
+4. **Mục 4 (Thảo luận) & Mục 5 (Kết luận):**
+   - Trong Mục 4.1/4.2: nhấn mạnh phân tách rạch ròi giữa **giá trị suy luận điều chỉnh nhiễu của Tobit (`β_rắn = −1,998, p = 0,0032`)** với **hạn chế dự báo ngoài mẫu (`R²` LOOCV âm, Brier cao hơn mô hình nền)**, đồng thời thảo luận cân bằng phân nhóm (vi sinh vật Gram âm/Gram dương, đối chứng nước vs PBS, `TB đều bài` vs `cấp bài`, và việc 3/3 bài động vật thiếu pH ngăn ngoại suy trực tiếp).
+   - Trong Mục 4.3: lồng ghép **giới hạn đạo đức & an toàn triển khai (Human-in-the-loop: kết quả thứ cấp không thay thế kiểm nghiệm vi sinh trực tiếp để phê duyệt xuất lô)** và **4 hạn chế + khuyến nghị PAW tại chỗ 2 đầu phun**.
+5. **Tài liệu tham khảo & Phụ lục A:**
+   - Giữ nguyên 22 tài liệu `[1]`–`[22]` (sửa `[1]`..`[22]` khớp y hệt `paper_standard_v3.md`), **bổ sung 3 tài liệu phương pháp thống kê chuẩn DOI** `[23]` Sterne et al. (2009), `[24]` Newcombe (1998), `[25]` Geroldinger et al. (2023).
+   - Giữ nguyên **Phụ lục A (`Bảng A1`)** và bổ sung ngắn kết quả độ nhạy ranh giới `P14 = 3,00` (`N=22 Fisher p = 0,0089; N=16 LOOCV AUROC = 0,6508`).
+
+Bắt đầu câu trả lời ngay bằng tiêu đề `# Hiệu quả khử khuẩn...` (toàn văn `archive/paper_standard_v4.md`, không viết lời dẫn thừa).
+
+--- BẢN GỐC `archive/paper_standard_v3.md` ---
+# Hiệu quả khử khuẩn của nước hoạt hóa plasma (PAW) trên thực phẩm rắn so với môi trường lỏng: Phân tích thứ cấp từ 22 nghiên cứu thực nghiệm
+
+> Sinh viên thực hiện: [Điền Họ và tên — MSSV — Lớp] | Giảng viên hướng dẫn: [Điền Học vị, Họ tên Giảng viên] | Học phần: Phương pháp Thống kê — Đại học Bách khoa Hà Nội (2026)
+
+## Tóm tắt
+
+**Bối cảnh và mục tiêu:** Nước hoạt hóa plasma (PAW) giúp diệt khuẩn không dư lượng clo, nhưng hiệu quả công bố dao động rất mạnh từ gần 0 đến trên 6,0 log₁₀ CFU. Nghiên cứu này lượng hóa chênh lệch hiệu lực của PAW đơn thuần giữa môi trường lỏng/tại chỗ và thực phẩm rắn tạo sẵn, đồng thời tách tác động của nền mẫu khỏi pH, thời gian tiếp xúc và dữ liệu bị chặn ngưỡng phát hiện (LOD).
+
+**Phương pháp:** Từ 40 bài báo Open Access trên OpenAlex (2016–2026), sàng lọc thu được 22 nghiên cứu độc lập sạch (120 điều kiện). Mỗi bài chỉ lấy 1 đại diện chuẩn để tránh lặp giả; dữ liệu được kiểm định bằng Welch's *t*, Mann–Whitney *U*, Log-Rank, hồi quy kiểm duyệt Tobit MLE và phân tích nội bài.
+
+**Kết quả:** Trên 20 bài không bị chặn LOD, nhóm lỏng/tại chỗ đạt 3,828 ± 1,501 log₁₀ CFU, cao hơn 2,313 log₁₀ so với thực phẩm rắn tạo sẵn (1,514 ± 1,111 log₁₀; Welch *p* = 0,0017; Mann–Whitney *p* = 0,0049). Trên cả 22 bài, tỷ lệ đạt mốc diệt ≥ 3,0 log₁₀ chênh 90,9% (10/11) so với 18,2% (2/11; Fisher *p* = 0,0019). Sau khi hiệu chỉnh pH và thời gian bằng Tobit MLE (*N* = 16, LR χ² = 11,01, *p* = 0,0117), nền thực phẩm rắn vẫn giảm −1,998 log₁₀ (*p* = 0,0032) và ổn định qua 16 vòng kiểm định LOSO.
+
+**Kết luận:** Nền hữu cơ trên thực phẩm rắn làm suy giảm đáng kể hiệu quả của PAW tạo sẵn; ứng dụng thực tế trên thịt cá hoặc nông sản tự nhiên cần ưu tiên cơ chế phóng điện tại chỗ.
+
+**Từ khóa:** Nước hoạt hóa plasma (PAW); khử khuẩn thực phẩm; phân tích thứ cấp; ngưỡng phát hiện (LOD); hồi quy Tobit.
+
+---
+
+## 1. Giới thiệu
+
+### 1.1. Bối cảnh và cơ chế khử khuẩn của nước hoạt hóa plasma (PAW)
+
+Trong bảo quản thực phẩm phi nhiệt, nước hoạt hóa plasma (PAW) được tạo ra bằng cách phóng điện plasma lạnh ở áp suất khí quyển (như đầu phun plasma jet, phóng điện rào cản điện môi DBD hoặc hồ quang trượt) tiếp xúc với nước cất hay nước sạch [1, 7, 10]. Quá trình này làm giảm sâu pH của nước xuống vùng axit (thường 2,0–3,5), nâng cao thế oxy hóa–khử (ORP) và sinh ra hỗn hợp các gốc oxy và nitơ hoạt tính (RONS) gồm H₂O₂, O₃, NO₂⁻, NO₃⁻ và ONOOH [1, 7, 12]. Nhờ khả năng phá hủy màng tế bào vi sinh vật và tự phân rã sau xử lý, PAW được xem là giải pháp thay thế thân thiện môi trường cho nước clo truyền thống.
+
+Trong vi sinh thực phẩm, hiệu quả diệt khuẩn thường được biểu diễn theo thang logarit cơ số 10 (log₁₀ CFU/mL hoặc CFU/g) vì mật độ vi khuẩn ban đầu thường ở mức hàng triệu tế bào (10⁶ CFU). Mức giảm 1 log₁₀ tương ứng diệt 90% vi khuẩn (còn 1/10), 2 log₁₀ tương ứng diệt 99%, mốc ≥ 3,0 log₁₀ tương ứng diệt ≥ 99,9% (ngưỡng khử nhiễm thực tiễn tốt), và 6 log₁₀ tương ứng diệt 99,9999%. Về mặt công nghệ, các nghiên cứu áp dụng PAW theo hai chế độ chính: xử lý **tại chỗ (in-situ)** — bật máy phóng điện liên tục trong lúc rửa mẫu để duy trì dòng gốc hoạt tính đời sống ngắn [4, 7], và xử lý **tạo sẵn (off-site)** — tạo bình PAW trước rồi mới mang đi ngâm rửa thực phẩm [2, 5, 19].
+
+### 1.2. Thực trạng mâu thuẫn và khoảng trống nghiên cứu
+
+Mặc dù PAW được kỳ vọng ứng dụng rộng rãi, tổng quan các nghiên cứu công bố cho thấy một nghịch lý rõ rệt giữa môi trường thử nghiệm. Trong ống nghiệm chứa huyền phù vi khuẩn lỏng hoặc khi rửa vỏ trứng trơn ngay tại bể phóng điện, PAW thường đạt mức diệt 3,0 đến trên 6,0 log₁₀ CFU [1, 3, 4, 6, 7, 10–12]. Ngược lại, khi dùng PAW tạo sẵn để ngâm rửa thực phẩm rắn ngoài thực tế như thịt gà [2], phi-lê cá chép [19], rau bina [5], giá đỗ [17] hay khoai tây cắt tươi [22], hiệu quả khử nhiễm thường sụt xuống chỉ quanh −0,01 đến 1,60 log₁₀ CFU/g, ngoại trừ một số thí nghiệm gây nhiễm nhân tạo bề mặt lá hoặc quả trơn với PAW rất axit (pH ≤ 2,8) [16, 18].
+
+Hiện tượng suy giảm này cho thấy khoảng trống thực nghiệm quan trọng: kết quả tích cực trong ống nghiệm chưa phản ánh đúng khả năng diệt khuẩn trên nền thực phẩm giàu đạm, lipid và có khe nhám che chắn. Đồng thời, các tổng hợp số liệu thứ cấp thông thường dễ vướng ba lỗ hổng về phương pháp thống kê khiến kết luận bị sai lệch:
+
+- **Sai lệch do lặp giả (pseudoreplication):** Nhiều bài báo công bố hàng chục dòng thí nghiệm lặp lại yếu tố trên cùng một lô mẫu; nếu gộp tất cả các dòng vào chung một phép kiểm định thì cỡ mẫu bị thổi phồng giả tạo và giá trị *p* trở nên lạc quan quá mức.
+- **Xử lý chưa chuẩn dữ liệu bị chặn ngưỡng phát hiện (LOD):** Các thí nghiệm đạt khử khuẩn hoàn toàn dưới giới hạn đếm khuẩn lạc thường chỉ báo cáo cận dưới như ≥ 4,0 log₁₀ [10] hoặc > 6,0 log₁₀ [12]. Nếu loại bỏ các bài này hoặc gán cứng cận LOD như giá trị chính xác, ước lượng chênh lệch sẽ bị lệch cắt cụt.
+- **Thiếu mô hình đa biến ở cấp bài nghiên cứu độc lập:** Chưa có nhiều phân tích tách bạch xem mức sụt giảm hiệu quả trên thực phẩm rắn là do bản chất nền mẫu và chế độ tạo sẵn hay chỉ là hệ quả gián tiếp của sự chênh lệch pH và thời gian tiếp xúc giữa các nghiên cứu.
+
+### 1.3. Mục tiêu và giả thuyết nghiên cứu
+
+Để lấp các khoảng trống trên, nghiên cứu này xây dựng kho dữ liệu sạch gồm 22 nghiên cứu độc lập về PAW đơn thuần (2016–2026) nhằm giải quyết ba mục tiêu cụ thể và kiểm chứng ba giả thuyết tương ứng:
+
+- **Mục tiêu 1 (So sánh tầng nền mẫu và chế độ xử lý):** Lượng hóa độ chênh lệch hiệu quả diệt khuẩn (mức giảm log₁₀ và tỷ lệ đạt mốc ≥ 3,0 log₁₀) giữa nhóm huyền phù lỏng/rửa tại chỗ và nhóm thực phẩm rắn xử lý bằng PAW tạo sẵn, kể cả khi bảo toàn các nghiên cứu bị chặn ngưỡng phát hiện LOD. *(Giả thuyết H₁: Nhóm huyền phù/tại chỗ có mức giảm vi sinh cao hơn đáng kể so với thực phẩm rắn tạo sẵn).*
+- **Mục tiêu 2 (Kiểm soát đồng thời độ axit và thời gian tiếp xúc):** Xác định xem nền thực phẩm rắn còn làm suy giảm hiệu quả diệt khuẩn hay không sau khi giữ cố định pH và thời gian tiếp xúc trong mô hình hồi quy đa biến cấp nghiên cứu độc lập (Tobit MLE so sánh với OLS). *(Giả thuyết H₂: Sau khi hiệu chỉnh pH và thời gian, hệ số tác động của nền thực phẩm rắn vẫn âm và có ý nghĩa thống kê).*
+- **Mục tiêu 3 (Làm rõ vai trò vận hành và cấu trúc mô nội bài):** Đánh giá tác động của các thông số thiết kế như thời gian rửa, số đầu phun plasma, thể tích nước, nồng độ H₂O₂, loại mô và chủng vi khuẩn trong các thực nghiệm có thiết kế yếu tố đầy đủ. *(Giả thuyết H₃: Thời gian tiếp xúc, số đầu phun và cấu trúc bề mặt/mô tạo ra khác biệt có ý nghĩa ngay trong cùng một nghiên cứu).*
+
+---
+
+## 2. Đối tượng và Phương pháp nghiên cứu
+
+### 2.1. Nguồn dữ liệu và quy trình sàng lọc
+
+Dữ liệu thứ cấp được thu thập có hệ thống từ cơ sở dữ liệu OpenAlex cho các công bố thực nghiệm sơ cấp Open Access giai đoạn 2016–2026 qua hai đợt tìm kiếm: đợt 1 gồm 26 bài báo PAW tổng quát và đợt 2 mở rộng có mục tiêu thêm 14 bài báo trên thực phẩm rắn (tổng cộng 40 bài báo toàn văn dạng PDF). Quy trình sàng lọc được tóm tắt trong Bảng 1 dựa trên bốn tiêu chuẩn bắt buộc: (1) nghiên cứu thực nghiệm sử dụng PAW vật lý (loại bỏ bài tổng quan và ứng dụng huyết tương máu y học); (2) báo cáo định lượng mức giảm mật độ vi sinh bằng log₁₀ CFU hoặc phần trăm giảm quy đổi hợp lệ sang log₁₀; (3) tách riêng được nhánh chỉ dùng PAW đơn thuần khỏi các tác nhân phối hợp (siêu âm, xung điện trường PEF, chất phủ chitosan/axit tannic, hạt nano bạc hoặc dung dịch đệm pH kiềm TRIS); và (4) thống nhất nội bộ về đơn vị đo và thông số lý hóa.
+
+**Bảng 1.** Quy trình sàng lọc tài liệu từ 40 công bố toàn văn về 22 nghiên cứu độc lập đưa vào phân tích định lượng.
+
+| Bước sàng lọc | Số bài báo | Tiêu chí áp dụng trực tiếp trên toàn văn |
+|---|---:|---|
+| 1. Thu thập ban đầu | 40 bài | Truy xuất OpenAlex (26 bài PAW tổng quát; 14 bài tập trung thực phẩm rắn). |
+| 2. Loại trừ trực tiếp | −15 bài | Dùng nhánh phối hợp hóa/lý (axit tannic), đệm TRIS pH 7,3, đối tượng nông học không vi sinh, trùng dữ liệu hoặc thiếu bảng CFU. |
+| 3. Giữ làm nền tham khảo | −3 bài | Chỉ báo cáo cận chung trên mô động vật, chỉ số nảy mầm hạt ngày 7 hoặc mâu thuẫn pH nội bộ không giải quyết được. |
+| 4. Kho định lượng cuối cùng | **22 bài** | 120 điều kiện PAW đơn thuần; cân bằng 11 bài Huyền phù/Tại chỗ và 11 bài Thực phẩm rắn; 16 bài đủ pH và thời gian cho hồi quy đa biến. |
+
+Sau sàng lọc, 22 nghiên cứu độc lập [1–22] được chuẩn hóa thành bảng dữ liệu chi tiết gồm 120 dòng điều kiện PAW đơn thuần và bảng đại diện cấp nghiên cứu (*N* = 22). Để người đọc tiện đối chiếu với các đồ thị trực quan ở Mục 3, các ký hiệu viết tắt từ P01 đến P38 trên hình tương ứng trực tiếp với số thứ tự [1]–[22] trong Danh mục Tài liệu tham khảo. Các ô bị lỗi nhân bản bảng in từ bài gốc (8 ô da trơn tại [2]), số liệu từ dung dịch H₂O₂ mô phỏng tại [6] và giá trị dưới ngưỡng phát hiện ("ND") được làm sạch hoàn toàn, không gán tùy tiện "ND" bằng số 0.
+
+### 2.2. Thiết kế nhóm so sánh và hệ thống biến số
+
+Để kiểm định Mục tiêu 1 và Mục tiêu 2, 22 nghiên cứu độc lập được chia cân bằng thành hai nhóm đối chứng tự nhiên (11 so với 11 bài):
+
+- **Nhóm 1 — Huyền phù lỏng / Rửa tại chỗ (*n* = 11 bài):** Gồm 9 nghiên cứu thử nghiệm vi khuẩn tự do trong dung dịch nước sạch [1, 3, 6, 8–12, 14] và 2 nghiên cứu rửa vỏ trứng ngay trong bồn đang phóng điện plasma [4, 7]. Trong nhóm này có 2 nghiên cứu đạt mức khử khuẩn chạm trần giới hạn phát hiện LOD (≥ 4,0 log₁₀ ở [10] và > 6,0 log₁₀ ở [12]).
+- **Nhóm 2 — Thực phẩm rắn xử lý bằng PAW tạo sẵn (*n* = 11 bài):** Gồm 3 nghiên cứu nền giàu đạm động vật (thịt gà [2], phi-lê cá chép [19], tôm thẻ [20]), 6 nghiên cứu nông sản mang hệ vi sinh tự nhiên (rau bina [5], váng đậu [13], rau mầm củ cải [15], giá đỗ [17], dâu tây [21], khoai tây cắt tươi [22]) và 2 nghiên cứu bề mặt nông sản trơn gây nhiễm vi khuẩn thuần chủng (dâu tây [16], xà lách [18]).
+
+Hệ thống biến số gồm ba nhóm: (1) **biến đầu ra (*Y*)** là mức giảm mật độ vi sinh (log₁₀ CFU/mL hoặc CFU/g), biến nhị phân đạt mốc ≥ 3,0 log₁₀ và chỉ báo bị chặn phải LOD (δ = 0 cho hai bài chạm trần [10, 12]); (2) **biến giải thích cấp nghiên cứu (*X*)** gồm phân nhóm nền mẫu/chế độ xử lý, độ axit PAW (pH), thời gian tiếp xúc (phút) và loại đối chứng nền (rửa nước vô trùng/PBS so với mẫu ban đầu chưa rửa); và (3) **biến nội bài** gồm nồng độ các gốc hoạt tính (H₂O₂, NO₂⁻, NO₃⁻, O₃ theo mg/L), ORP (mV), số đầu phun plasma, thể tích nước (mL), nhiệt độ (°C), độ dày mô và chủng vi khuẩn (*E. coli* so với *S. aureus*). Để chống lặp giả ở cấp toàn kho, mỗi bài báo chỉ đóng góp **một đại diện chuẩn duy nhất** ưu tiên PAW mới tạo, đối chứng nước sạch khi tách được và cấu hình trung tâm hoặc tối ưu do tác giả gốc xác lập (đồng thời giữ nguyên 5 kịch bản đổi đại diện và tách đối chứng nước/PBS trong Phụ lục A để kiểm chứng độ nhạy).
+
+### 2.3. Quy trình phân tích thống kê
+
+Chiến lược phân tích được triển khai trên Python 3.11 theo kiến trúc hai tầng gắn trực tiếp với ba mục tiêu đề ra:
+
+1. **Tầng 1 — Cấp nghiên cứu độc lập (*N* = 20 không bị chặn & *N* = 22 toàn kho):**
+   - *Mô tả và kiểm định chuẩn:* Tính trung bình ± độ lệch chuẩn (SD), trung vị và khoảng tứ phân vị (IQR); kiểm tra phân phối chuẩn (Shapiro–Wilk) và đồng nhất phương sai (Levene).
+   - *So sánh nhóm (Mục tiêu 1):* Dùng Welch's *t*-test và Mann–Whitney *U* kèm kích thước hiệu ứng (Cohen's *d*, rank-biserial *r*) trên 20 bài có giá trị liên tục chính xác; dùng Kruskal–Wallis *H* (kèm hậu kiểm Holm) khi tách riêng 3 tầng (huyền phù lỏng, vỏ trứng tại chỗ, thực phẩm rắn). Khi đưa cả 2 bài bị chặn LOD vào (*N* = 22), áp dụng đường cong vượt ngưỡng Kaplan–Meier, kiểm định Log-Rank, Peto–Prentice và hồi quy hai nhóm Gaussian Tobit MLE bị chặn phải; đồng thời dùng Fisher's Exact và Chi-square kiểm định tỷ lệ đạt mốc ≥ 3,0 log₁₀.
+   - *Hồi quy đa biến và độ ổn định (Mục tiêu 2):* Trên 16 nghiên cứu báo cáo đầy đủ cả pH và thời gian tiếp xúc (9 huyền phù/tại chỗ và 7 thực phẩm rắn [5, 15–18, 21, 22]), chạy mô hình Gaussian Tobit MLE đa biến (hiệu chỉnh đồng thời pH và thời gian, bảo toàn hai điểm bị chặn phải [10, 12]) song song với hồi quy OLS thông thường (*N* = 14 khi bỏ điểm bị chặn, kèm sai số chuẩn vững HC3, kiểm tra đa cộng tuyến VIF, Shapiro–Wilk và Breusch–Pagan). Độ nhạy mô hình được kiểm tra bằng quy trình rút lần lượt từng nghiên cứu toàn kho (*Leave-One-Study-Out* — LOSO).
+2. **Tầng 2 — Phân tích nội bài hoàn chỉnh (Mục tiêu 3):** Thực hiện kiểm định ghép cặp (Paired *t* và Wilcoxon) trên 18 khối thiết kế trực giao L₉ của [2] và 12 cặp của [7]; phân tích phương sai một chiều (One-Way ANOVA) cho thời gian rửa của [4]; Balanced Two-Way Blocked ANOVA cho tương tác đầu phun × thể tích của [7]; và hồi quy OLS nội bài tại [2] (36 ô sạch) và [7] (15 cấu hình 2 đầu phun đủ hóa lý). Ngưỡng ý nghĩa thống kê chọn α = 0,05 (hai phía).
+
+---
+
+## 3. Kết quả nghiên cứu
+
+### 3.1. Phân bố hiệu quả khử khuẩn trên 22 nghiên cứu độc lập
+
+Bảng 2 và Hình 1 trình bày bức tranh tổng quan về hiệu lực bất hoạt vi sinh vật của PAW đơn thuần trên 22 nghiên cứu độc lập. Trên 20 nghiên cứu có giá trị liên tục không bị chặn LOD, mức giảm mật độ vi sinh đạt trung vị **2,745 log₁₀** (trung bình 2,555 ± 1,730, dao động từ −0,010 đến 6,000 log₁₀). Kiểm định Shapiro–Wilk (*p* = 0,4000) và Levene (*p* = 0,5626) cho thấy phân phối chưa vi phạm giả định chuẩn và đồng nhất phương sai, đủ điều kiện áp dụng đồng thời các kiểm định tham số và phi tham số. Khi gộp cả 2 nghiên cứu chạm trần LOD ([10] ≥ 4,0 và [12] > 6,0) vào tập *N* = 22, mức trung vị tăng lên 3,065 log₁₀ (2,778 ± 1,822).
+
+**Bảng 2.** Thống kê mô tả mức giảm mật độ vi sinh (log₁₀ CFU) ở cấp nghiên cứu độc lập theo toàn kho và từng phân tầng nền mẫu.
+
+| Nhóm / Phân tầng nghiên cứu | Số bài (*n*) | Trung bình ± SD | Trung vị (IQR) | Min – Max | Shapiro–Wilk *p* |
+|---|---:|---:|---:|---:|---:|
+| Toàn kho không bị chặn LOD | 20 bài | 2,555 ± 1,730 | 2,745 (2,498) | −0,010 – 6,000 | 0,4000 |
+| Tầng 1a: Huyền phù lỏng (không bị chặn) | 7 bài | 3,874 ± 1,730 | 4,000 (1,940) | 0,800 – 6,000 | 0,7234 |
+| Tầng 1b: Vỏ trứng rửa tại chỗ | 2 bài | 3,665 ± 0,049 | 3,665 (0,035) | 3,630 – 3,700 | — |
+| Tầng 1c: Thực phẩm rắn PAW tạo sẵn | 11 bài | 1,514 ± 1,111 | 1,260 (1,125) | −0,010 – 3,460 | 0,4923 |
+| Toàn kho gồm 2 bài cận LOD | 22 bài | 2,778 ± 1,822 | 3,065 (2,710) | −0,010 – 6,000 | 0,2862 |
+
+![Hiệu quả khử nhiễm PAW đơn thuần trên 22 nghiên cứu độc lập](../output/figures/fig1_study_overview.png)
+*Hình 1. Mức giảm mật độ vi sinh vật chính của PAW đơn thuần trên 22 nghiên cứu độc lập, phân màu theo nền mẫu và chế độ phóng điện (đường nét đứt dọc đánh dấu ngưỡng đạt khử nhiễm tốt 3,0 log₁₀).*
+
+Trên Hình 1, sự phân tách giữa hai nhóm hiện lên rõ rệt ngay bằng trực quan: nhóm thực phẩm rắn (màu đỏ) tập trung chủ yếu ở nửa dưới đồ thị với 9/11 bài nằm dưới đường mốc 3,0 log₁₀, trong khi phần lớn các nghiên cứu huyền phù lỏng và rửa tại chỗ đều vượt qua mốc này.
+
+### 3.2. So sánh hiệu quả giữa nhóm Huyền phù/Tại chỗ và Thực phẩm rắn (Mục tiêu 1)
+
+Kết quả kiểm định hai nhóm và phân tầng (Bảng 3, Hình 2 và Hình 3) khẳng định giả thuyết **H₁**: hiệu quả khử khuẩn trên huyền phù lỏng và rửa tại chỗ vượt trội rõ rệt so với thực phẩm rắn dùng PAW tạo sẵn.
+
+**Bảng 3.** Kết quả so sánh mức giảm log₁₀ và tỷ lệ đạt ngưỡng ≥ 3,0 log₁₀ giữa hai nhóm nghiên cứu.
+
+| Phép kiểm định | Cỡ mẫu | Nhóm 1 vs Nhóm 2 | Giá trị thống kê & *p*-value | Kích thước hiệu ứng / Ý nghĩa |
+|---|---:|---|---|---|
+| Welch's *t*-test (liên tục) | *N* = 20 (9 vs 11) | 3,828 vs 1,514 log₁₀ | *t* = 3,842 (*p* = 0,0017) | Chênh 2,313 log₁₀; *d* = 1,78 |
+| Mann–Whitney *U* (phi tham số) | *N* = 20 (9 vs 11) | Trung vị 3,70 vs 1,26 | *U* = 87,0 (*p* = 0,0049) | Rank-biserial *r* = 0,76 |
+| Log-Rank (bảo toàn 2 bài LOD) | *N* = 22 (11 vs 11) | Gồm [10] ≥ 4 & [12] > 6 | χ² = 14,90 (*p* = 0,0001) | Peto–Prentice *p* = 0,0014 |
+| Tobit MLE 2 nhóm (bị chặn phải) | *N* = 22 (11 vs 11) | 2 điểm bị chặn phải | LR χ² = 15,25 (*p* = 9,44 × 10⁻⁵) | β_rắn = −2,687 (*p* = 3,44 × 10⁻⁶) |
+| Kruskal–Wallis 3 tầng | *N* = 20 / *N* = 22 | Huyền phù / Tại chỗ / Rắn | *H* = 8,168 (*p* = 0,0168) | *N* = 22: *H* = 10,164 (*p* = 0,0062) |
+| Bảng chéo ≥ 3,0 log₁₀ | *N* = 22 (11 vs 11) | 10/11 (90,9%) vs 2/11 (18,2%) | Fisher *p* = 0,0019 (χ² = 11,73) | Cramér's *V* = 0,730 (kỳ vọng min = 5,00) |
+
+Cụ thể, trên tập chính không bị chặn (*N* = 20, Hình 2A), nhóm Huyền phù/Tại chỗ đạt trung bình **3,828 ± 1,501 log₁₀**, cao hơn **2,313 log₁₀** so với Thực phẩm rắn tạo sẵn (**1,514 ± 1,111 log₁₀**; Welch *t* = 3,842, *p* = 0,0017; Mann–Whitney *p* = 0,0049). Kích thước hiệu ứng đạt mức rất lớn (Cohen's *d* = 1,78; *r* = 0,76). Khi giữ cả hai nghiên cứu chạm trần LOD vào phân tích sống còn (*N* = 22), đường cong vượt ngưỡng khẳng định sự khác biệt càng mạnh hơn với kiểm định Log-Rank (*p* = 0,0001), Peto–Prentice (*p* = 0,0014) và Tobit 2 nhóm (β = −2,687, *p* = 3,44 × 10⁻⁶). Nếu tách riêng làm 3 tầng (huyền phù lỏng, vỏ trứng tại chỗ và thực phẩm rắn), kiểm định Kruskal–Wallis vẫn giữ ý nghĩa thống kê trên cả *N* = 20 (*H* = 8,168, *p* = 0,0168, ε² = 0,363; hậu kiểm Holm huyền phù vs rắn *p* = 0,0462) và *N* = 22 (*H* = 10,164, *p* = 0,0062).
+
+![So sánh hai nhóm cấp nghiên cứu và ghép cặp P02](../output/figures/fig2_two_group_comparisons.png)
+*Hình 2. (A) Phân bố mức giảm log₁₀ ở cấp nghiên cứu không bị chặn (*N* = 20); (B) Xu hướng nhất quán trong nghiên cứu thịt gà [2] khi *E. coli* luôn nhạy cảm hơn *S. aureus* trên toàn bộ 18 cặp thí nghiệm.*
+
+Ở thước đo phân loại theo ngưỡng khử nhiễm thực tiễn **≥ 3,0 log₁₀** trên toàn bộ 22 nghiên cứu (Hình 3A), tỷ lệ đạt chuẩn ở nhóm Huyền phù/Tại chỗ là **90,9% (10/11 bài)** so với chỉ **18,2% (2/11 bài)** ở nhóm Thực phẩm rắn tạo sẵn (Fisher's Exact *p* = 0,0019; χ² = 11,73, *p* = 0,0006; Cramér's *V* = 0,730; tần số kỳ vọng ô nhỏ nhất đạt đúng 5,00). Hai ngoại lệ hiếm hoi đạt trên 3 log₁₀ trong nhóm rắn đều là nông sản bề mặt trơn được gây nhiễm nhân tạo và rửa bằng PAW pH ≤ 2,8 trong 10–15 phút (dâu tây 3,13 [16] và xà lách 3,46 [18]); không có bài nào trong 9 nghiên cứu thực phẩm rắn còn lại (thịt, cá, tôm, rau củ tự nhiên) chạm mốc này. Toàn bộ chênh lệch trên giữ nguyên ý nghĩa qua 5 kịch bản độ nhạy (loại bản thảo tiền công bố, thay đổi đại diện ở 4 và 6 bài, và tách riêng nhóm đối chứng nước/PBS — chi tiết tại Bảng A1, Phụ lục A).
+
+![Tỷ lệ đạt ngưỡng 3 log theo nền mẫu và chế độ](../output/figures/fig6_threshold_3log_rates.png)
+*Hình 3. Tỷ lệ đạt ngưỡng khử nhiễm ≥ 99,9% (3,0 log₁₀) ở cấp nghiên cứu độc lập (A, *N* = 22) và khi thống kê thăm dò theo từng dòng điều kiện riêng lẻ (B, *N* = 117).*
+
+### 3.3. Tác động độc lập của nền thực phẩm rắn sau khi hiệu chỉnh pH và thời gian (Mục tiêu 2)
+
+Để kiểm chứng giả thuyết **H₂**, mô hình hồi quy đa biến cấp nghiên cứu độc lập (1 quan sát/bài) được xây dựng trên 16 nghiên cứu báo cáo đầy đủ đồng thời cả độ axit PAW (pH) và thời gian tiếp xúc (gồm 9 nghiên cứu huyền phù/tại chỗ và 7 nghiên cứu thực phẩm rắn). Kết quả đối chiếu giữa mô hình Gaussian Tobit MLE bảo toàn dữ liệu bị chặn phải và mô hình OLS thông thường được trình bày trong Bảng 4 và Hình 4.
+
+**Bảng 4.** Mô hình hồi quy đa biến cấp nghiên cứu độc lập lượng hóa tác động của nền thực phẩm rắn khi giữ cố định pH và thời gian tiếp xúc.
+
+| Mô hình & Biến giải thích | Hệ số β | Sai số chuẩn (SE) | Giá trị *p* | Chẩn đoán & Độ ổn định |
+|---|---:|---:|---:|---|
+| **Gaussian Tobit MLE (*N* = 16, gồm 2 bài LOD)** | | | | **LR χ²(3) = 11,01, *p* = 0,0117; σ = 1,247** |
+| Hệ số chặn (Intercept) | +5,0426 | 1,9569 | 0,0100 | Bỏ bài dùng pH chuyển bảng (*N* = 15): |
+| Độ axit PAW (pH) | −0,5553 | 0,6275 | 0,3762 | LR *p* = 0,0164; β_rắn = −1,949 (*p* = 0,0081) |
+| Thời gian tiếp xúc (phút) | +0,0269 | 0,0189 | 0,1534 | LOSO 16 vòng: β_rắn trong [−2,331; −1,787], |
+| Nền Thực phẩm rắn off-site | **−1,9984** | 0,6785 | **0,0032** | mọi Wald *p* ≤ 0,0148 |
+| **OLS bỏ 2 bài LOD (*N* = 14, *df* = 10)** | | | *(p OLS / p HC3)* | ***R*² = 0,371; Shapiro *p* = 0,473; BP *p* = 0,748** |
+| Độ axit PAW (pH) | −0,3948 | 0,7271 | 0,5990 / 0,6072 | VIF = 1,117 |
+| Thời gian tiếp xúc (phút) | +0,0078 | 0,0246 | 0,7589 / 0,8438 | VIF = 1,102 |
+| Nền Thực phẩm rắn off-site | **−1,7205** | 0,7659 | **0,0485 / 0,0407** | LOSO 14 vòng: β_rắn trong [−2,079; −1,406] |
+
+![Đường cong vượt ngưỡng bị chặn phải và hồi quy Tobit cấp bài](../output/figures/fig7_censored_tobit_and_multivar.png)
+*Hình 4. (A) Đường cong vượt ngưỡng Kaplan–Meier trên toàn bộ 22 nghiên cứu bảo toàn 2 bài chạm trần LOD; (B) Mô hình Tobit đa biến (*N* = 16) minh họa hai đường xu hướng cách biệt ~2,0 log₁₀ ở cùng mức pH và thời gian 10 phút.*
+
+Mô hình Tobit MLE đạt ý nghĩa tổng thể cao (LR χ²(3) = 11,01, *p* = 0,0117). Khi giữ cố định cùng độ axit pH và cùng thời gian tiếp xúc, nền thực phẩm rắn xử lý bằng PAW tạo sẵn vẫn gắn với mức giảm hiệu lực **−1,998 log₁₀ (Wald *p* = 0,0032)** — rất khớp với khoảng cách hai đường hồi quy song song trên Hình 4B. Kết quả này giữ vững cả khi loại bỏ một bài vỏ trứng dùng pH chuyển bảng ([4], còn *N* = 15: β_rắn = −1,949, *p* = 0,0081) và duy trì liên tục qua toàn bộ 16 vòng kiểm tra rút từng nghiên cứu LOSO (β_rắn dao động hẹp trong [−2,331; −1,787], mọi *p* ≤ 0,0148). Ngược lại, nếu cắt bỏ hai bài hiệu lực cao bị chặn ngưỡng LOD để chạy OLS thông thường (*N* = 14), độ lớn ước lượng bị thu hẹp xuống −1,720 log₁₀ (*p* = 0,0485; *p* HC3 = 0,0407) và lực giải thích tổng thể yếu đi rõ rệt (*F* = 1,97, *p* = 0,1832).
+
+### 3.4. Yếu tố vận hành và cấu trúc mô trong các thực nghiệm điển hình (Mục tiêu 3)
+
+Bên cạnh sự khác biệt giữa các nghiên cứu, phân tích sâu ở tầng nội bài giải thích rõ cơ chế vật lý–hóa học chi phối hiệu lực PAW (Hình 5):
+
+- **Ảnh hưởng thời gian và tương tác đầu phun khi rửa tại chỗ (vỏ trứng [4, 7]):** Khi tăng thời gian rửa vỏ trứng tại chỗ từ 30 lên 120 giây ở [4] (Hình 5A), hiệu quả diệt *Salmonella* Enteritidis tăng từ dưới 2,5 lên trên 5,0 log₁₀ CFU/trứng (*F*(3, 20) = 244,61, *p* = 6,32 × 10⁻¹⁶; kịch bản bảo thủ *n* = 3 vẫn cho *p* = 5,06 × 10⁻⁷). Tại [7] (Hình 5B), phân tích phương sai hai nhân tố có chặn khối (*df* = 14) phát hiện tương tác rất mạnh giữa **số đầu phun × thể tích nước** (*F*(3, 14) = 27,78, *p* = 3,74 × 10⁻⁶, partial η² = 0,856): dùng 1 đầu phun khiến hiệu quả lao dốc từ 2,760 xuống còn 0,037 log₁₀ khi pha loãng nước lên 1000 mL (*p* = 1,43 × 10⁻⁵), trong khi dùng 2 đầu phun giữ ổn định ở 2,733–3,223 log₁₀. Trên 15 cấu hình 2 đầu phun của [7], hồi quy đa biến (*R*² = 0,846) chỉ ra hai động lực trực tiếp là nồng độ H₂O₂ (*p* = 0,0029) và thời gian tiếp xúc (*p* < 0,0001).
+- **Ảnh hưởng chủng vi khuẩn và nền mô trên thịt gà ([2]):** Thiết kế ghép cặp hoàn chỉnh theo 18 khối (36 ô sạch) trên thịt gà chứng minh PAW tạo sẵn chỉ đạt trung bình 0,245 ± 0,132 log₁₀, nhưng phân tách cực kỳ đồng nhất theo đặc tính sinh học: vi khuẩn Gram âm *E. coli* luôn dễ bị tiêu diệt hơn Gram dương *S. aureus* ở **18/18 cặp** (+0,071 ± 0,040 log₁₀, Wilcoxon *p* = 0,00019, Hình 2B), và bề mặt da thô mất khuẩn nhiều hơn mô cơ gà (+0,181 ± 0,066 log₁₀, Wilcoxon *p* = 7,63 × 10⁻⁶). Mô hình OLS trực giao 5 biến (nhiệt độ, thời gian, độ dày, chủng vi khuẩn, loại mô) giải thích **90,8% phương sai** (*R*² = 0,908, VIF = 1,000, Shapiro *p* = 0,1656, Breusch–Pagan *p* = 0,6099).
+
+![Phân tích đa nhóm ANOVA và tương tác thể tích P05 P10](../output/figures/fig3_multigroup_anova.png)
+*Hình 5. (A) Thời gian phóng điện rửa vỏ trứng tại chỗ làm tăng hiệu quả diệt khuẩn rõ rệt [4]; (B) Tương tác số đầu phun × thể tích nước ở [7] cho thấy 2 đầu phun khắc phục được hiệu ứng pha loãng ở 1000 mL.*
+
+---
+
+## 4. Thảo luận
+
+### 4.1. Bản chất sự phân hóa hiệu lực trên thực phẩm rắn
+
+Tổng hợp 11 nghiên cứu thực phẩm rắn cho thấy không phải mọi bề mặt rắn đều phản ứng giống nhau với PAW tạo sẵn. Ở các bề mặt lá/quả trơn được gây nhiễm nhân tạo vi khuẩn thuần chủng (dâu tây [16] và xà lách [18]), khi sử dụng PAW có độ axit cao (pH ≤ 2,8) ngâm trong 10–15 phút, hiệu quả vẫn có thể đạt 3,13–3,46 log₁₀ CFU/g. Tuy nhiên, đối với phần lớn thực phẩm rắn thực tế có **hệ vi sinh vật tự nhiên bám chặt dạng màng sinh học** (rau mầm, giá đỗ, rau bina, khoai tây [5, 13, 15, 17, 21, 22]) hoặc **nền mô giàu đạm và chất béo** (thịt gà, cá chép, tôm [2, 19, 20]), mức giảm đa số tụt xuống vùng −0,01 đến 2,49 log₁₀. Cơ chế giải thích là axit amin, protein và dịch tiết bề mặt tiêu thụ nhanh chóng các gốc oxy hóa (RONS) từ PAW tạo sẵn trước khi chúng tiếp cận được tế bào vi khuẩn nằm trong khe nhám vi mô [2, 19]. Ngược lại, chế độ xử lý tại chỗ trên vỏ trứng [4, 7] đạt 3,63–3,70 log₁₀ nhờ plasma liên tục bổ sung gốc hoạt tính sống ngắn ngay tại vùng rửa.
+
+### 4.2. Ý nghĩa về phương pháp luận thống kê
+
+Về mặt phương pháp, nghiên cứu này giải quyết đồng thời hai vấn đề thường gặp trong tổng hợp dữ liệu khoa học thực phẩm. Thứ nhất, việc chuẩn hóa **mỗi nghiên cứu một quan sát đại diện** loại bỏ hoàn toàn sai lệch lặp giả từ các bài báo có số dòng điều kiện lớn (như 36 ô ở [2] và 27 ô ở [7]), giúp đánh giá trung thực hơn so với thống kê cấp điều kiện thuần túy (như xu hướng ở Hình 3B). Thứ hai, việc so sánh trực tiếp giữa OLS bỏ điểm bị chặn (*N* = 14: β_rắn = −1,720, *p* = 0,0485) và Gaussian Tobit MLE (*N* = 16: β_rắn = −1,998, *p* = 0,0032) minh họa rõ cái giá của việc loại bỏ các ca diệt khuẩn đạt trần phát hiện LOD: khi bỏ qua các kết quả > 4–6 log₁₀, chênh lệch thực tế bị đánh giá thấp đi và lực thống kê bị suy giảm đáng kể.
+
+### 4.3. Hạn chế và khuyến nghị ứng dụng
+
+Nghiên cứu vẫn tồn tại bốn giới hạn cần lưu ý khi diễn giải: (1) Trong so sánh hai nhóm tổng hợp, yếu tố độ phức tạp của thực phẩm rắn đồng biến với chế độ PAW tạo sẵn (off-site), nên chưa tách rời hoàn toàn được đóng góp riêng lẻ của từng yếu tố nếu không có thêm thực nghiệm thực phẩm rắn phóng điện tại chỗ; (2) Kho dữ liệu gồm cả hai kiểu đối chứng nền (nước/PBS và mẫu ban đầu chưa rửa), song phân tích độ nhạy riêng tập đối chứng nước/PBS (Bảng A1) vẫn xác nhận chênh lệch có ý nghĩa (*p* = 0,0292–0,0444 theo Welch *t*); (3) Do thiếu báo cáo đồng bộ nồng độ H₂O₂, NO₂⁻, NO₃⁻ và O₃ ở phần lớn bài thực phẩm rắn, mô hình hóa lý chi tiết hiện mới thực hiện được ở cấp nội bài [7]; và (4) Kho dữ liệu có một nghiên cứu dạng bản thảo preprint [3], tuy nhiên loại trừ bài này hoàn toàn không làm thay đổi bất kỳ kết luận định lượng nào. Từ các bằng chứng trên, các nghiên cứu ứng dụng PAW tiếp theo trên thịt, thủy sản và rau củ tươi nên ưu tiên thử nghiệm **phóng điện tại chỗ (2 đầu phun)** hoặc phối hợp xử lý vật lý nhẹ (như siêu âm), đồng thời báo cáo bắt buộc nhóm đối chứng nước sạch và đầy đủ các chỉ số pH, ORP, RONS.
+
+---
+
+## 5. Kết luận
+
+1. **Về sự chênh lệch theo nền mẫu (Mục tiêu 1):** Trên 22 nghiên cứu độc lập sạch, hiệu quả diệt khuẩn trung bình của PAW trên huyền phù lỏng và rửa tại chỗ (**3,828 ± 1,501 log₁₀**, tỷ lệ đạt ≥ 3,0 log₁₀ là **90,9%**) cao hơn **2,313 log₁₀** so với thực phẩm rắn xử lý bằng PAW tạo sẵn (**1,514 ± 1,111 log₁₀**, chỉ **18,2%** đạt mốc; Welch *p* = 0,0017; Mann–Whitney *p* = 0,0049; Log-Rank *p* = 0,0001; Fisher *p* = 0,0019).
+2. **Về tác động độc lập của nền thực phẩm rắn (Mục tiêu 2):** Sau khi hiệu chỉnh đồng thời độ axit pH và thời gian tiếp xúc bằng hồi quy kiểm duyệt Gaussian Tobit MLE (*N* = 16), nền thực phẩm rắn tạo sẵn vẫn làm giảm hiệu lực **−1,998 log₁₀ (*p* = 0,0032)** và ổn định qua toàn bộ 16 vòng kiểm tra rút từng bài (LOSO [−2,331; −1,787]), cho thấy sự sụt giảm hiệu quả bắt nguồn từ chính cản trở của nền thực phẩm chứ không chỉ do khác biệt pH hay thời gian xử lý.
+3. **Về cơ chế vận hành nội bài (Mục tiêu 3):** Thời gian rửa tại chỗ ([4], *p* = 6,32 × 10⁻¹⁶), việc duy trì công suất phát RONS theo thể tích nước bằng 2 đầu phun ([7], tương tác *p* = 3,74 × 10⁻⁶; nồng độ H₂O₂ *p* = 0,0029), cùng sự khác biệt giữa vi khuẩn *E. coli* với *S. aureus* và cấu trúc bề mặt mô ([2], *R*² = 0,908) là những yếu tố kỹ thuật quyết định cần tối ưu hóa khi triển khai PAW ngoài phòng thí nghiệm.
+
+---
+
+## Tài liệu tham khảo
+
+1. Shen, J., Tian, Y., Li, Y., Ma, R., Zhang, Q., Zhang, J., & Fang, J. (2016). Bactericidal effects against *S. aureus* and physicochemical properties of plasma activated water stored at different temperatures. *Scientific Reports*, 6, 28505. https://doi.org/10.1038/srep28505 (Mã biểu đồ: P01)
+2. Royintarat, T., Choi, E. H., Boonyawan, D., Seesuriyachan, P., & Wattanutchariya, W. (2020). Chemical-free and synergistic interaction of ultrasound combined with plasma-activated water (PAW) to enhance microbial inactivation in chicken meat and skin. *Scientific Reports*, 10, 1559. https://doi.org/10.1038/s41598-020-58199-w (Mã biểu đồ: P02)
+3. Wang, Z., Wang, X., Xu, S., Zhou, R., Zhang, M., Li, W., Zhang, Z., Wang, L., Chen, J., Zhang, J., Guo, L., Pei, D., Liu, D., & Rong, M. (2024). Off-site production of plasma-activated water for efficient sterilization: The crucial role of high-valence NOx and new chemical pathways. *Water Research* (arXiv preprint arXiv:2407.01035). https://doi.org/10.1016/j.watres.2024.122541 (Mã biểu đồ: P04)
+4. Lin, C.-M., Chu, Y.-C., Hsiao, C.-P., Wu, J.-S., Hsieh, C.-W., & Hou, C.-Y. (2019). The optimization of plasma-activated water treatments to inactivate *Salmonella* Enteritidis (ATCC 13076) on shell eggs. *Foods*, 8(10), 520. https://doi.org/10.3390/foods8100520 (Mã biểu đồ: P05)
+5. Vaka, M. R., Sone, I., Álvarez, R. G., Walsh, J. L., Prabhu, L., Sivertsvik, M., & Fernández, E. N. (2019). Towards the next-generation disinfectant: Composition, storability and preservation potential of plasma activated water on baby spinach leaves. *Foods*, 8(12), 692. https://doi.org/10.3390/foods8120692 (Mã biểu đồ: P06)
+6. Rotondo, P. R., Aceto, D., Ambrico, M., Stellacci, A. M., Faretra, F., De Miccolis Angelini, R. M., & Ambrico, P. F. (2025). Physicochemical properties of plasma-activated water and associated antimicrobial activity against fungi and bacteria. *Scientific Reports*, 15, 5536. https://doi.org/10.1038/s41598-025-88369-7 (Mã biểu đồ: P08)
+7. Lin, C.-M., Hsiao, C.-P., Lin, H.-S., Liou, J. S., Hsieh, C.-W., Wu, J.-S., & Hou, C.-Y. (2020). The antibacterial efficacy and mechanism of plasma-activated water against *Salmonella* Enteritidis (ATCC 13076) on shell eggs. *Foods*, 9(10), 1491. https://doi.org/10.3390/foods9101491 (Mã biểu đồ: P10)
+8. Mentheour, R., & Machala, Z. (2022). Coupled antibacterial effects of plasma-activated water and pulsed electric field. *Frontiers in Physics*, 10, 895813. https://doi.org/10.3389/fphy.2022.895813 (Mã biểu đồ: P11)
+9. Lee, H. R., Lee, Y. S., You, Y. S., Huh, J. Y., Kim, K., Hong, Y. C., & Kim, C.-H. (2022). Antimicrobial effects of microwave plasma-activated water with skin protective effect for novel disinfectants in pandemic era. *Scientific Reports*, 12, 5968. https://doi.org/10.1038/s41598-022-10009-1 (Mã biểu đồ: P14)
+10. Miranda, F. S., Tavares, V. K. F., Gomes, M. P., Neto, N. F. A., Chiappim, W., Petraconi, G., Pessoa, R. S., & Koga-Ito, C. Y. (2023). Physicochemical characteristics and antimicrobial efficacy of plasma-activated water produced by an air-operated coaxial dielectric barrier discharge plasma. *Water*, 15(23), 4045. https://doi.org/10.3390/w15234045 (Mã biểu đồ: P15)
+11. Tsoukou, E., Delit, M., Treint, L., Bourke, P., & Boehm, D. (2021). Distinct chemistries define the diverse biological effects of plasma activated water generated with spark and glow plasma discharges. *Applied Sciences*, 11(3), 1178. https://doi.org/10.3390/app11031178 (Mã biểu đồ: P20)
+12. Simon, S., Salgado, B., Hasan, M. I., Sivertsvik, M., Fernández, E. N., & Walsh, J. L. (2022; online 2021). Influence of potable water origin on the physicochemical and antimicrobial properties of plasma activated water. *Plasma Chemistry and Plasma Processing*, 42, 377–393. https://doi.org/10.1007/s11090-021-10221-3 (Mã biểu đồ: P21)
+13. Zhai, Y., Liu, S., Xiang, Q., Lyu, Y., & Shen, R. (2019). Effect of plasma-activated water on the microbial decontamination and food quality of thin sheets of bean curd. *Applied Sciences*, 9(20), 4223. https://doi.org/10.3390/app9204223 (Mã biểu đồ: P24)
+14. Yao, Q., Xu, H., Zhuang, J., Cui, D., Ma, R., & Jiao, Z. (2023). Inhibition of fungal growth and aflatoxin B1 synthesis in *Aspergillus flavus* by plasma-activated water. *Foods*, 12(13), 2490. https://doi.org/10.3390/foods12132490 (Mã biểu đồ: P26)
+15. Joe, E. J., & Min, S. C. (2026). Effects of the integrated treatment of plasma-activated water and ultrasound on the microbial inactivation and quality of radish sprouts. *Food Engineering Progress*, 30, 260008. https://doi.org/10.13050/foodengprog.260008 (Mã biểu đồ: P27)
+16. Bakla, E., & Bağcı, U. (2025). Effect of plasma activated water on microbiological quality and shelf-life of strawberries. *International Journal of Innovative Approaches in Agricultural Research*, 9(2), 46–66. https://doi.org/10.29329/ijiaar.2025.1321.1 (Mã biểu đồ: P28)
+17. Yoon, S., Kwon, I. R., & Min, S. C. (2026). Microbial decontamination of mung bean sprouts by washing with plasma-activated water produced using a pilot-scale system. *Food Engineering Progress*, 30, 260009. https://doi.org/10.13050/foodengprog.260009 (Mã biểu đồ: P29)
+18. Evran, E., Dasan, B. G., Tayyarcan, E. K., & Boyaci, I. H. (2024). Effect of sequential treatment of plasma activated water and bacteriophage on decontamination of *Salmonella* Typhimurium in lettuce. *Food and Bioprocess Technology*, 17, 3790–3799. https://doi.org/10.1007/s11947-024-03355-7 (Mã biểu đồ: P30)
+19. Du, M., Hu, B., Zhang, M., & Liu, X. (2024). Plasma-activated water combined with chitosan–oregano essential oil coating to prolong the shelf life of carp fillets. *Coatings*, 14(10), 1306. https://doi.org/10.3390/coatings14101306 (Mã biểu đồ: P33)
+20. Phan-umong, P., Leksakul, K., Lumyong, S., Kumla, J., & Suwannarach, N. (2023; online 2022). Optimization for growth inhibition of microbial in Vannamei white shrimp by plasma activated water. *The Journal of King Mongkut's University of Technology North Bangkok*, 33(2), 516–525. https://doi.org/10.14416/j.kmutnb.2022.09.003 (Mã biểu đồ: P35)
+21. Dhungana, S., Karki, R., Singh, A. K., Subedi, D. P., Khanal, R., & Baniya, H. B. (2025). Effectiveness of plasma activated water generated by AC gliding arc discharge for bacterial inactivation on strawberries. *Amrit Research Journal*, 6(1), 64–72. https://doi.org/10.3126/arj.v6i1.87533 (Mã biểu đồ: P37)
+22. Aihaiti, A., Maimaitiyiming, R., Wang, L., & Wang, J. (2023). Processing of fresh-cut potato using plasma-activated water prepared by decreasing discharge frequency. *Foods*, 12(12), 2285. https://doi.org/10.3390/foods12122285 (Mã biểu đồ: P38)
+
+---
+
+## Phụ lục A. Tổng hợp kiểm định độ nhạy
+
+Nhằm tránh làm loãng mạch đọc chính của bài báo, Bảng A1 tổng hợp đầy đủ các kịch bản kiểm tra độ vững về mặt thống kê cho giả định chọn đại diện, bản thảo tiền công bố, loại đối chứng nước/PBS và kiểm định rút từng nghiên cứu (*Leave-One-Study-Out* — LOSO).
+
+**Bảng A1.** Kết quả các kịch bản kiểm định độ nhạy trên toàn kho nghiên cứu.
+
+| Kịch bản kiểm định độ nhạy | Cỡ mẫu | Nhóm 1 vs Nhóm 2 / Hồi quy | Kiểm định so sánh / Hồi quy | Fisher ≥ 3,0 log₁₀ |
+|---|---:|---|---|---|
+| Loại bản thảo tiền công bố [3] | *N* = 19 (8 vs 11) | 3,556 vs 1,514 log₁₀ | Welch *p* = 0,0037; MW *p* = 0,0068 | *p* = 0,0055 (7/8 vs 2/11) |
+| Thay đổi đại diện ở 4 nghiên cứu | *N* = 20 (9 vs 11) | 3,661 vs 1,409 log₁₀ | Welch *p* = 0,0027; MW *p* = 0,0049 | *p* = 0,0045 (7/9 vs 1/11) |
+| Thay đổi mở rộng ở 6 nghiên cứu | *N* = 20 (9 vs 11) | 3,683 vs 1,523 log₁₀ | Welch *p* = 0,0046; MW *p* = 0,0078 | *p* = 0,0216 (7/9 vs 2/11) |
+| Chỉ xét đối chứng nước/PBS (gồm [16]) | *N* = 13 (7 vs 6) | 3,350 vs 1,578 log₁₀ | Welch *p* = 0,0444; MW *p* = 0,0513 | *p* = 0,1026 (6/7 vs 2/6) |
+| Đối chứng nước/PBS nghiêm ngặt (bỏ [16]) | *N* = 12 (7 vs 5) | 3,350 vs 1,268 log₁₀ | Welch *p* = 0,0292; MW *p* = 0,0480 | *p* = 0,0720 (6/7 vs 1/5) |
+| Rút từng nghiên cứu (LOSO toàn kho) | *N* = 16 Tobit / *N* = 14 OLS | Tobit β_rắn trong [−2,331; −1,787] | Tobit: mọi Wald *p* ≤ 0,0148 | OLS LOSO: [−2,079; −1,406] |
+
+
+--- KẾT QUẢ THỐNG KÊ MỞ RỘNG (`biomed_stats_v2.json`) ---
+{
+  "missingness_tests_22": {
+    "ph": {
+      "missing_ids": [
+        "P02",
+        "P04",
+        "P20",
+        "P24",
+        "P33",
+        "P35"
+      ],
+      "fisher_p": 0.6351172047766476,
+      "median_missing": 1.875,
+      "median_reported": 3.175,
+      "mann_whitney_p_exact_permutation": 0.4820205594199402
+    },
+    "activation_time_min": {
+      "missing_ids": [
+        "P11",
+        "P28",
+        "P30"
+      ],
+      "fisher_p": 1.0,
+      "median_missing": 3.13,
+      "median_reported": 3.0,
+      "mann_whitney_p_exact_permutation": 0.637012987012987
+    }
+  },
+  "continuous_ci95": {
+    "mean_g1": {
+      "estimate": 3.827777777777778,
+      "t_ci95": [
+        2.6741879712661145,
+        4.981367584289441
+      ],
+      "bootstrap_ci95": [
+        2.861111111111111,
+        4.7033611111111115
+      ]
+    },
+    "mean_g2": {
+      "estimate": 1.5144454545454544,
+      "t_ci95": [
+        0.7680110839306641,
+        2.2608798251602447
+      ],
+      "bootstrap_ci95": [
+        0.9080793181818181,
+        2.158227272727272
+      ]
+    },
+    "mean_diff": {
+      "estimate": 2.3133323232323235,
+      "welch_ci95": [
+        1.0258583529073448,
+        3.6008062935573024
+      ],
+      "bootstrap_ci95": [
+        1.158767626262626,
+        3.4136454545454553
+      ]
+    },
+    "median_diff": {
+      "estimate": 2.4400000000000004,
+      "gaussian_asymptotic_ci95": [
+        0.9610570136293446,
+        3.918942986370656
+      ],
+      "order_stat_bonferroni_ci95": [
+        -2.33,
+        5.8211
+      ],
+      "bootstrap_ci95": [
+        1.21,
+        4.0
+      ]
+    },
+    "cohen_d": {
+      "estimate": 1.7811452037917244,
+      "pooled_nct_ci95": [
+        0.7104541854072675,
+        2.817236038264834
+      ],
+      "bootstrap_ci95": [
+        0.8290171567389317,
+        3.7618687461929037
+      ]
+    },
+    "rank_biserial_r": {
+      "estimate": 0.7575757575757576,
+      "placement_normal_ci95": [
+        0.3896382492036013,
+        1.0
+      ],
+      "bootstrap_ci95": [
+        0.3333333333333333,
+        1.0
+      ]
+    }
+  },
+  "binary_ci95": {
+    "groups": [
+      {
+        "n": 11,
+        "hits": 10,
+        "estimate": 0.9090909090909091,
+        "wilson_ci95": [
+          0.6226415635484043,
+          0.9837678271141151
+        ],
+        "bootstrap_ci95": [
+          0.7272727272727273,
+          1.0
+        ]
+      },
+      {
+        "n": 11,
+        "hits": 2,
+        "estimate": 0.18181818181818182,
+        "wilson_ci95": [
+          0.05136768974608505,
+          0.47698056196084415
+        ],
+        "bootstrap_ci95": [
+          0.0,
+          0.45454545454545453
+        ]
+      }
+    ],
+    "rows": [
+      "Planktonic_or_Insitu",
+      "Solid_Food_Offsite"
+    ],
+    "columns": [
+      "ge_3log",
+      "lt_3log"
+    ],
+    "observed": [
+      [
+        10,
+        1
+      ],
+      [
+        2,
+        9
+      ]
+    ],
+    "fisher_p": 0.0019052155275065493,
+    "p14_boundary_sensitivity_n22": {
+      "observed_p14_fail": [
+        [
+          9,
+          2
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "fisher_p": 0.008922192358724868
+    },
+    "risk_difference": {
+      "estimate": 0.7272727272727273,
+      "newcombe_ci95": [
+        0.31596498577834353,
+        0.8775856441072323
+      ],
+      "bootstrap_ci95": [
+        0.45454545454545453,
+        1.0
+      ]
+    },
+    "odds_ratio_pass": {
+      "estimate": 45.0,
+      "log_wald_ci95": [
+        3.4654568246178625,
+        584.3385453873881
+      ],
+      "conditional_mle": 33.97682304885983,
+      "conditional_exact_ci95": [
+        2.661695869810911,
+        2159.9376963837167
+      ],
+      "corrected_estimate": 26.599999999999994,
+      "bootstrap_corrected_ci95": [
+        5.8979591836734695,
+        529.0
+      ],
+      "bootstrap_zero_cell_fraction": 0.4204
+    },
+    "odds_ratio_fail_baseline": {
+      "estimate": 0.022222222222222223,
+      "log_wald_ci95": [
+        0.001711336703514995,
+        0.28856224463574737
+      ]
+    }
+  },
+  "power": {
+    "alpha_two_sided": 0.05,
+    "target_power": 0.8,
+    "n1": 9,
+    "n2": 11,
+    "observed_d": 1.7811452037917244,
+    "rounded_d": 1.78,
+    "pooled": {
+      "df": 18,
+      "noncentrality": 3.962797909697365,
+      "achieved_power": 0.9627694022468694,
+      "power_at_rounded_d": 0.9625740794445432,
+      "mdes_d": 1.331622232771225,
+      "mdes_log10": 1.729496700688241
+    },
+    "welch_approx": {
+      "df": 14.45799821385099,
+      "noncentrality": 3.842329662076536,
+      "achieved_power": 0.9470323566980734,
+      "power_at_rounded_d": 0.9467849984576683,
+      "mdes_d": 1.393421879302471,
+      "mdes_log10": 1.8097614200276424
+    },
+    "fisher": {
+      "rejections": 9361,
+      "mc_power": 0.9361,
+      "mc_se": 0.0024458694216418775,
+      "mc_wilson_ci95": [
+        0.9311369577078953,
+        0.9407281189132005
+      ],
+      "enumerated_power": 0.9350347368330949
+    },
+    "multivariable": {
+      "n": 16,
+      "slopes": 3,
+      "parameters_including_sigma": 5,
+      "studies_per_slope": 5.333333333333333,
+      "linear_design_df": 12,
+      "n_minus_all_parameters": 11,
+      "binary_context_only": {
+        "events": 10,
+        "non_events": 6,
+        "epv": 3.3333333333333335,
+        "non_events_per_slope": 2.0
+      },
+      "local_wald": {
+        "ph": {
+          "power_at_observed_beta": 0.14340822215337068,
+          "mdes_abs_beta": 1.7580802841596748
+        },
+        "contact_time_min": {
+          "power_at_observed_beta": 0.29764335572294126,
+          "mdes_abs_beta": 0.05283957369146684
+        },
+        "is_solid_offsite": {
+          "power_at_observed_beta": 0.8377323208533238,
+          "mdes_abs_beta": 1.901006952171038
+        }
+      }
+    }
+  },
+  "tobit_coefficients": {
+    "Intercept": {
+      "term": "Intercept",
+      "beta": 5.042572299993418,
+      "se": 1.956949249049181,
+      "wald_z": 2.5767516977987257,
+      "p": 0.009973356500217087,
+      "wald_ci95": [
+        1.2070222522843186,
+        8.878122347702519
+      ]
+    },
+    "ph": {
+      "term": "ph",
+      "beta": -0.5553419838881745,
+      "se": 0.6275313083162466,
+      "wald_z": -0.8849629915330184,
+      "p": 0.3761765919397029,
+      "wald_ci95": [
+        -1.7852807473593182,
+        0.6745967795829694
+      ]
+    },
+    "contact_time_min": {
+      "term": "contact_time_min",
+      "beta": 0.026928365409496263,
+      "se": 0.01886062150189459,
+      "wald_z": 1.427755994509049,
+      "p": 0.15336210299162475,
+      "wald_ci95": [
+        -0.010037773460258876,
+        0.0638945042792514
+      ]
+    },
+    "is_solid_offsite": {
+      "term": "is_solid_offsite",
+      "beta": -1.9984198854926838,
+      "se": 0.6785477264961041,
+      "wald_z": -2.9451427032438193,
+      "p": 0.0032280574075403243,
+      "wald_ci95": [
+        -3.3283489912165827,
+        -0.6684907797687849
+      ],
+      "bootstrap_ci95": [
+        -3.4414540205300033,
+        -0.61173283612255
+      ],
+      "valid": 10000,
+      "attempted": 10003,
+      "rejected": {
+        "rank_deficient_uncensored": 3
+      }
+    }
+  },
+  "tobit_in_sample_vs_loocv": {
+    "in_sample": {
+      "n": 14,
+      "rmse": 1.2086960977424925,
+      "mae": 1.0499345724566949,
+      "r2": 0.2909729502880992
+    },
+    "loocv": {
+      "n": 14,
+      "rmse": 1.7413369320262049,
+      "mae": 1.4655824563100521,
+      "r2": -0.47161493322098336
+    }
+  },
+  "ols_coefficients": {
+    "Intercept": {
+      "term": "Intercept",
+      "beta": 4.529390526815739,
+      "se_ols": 2.3343122699225263,
+      "t_ols": 1.940353304558548,
+      "p_ols": 0.08103351313658745,
+      "se_hc3": 2.1314780071495,
+      "p_hc3": 0.05952042370314491,
+      "vif": null,
+      "hc3_ci95": [
+        -0.2198384330683405,
+        9.278619486699817
+      ]
+    },
+    "ph": {
+      "term": "ph",
+      "beta": -0.3948107074368892,
+      "se_ols": 0.727072142484116,
+      "t_ols": -0.5430144883394628,
+      "p_ols": 0.5990136652077938,
+      "se_hc3": 0.7438314893083929,
+      "p_hc3": 0.6071571897624113,
+      "vif": 1.1166596417476944,
+      "hc3_ci95": [
+        -2.0521705480957326,
+        1.2625491332219543
+      ]
+    },
+    "contact_time_min": {
+      "term": "contact_time_min",
+      "beta": 0.007768818308415204,
+      "se_ols": 0.024626190722211904,
+      "t_ols": 0.3154697531603221,
+      "p_ols": 0.7588900911001836,
+      "se_hc3": 0.03841768182129539,
+      "p_hc3": 0.8437995867472997,
+      "vif": 1.1020284795086743,
+      "hc3_ci95": [
+        -0.07783111116085986,
+        0.09336874777769028
+      ]
+    },
+    "is_solid_offsite": {
+      "term": "is_solid_offsite",
+      "beta": -1.7204711863066877,
+      "se_ols": 0.7658997037401302,
+      "t_ols": -2.2463400598082015,
+      "p_ols": 0.04847987539034563,
+      "se_hc3": 0.7325085529081115,
+      "p_hc3": 0.040728151852520406,
+      "vif": 1.1314485013728819,
+      "hc3_ci95": [
+        -3.3526019524534942,
+        -0.0883404201598812
+      ],
+      "bootstrap_ci95": [
+        -3.1771621507644547,
+        -0.17479998791472237
+      ],
+      "valid": 10000,
+      "attempted": 10000,
+      "rejected": {}
+    }
+  },
+  "ols_in_sample_vs_loocv": {
+    "in_sample": {
+      "n": 14,
+      "rmse": 1.1384776523787774,
+      "mae": 0.9691550631316935,
+      "r2": 0.3709609826319299
+    },
+    "loocv": {
+      "n": 14,
+      "rmse": 1.5960422265229255,
+      "mae": 1.3872722468195826,
+      "r2": -0.23628135266099104
+    }
+  },
+  "classification_and_calibration": {
+    "n": 16,
+    "hits": 10,
+    "auroc": 0.7333333333333333,
+    "auroc_bootstrap_ci95": [
+      0.4166666666666667,
+      1.0
+    ],
+    "auroc_bootstrap_method": "Stratified resampling of fixed out-of-fold predictions, conditional on fits",
+    "auprc_trapezoid": 0.7810836385836386,
+    "average_precision": 0.8030006105006104,
+    "brier": 0.20028210759062956,
+    "brier_loo_prevalence": 0.26666666666666666,
+    "brier_loo_matrix_only": 0.1918402777777778,
+    "matches_matrix_only_at_half": true,
+    "calibration": {
+      "mean_predicted": 0.5115376612626451,
+      "observed_rate": 0.625,
+      "gap": -0.1134623387373549,
+      "intercept": 0.6096232029379939,
+      "intercept_se": 0.5955671443225184,
+      "intercept_ci95": [
+        -0.5576669503095107,
+        1.7769133561854984
+      ],
+      "slope": 0.592834668812358,
+      "slope_se": 0.39573925378884955,
+      "slope_ci95": [
+        -0.18280001588254324,
+        1.3684693535072592
+      ],
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.25,
+          "n": 5,
+          "hits": 2,
+          "predicted": 0.13842017283861158,
+          "observed": 0.4,
+          "wilson_ci95": [
+            0.11762077423264794,
+            0.769275718723987
+          ]
+        },
+        {
+          "low": 0.25,
+          "high": 0.5,
+          "n": 2,
+          "hits": 0,
+          "predicted": 0.35263405163902173,
+          "observed": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.6576197724933469
+          ]
+        },
+        {
+          "low": 0.5,
+          "high": 0.75,
+          "n": 4,
+          "hits": 4,
+          "predicted": 0.6320804006447303,
+          "observed": 1.0,
+          "wilson_ci95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        {
+          "low": 0.75,
+          "high": 1.0,
+          "n": 5,
+          "hits": 4,
+          "predicted": 0.85178240203046,
+          "observed": 0.8,
+          "wilson_ci95": [
+            0.3755346297625253,
+            0.9637758913675698
+          ]
+        }
+      ]
+    },
+    "p14_boundary_sensitivity": {
+      "note": "Recoding P14 (approx 3.0, PBS control) from pass (1) to fail (0) in N=16 LOOCV",
+      "auroc": 0.6507936507936508,
+      "brier": 0.23787246482249388,
+      "pass_hits": 9
+    },
+    "thresholds": {
+      "0.50": {
+        "cutoff": 0.5,
+        "n": 16,
+        "tp": 8,
+        "fp": 1,
+        "tn": 5,
+        "fn": 2,
+        "sensitivity": 0.8,
+        "specificity": 0.8333333333333334,
+        "ppv": 0.8888888888888888,
+        "npv": 0.7142857142857143,
+        "f1": 0.8421052631578947,
+        "fp_ids": [
+          "P11"
+        ],
+        "fn_ids": [
+          "P28",
+          "P30"
+        ],
+        "by_matrix": {
+          "Planktonic_or_Insitu": {
+            "cutoff": 0.5,
+            "n": 9,
+            "tp": 8,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.0,
+            "ppv": 0.8888888888888888,
+            "npv": null,
+            "f1": 0.9411764705882353,
+            "fp_ids": [
+              "P11"
+            ],
+            "fn_ids": []
+          },
+          "Solid_Food_Offsite": {
+            "cutoff": 0.5,
+            "n": 7,
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 2,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "ppv": null,
+            "npv": 0.7142857142857143,
+            "f1": 0.0,
+            "fp_ids": [],
+            "fn_ids": [
+              "P28",
+              "P30"
+            ]
+          }
+        }
+      },
+      "0.70": {
+        "cutoff": 0.7,
+        "n": 16,
+        "tp": 5,
+        "fp": 1,
+        "tn": 5,
+        "fn": 5,
+        "sensitivity": 0.5,
+        "specificity": 0.8333333333333334,
+        "ppv": 0.8333333333333334,
+        "npv": 0.5,
+        "f1": 0.625,
+        "fp_ids": [
+          "P11"
+        ],
+        "fn_ids": [
+          "P05",
+          "P08",
+          "P10",
+          "P28",
+          "P30"
+        ],
+        "by_matrix": {
+          "Planktonic_or_Insitu": {
+            "cutoff": 0.7,
+            "n": 9,
+            "tp": 5,
+            "fp": 1,
+            "tn": 0,
+            "fn": 3,
+            "sensitivity": 0.625,
+            "specificity": 0.0,
+            "ppv": 0.8333333333333334,
+            "npv": 0.0,
+            "f1": 0.7142857142857143,
+            "fp_ids": [
+              "P11"
+            ],
+            "fn_ids": [
+              "P05",
+              "P08",
+              "P10"
+            ]
+          },
+          "Solid_Food_Offsite": {
+            "cutoff": 0.7,
+            "n": 7,
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 2,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "ppv": null,
+            "npv": 0.7142857142857143,
+            "f1": 0.0,
+            "fp_ids": [],
+            "fn_ids": [
+              "P28",
+              "P30"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "subgroups_study_stratum": {
+    "Food_animal_protein": {
+      "n": 3,
+      "n_studies": 3,
+      "study_ids": [
+        "P02",
+        "P33",
+        "P35"
+      ],
+      "n_lod": 0,
+      "mean": 0.8863,
+      "sd": 1.3920528258654556,
+      "q1": 0.08445,
+      "median": 0.1789,
+      "q3": 1.3344500000000001,
+      "min": -0.01,
+      "max": 2.49,
+      "hits": 0,
+      "rate": 0.0,
+      "equal_study_mean": 0.8863,
+      "equal_study_rate": 0.0
+    },
+    "Food_eggshell_insitu": {
+      "n": 2,
+      "n_studies": 2,
+      "study_ids": [
+        "P05",
+        "P10"
+      ],
+      "n_lod": 0,
+      "mean": 3.665,
+      "sd": 0.049497474683058526,
+      "q1": 3.6475,
+      "median": 3.665,
+      "q3": 3.6825,
+      "min": 3.63,
+      "max": 3.7,
+      "hits": 2,
+      "rate": 1.0,
+      "equal_study_mean": 3.665,
+      "equal_study_rate": 1.0
+    },
+    "Food_produce_plant": {
+      "n": 8,
+      "n_studies": 8,
+      "study_ids": [
+        "P06",
+        "P24",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P37",
+        "P38"
+      ],
+      "n_lod": 0,
+      "mean": 1.75,
+      "sd": 0.9886354231970448,
+      "q1": 1.15,
+      "median": 1.385,
+      "q3": 1.9825,
+      "min": 0.84,
+      "max": 3.46,
+      "hits": 2,
+      "rate": 0.25,
+      "equal_study_mean": 1.75,
+      "equal_study_rate": 0.25
+    },
+    "Planktonic_suspension": {
+      "n": 9,
+      "n_studies": 9,
+      "study_ids": [
+        "P01",
+        "P04",
+        "P08",
+        "P11",
+        "P14",
+        "P15",
+        "P20",
+        "P21",
+        "P26"
+      ],
+      "n_lod": 2,
+      "mean": 4.124444444444444,
+      "sd": 1.655257616740602,
+      "q1": 3.22,
+      "median": 4.0,
+      "q3": 5.1,
+      "min": 0.8,
+      "max": 6.0,
+      "hits": 8,
+      "rate": 0.8888888888888888,
+      "equal_study_mean": 4.124444444444444,
+      "equal_study_rate": 0.8888888888888888
+    }
+  },
+  "subgroups_all_conditions_stratum": {
+    "Food_animal_protein": {
+      "n": 38,
+      "n_studies": 3,
+      "study_ids": [
+        "P02",
+        "P33",
+        "P35"
+      ],
+      "n_lod": 0,
+      "mean": 0.2971052631578947,
+      "sd": 0.38945497533012513,
+      "q1": 0.15,
+      "median": 0.215,
+      "q3": 0.3475,
+      "min": -0.01,
+      "max": 2.49,
+      "hits": 0,
+      "rate": 0.0,
+      "equal_study_mean": 0.9082407407407408,
+      "equal_study_rate": 0.0
+    },
+    "Food_eggshell_insitu": {
+      "n": 31,
+      "n_studies": 2,
+      "study_ids": [
+        "P05",
+        "P10"
+      ],
+      "n_lod": 0,
+      "mean": 2.440645161290323,
+      "sd": 1.301929172379386,
+      "q1": 1.9249999999999998,
+      "median": 2.51,
+      "q3": 3.0949999999999998,
+      "min": -0.05,
+      "max": 5.51,
+      "hits": 10,
+      "rate": 0.3225806451612903,
+      "equal_study_mean": 3.1346296296296297,
+      "equal_study_rate": 0.5046296296296297
+    },
+    "Food_produce_plant": {
+      "n": 21,
+      "n_studies": 8,
+      "study_ids": [
+        "P06",
+        "P24",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P37",
+        "P38"
+      ],
+      "n_lod": 0,
+      "mean": 1.5914285714285714,
+      "sd": 1.0669127692285143,
+      "q1": 0.84,
+      "median": 1.26,
+      "q3": 2.25,
+      "min": 0.1,
+      "max": 3.6,
+      "hits": 3,
+      "rate": 0.14285714285714285,
+      "equal_study_mean": 1.43640625,
+      "equal_study_rate": 0.09375
+    },
+    "Planktonic_suspension": {
+      "n": 30,
+      "n_studies": 10,
+      "study_ids": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P11",
+        "P14",
+        "P15",
+        "P20",
+        "P21",
+        "P26"
+      ],
+      "n_lod": 4,
+      "mean": 2.8371333333333335,
+      "sd": 2.0196017827580617,
+      "q1": 0.9624999999999999,
+      "median": 2.5700000000000003,
+      "q3": 4.375,
+      "min": 0.204,
+      "max": 6.0,
+      "hits": 15,
+      "rate": 0.5,
+      "equal_study_mean": 3.123091666666667,
+      "equal_study_rate": 0.6058333333333333
+    }
+  },
+  "subgroups_all_conditions_organism": {
+    "Fungi_yeast": {
+      "n": 8,
+      "n_studies": 4,
+      "study_ids": [
+        "P15",
+        "P24",
+        "P26",
+        "P28"
+      ],
+      "n_lod": 0,
+      "mean": 1.5405000000000002,
+      "sd": 1.1057831097074535,
+      "q1": 0.6475,
+      "median": 1.45,
+      "q3": 2.3275,
+      "min": 0.204,
+      "max": 3.22,
+      "hits": 1,
+      "rate": 0.125,
+      "equal_study_mean": 1.224125,
+      "equal_study_rate": 0.125
+    },
+    "Gram_negative": {
+      "n": 70,
+      "n_studies": 10,
+      "study_ids": [
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P10",
+        "P11",
+        "P15",
+        "P20",
+        "P28",
+        "P30"
+      ],
+      "n_lod": 1,
+      "mean": 1.9187142857142858,
+      "sd": 1.5976440275992005,
+      "q1": 0.3775,
+      "median": 1.9249999999999998,
+      "q3": 3.0775,
+      "min": -0.05,
+      "max": 6.0,
+      "hits": 19,
+      "rate": 0.2714285714285714,
+      "equal_study_mean": 2.9326759259259263,
+      "equal_study_rate": 0.5425925925925926
+    },
+    "Gram_positive": {
+      "n": 26,
+      "n_studies": 6,
+      "study_ids": [
+        "P01",
+        "P02",
+        "P04",
+        "P08",
+        "P15",
+        "P20"
+      ],
+      "n_lod": 2,
+      "mean": 1.3680769230769232,
+      "sd": 2.0314212152692885,
+      "q1": 0.16,
+      "median": 0.295,
+      "q3": 1.55,
+      "min": 0.02,
+      "max": 6.0,
+      "hits": 6,
+      "rate": 0.23076923076923078,
+      "equal_study_mean": 3.726574074074074,
+      "equal_study_rate": 0.6944444444444443
+    },
+    "Mixed_aerobic": {
+      "n": 13,
+      "n_studies": 9,
+      "study_ids": [
+        "P06",
+        "P24",
+        "P27",
+        "P28",
+        "P29",
+        "P33",
+        "P35",
+        "P37",
+        "P38"
+      ],
+      "n_lod": 0,
+      "mean": 1.0676923076923077,
+      "sd": 0.7646584623886433,
+      "q1": 0.51,
+      "median": 1.0,
+      "q3": 1.51,
+      "min": -0.01,
+      "max": 2.49,
+      "hits": 0,
+      "rate": 0.0,
+      "equal_study_mean": 1.2255555555555557,
+      "equal_study_rate": 0.0
+    },
+    "Mixed_bacteria": {
+      "n": 3,
+      "n_studies": 2,
+      "study_ids": [
+        "P14",
+        "P21"
+      ],
+      "n_lod": 1,
+      "mean": 3.1333333333333333,
+      "sd": 2.8023799409311603,
+      "q1": 1.7,
+      "median": 3.0,
+      "q3": 4.5,
+      "min": 0.4,
+      "max": 6.0,
+      "hits": 2,
+      "rate": 0.6666666666666666,
+      "equal_study_mean": 3.1,
+      "equal_study_rate": 0.75
+    }
+  },
+  "bias_spearman": {
+    "all_lower_bounds": {
+      "year": {
+        "n": 22,
+        "rho": -0.07165325344756779,
+        "asymptotic_p": 0.7513398208251998,
+        "permutation_p": 0.7472252774722528
+      },
+      "n_conditions": {
+        "n": 22,
+        "rho": 0.3352873504374577,
+        "asymptotic_p": 0.12716252006091874,
+        "permutation_p": 0.12998700129987
+      }
+    },
+    "uncensored": {
+      "year": {
+        "n": 20,
+        "rho": -0.04695312725036205,
+        "asymptotic_p": 0.8441656495257082,
+        "permutation_p": 0.8366163383661633
+      },
+      "n_conditions": {
+        "n": 20,
+        "rho": 0.35444587217362505,
+        "asymptotic_p": 0.12519077023359956,
+        "permutation_p": 0.13018698130186981
+      }
+    }
+  }
+}
