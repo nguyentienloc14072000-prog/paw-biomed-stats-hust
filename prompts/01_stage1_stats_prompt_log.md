@@ -1,0 +1,9 @@
+# Nhật ký Prompt Stage 1 — Mở rộng Động cơ Thống kê Y sinh (`run_extended_biomed_stats.py`)
+
+- **Mô hình & Vai trò:** `Codex / gpt-6.3-astra` (`reasoning: xhigh`, sandbox `read-only`, `--ephemeral`) hỗ trợ đề xuất khung kiểm định & soạn thảo mã thử nghiệm; sinh viên cùng môi trường kiểm duyệt kiểm tra công thức, đối chiếu `data/processed/` và phê duyệt phương án thống kê cuối cùng ([prompt_stage1_codex.txt](raw_prompts/prompt_stage1_codex.txt), [loop_stage1_review.md](raw_prompts/loop_stage1_review.md)).
+- **Mục tiêu & Lý do (Justification):** Chuẩn hóa các phép tính đáp ứng đầy đủ Sổ tay môn học (kiểm định dữ liệu khuyết MCAR/MAR/MNAR, khoảng tin cậy 95% Wilson/Newcombe/Welch/HC3/Bootstrap 10.000 mẫu, lực kiểm định hậu nghiệm bằng mô phỏng Monte Carlo và liệt kê tổ hợp chính xác, kiểm định chéo LOOCV hồi quy & phân loại, hiệu chuẩn logistic, ngưỡng rủi ro FP/FN, kiểm tra thiên kiến Spearman).
+- **Prompt cốt lõi:** Yêu cầu Codex lập kế hoạch `loop_stage1_codex_v1.md` và đặc tả `scripts/run_extended_biomed_stats.py` khớp `stats_summary.md` đã có, tách riêng các kiểm tra độ nhạy (như `P14`-as-fail) và tính toán `intercept/slope` kèm sai số chuẩn từ thông tin Fisher.
+- **Kiểm chứng & Sửa lỗi của Con người / Verifier (`loop_stage1_review.md` → `loop_stage1_feedback_v2.md`):**
+  1. Phát hiện và sửa lỗi khóa ACL thư mục tạm trên Windows (`TemporaryDirectory().replace()`); chuyển đầu ra sạch sang `output/biomed_stats_v2.json` (đồng bộ sang `data/processed/biomed_stats_v2.json`) và `fig8_calibration_risk_v2.png`.
+  2. Xác minh độc lập 3 tài liệu tham khảo phương pháp luận `[23]–[25]` (Sterne et al. 2009, Newcombe 1998, Geroldinger et al. 2023) có DOI thực tế, không dùng URL dẫn xuất AI.
+  3. Chạy thực thi toàn phần kịch bản qua `.venv`, xác nhận `shared_statistics_agree = true` và `STAGE1_STATUS: PASS`.

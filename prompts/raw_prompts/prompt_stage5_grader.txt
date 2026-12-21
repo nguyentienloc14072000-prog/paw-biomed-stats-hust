@@ -1,0 +1,239 @@
+BẠN LÀ HỘI ĐỒNG CHẤM BÀI ĐỘC LẬP & NGHIÊM KHẮC ("Strict Claude Grader Rubric Evaluator").
+QUY TẮC BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào. Toàn bộ bằng chứng kiểm toán thực tế từ hệ thống tập tin và kiểm tra tự động nằm ngay dưới đây.
+- Hãy đóng vai một giảng viên / hệ thống chấm bài cực kỳ khắt khe đang chấm đồ án môn *Phương pháp Thống kê và Nền tảng Khoa học Dữ liệu Y sinh* dựa trên ĐÚNG 5 tiêu chí trọng số trong Sổ tay (Grading Rubric):
+  1. **Câu hỏi lâm sàng & Kiểm toán dữ liệu (15%)**
+  2. **Kế hoạch & Phân tích Thống kê — SAP (25%)**
+  3. **Đánh giá Mô hình & Diễn giải Lâm sàng (20%)**
+  4. **Tính Tái lập & Kiến trúc GitHub 7 thư mục (20%)**
+  5. **Đạo đức, Claim Register & Minh bạch AI (20%)**
+- Kiểm tra thẳng thắn xem bài nộp còn bất kỳ khe hở nào khiến người chấm/Claude đánh giá thấp hay bắt lỗi hay không (ví dụ: đường dẫn tương đối trong `RELEASE_NOTES_v1.0.0.md` so với `MANIFEST_SHA256.txt`, độ khớp câu chữ giữa báo cáo Word – Slide – Notebook – Claim Register, giới hạn chưa giải quyết, dấu hiệu văn phong AI hay chi tiết kỹ thuật chưa khép kín).
+- Phân loại rõ từng phát hiện theo `[CRITICAL]`, `[MAJOR]`, `[MINOR]` (KHÔNG bịa lỗi giả; nếu tiêu chí nào đạt xuất sắc thì nêu rõ bằng chứng cụ thể).
+- Cuối báo cáo, chấm điểm dự kiến từng hạng mục trên thang 10, tổng điểm trọng số, xếp loại (Xuất sắc 9,0–10 / Đạt 6,5–8,5 / Chưa đạt <5,0) và kết luận sẵn sàng nộp bài (`FINAL_VERDICT: READY` hoặc `NEEDS_FIX`).
+
+=== 1. KẾT QUẢ KIỂM TRA 10 HẠNG MỤC SỔ TAY (verify_submission_checklist.py) ===
+[PASS] 1. Seven-folder GitHub architecture -> All 7 folders present
+[PASS] 2. README.md complete (5 mandatory sections + runnable setup) -> len=19795, has_5=True, no_fake_env=True
+[PASS] 3. All 8 design docs + AI_USAGE_DECLARATION.md complete -> 9/9 docs populated (>1 KB each)
+[PASS] 4. DATA_DICTIONARY.md matches 100% CSV columns -> paw_study_level.csv:14, paw_master_dataset.csv:43, papers_catalog.csv:26
+[PASS] 5. Real DOIs verified & zero hallucinated/consensus links -> 22/22 study DOIs + 3/3 method DOIs verified, consensus_hits=0
+[PASS] 6. Notebooks executed cleanly & biomed_stats_v2.json synced -> notebooks=3, errors=0, biomed_stats_v2=True
+[PASS] 7. Prompts archive & AI_USAGE_DECLARATION.md complete -> prompt markdown files=6
+[PASS] 8. Claim Register linked 100% to evidence & confidence intervals -> claims=20, unlinked=0
+[PASS] 9. Zero PII / API key leakage -> No secret patterns found
+[PASS] 10. Release v1.0.0 SHA-256 verified + DOCX (6 figs) & PPTX (23 slides) valid -> sha_entries=10, sha_ok=True, docx_ok=True, pptx_ok=True
+CHECKLIST_ALL_PASS: True
+
+
+=== 2. TỔNG HỢP SẢN PHẨM ĐẦU RA CHÍNH ===
+- Word (`reports/research_paper_final.docx`, nguồn `archive/paper_standard_v4.md` 73.7 KB): 1.196 KB, `testzip=None`, 223 đoạn, 10 bảng (bảng >=8 cột dùng 8.5pt), 6 hình nhúng thực tế, 100% Times New Roman, 28/28 chỉ số khớp `biomed_stats_v2.json`, 25 tài liệu `[1]–[25]` định dạng APA nhất quán, 0 lỗi định dạng Markdown thô.
+  Đề mục bài báo: ## Tóm tắt, ## 1. Giới thiệu, ### 1.1. An toàn vi sinh thực phẩm và cơ chế khử khuẩn của nước hoạt hóa plasma, ### 1.2. Sự khác biệt giữa các môi trường thử nghiệm và khoảng trống nghiên cứu, ### 1.3. Câu hỏi, mục tiêu và giả thuyết nghiên cứu, ## 2. Đối tượng và phương pháp nghiên cứu, ### 2.1. Nguồn dữ liệu, tiêu chuẩn lựa chọn và kiểm toán chất lượng, ### 2.2. Thiết kế nhóm so sánh, hệ thống biến số và dữ liệu khuyết, ### 2.3. Quy trình phân tích thống kê, ## 3. Kết quả nghiên cứu, ### 3.1. Phân bố hiệu quả khử khuẩn trên 22 nghiên cứu độc lập, ### 3.2. Chênh lệch hiệu quả giữa nhóm huyền phù/tại chỗ và thực phẩm rắn dùng PAW tạo sẵn (Mục tiêu 1), ### 3.3. Mối liên hệ giữa nền mẫu và hiệu lực PAW sau khi hiệu chỉnh pH và thời gian tiếp xúc (Mục tiêu 2), ### 3.4. Hiệu năng dự báo ngoài mẫu, hiệu chuẩn xác suất và rủi ro quyết định an toàn sinh học (Mục tiêu 3), ### 3.5. So sánh ghép cặp trong nghiên cứu thịt gà và tổng hợp theo điều kiện thí nghiệm, ## 4. Bàn luận, ### 4.1. Vai trò của nền mẫu, thành phần hữu cơ và độ ổn định của PAW, ### 4.2. Ý nghĩa đối với an toàn sinh học và hỗ trợ quyết định, ### 4.3. Khả năng tái lập, minh bạch dữ liệu và giới hạn nghiên cứu, ### 4.4. Định hướng nghiên cứu tiếp theo, ## 5. Kết luận, ## Phụ lục A. Đặc điểm của 22 nghiên cứu và phân bố 120 điều kiện thí nghiệm, ## Phụ lục B. Tính tái lập và minh bạch trong nghiên cứu, ### B.1. Cấu trúc kho lưu trữ và nguồn dữ liệu, ### B.2. Quy trình phân tích và đối chiếu kết quả, ### B.3. Sổ đăng ký tuyên bố và khai báo sử dụng trí tuệ nhân tạo, ## Tài liệu tham khảo
+- PPTX (`reports/presentation_HUST_final_Lato.pptx`): 4.375.477 bytes, 23 slide HUST Red 2026 (4:3, 5 slide chia đề mục, 0 khung hồng, 100% Lato, `missing_glyphs=[]`, `audit_pptx_layout.py warnings=0`, 23/23 Speaker Notes tiếng Việt, Slide 16 dùng `fig8_calibration_risk_v2.png`, Slide 18 dùng `fig2b_p02_paired.png`, Slide 20 nêu 7 thư mục thực tế, Slide 22 gắn `CLM-01–CLM-20`).
+- Case Study (`reports/CASE_STUDY.md`, 59 KB): 22 khối mã Python qua `ast.parse`, bảng đáp án khớp `biomed_stats_v2.json`.
+- 3 Notebooks (`notebooks/01..03`): Thực thi qua `nbclient` với 0 lỗi.
+
+=== 3. TÀI LIỆU THIẾT KẾ TRONG `docs/` ===
+- 01_CLINICAL_QUESTION_TEMPLATE.md (12756 B): ## 1. Bối cảnh và vấn đề nghiên cứu | ## 2. Các bên liên quan | ## 3. Khung câu hỏi PICO/PECO | ## 4. Mục tiêu và giả thuyết nghiên cứu | ## 5. Nguyên tắc suy luận thống kê | ## 6. Tác động kỳ vọng
+- 02_DATA_AUDIT_TEMPLATE.md (27365 B): ## 1. Mục đích và phạm vi kiểm toán | ## 2. Danh mục dữ liệu | ## 3. Nguồn gốc và cấp phép dữ liệu | ## 4. Đánh giá theo nguyên tắc FAIR | ## 5. Kiểm toán chất lượng dữ liệu | ## 6. Kiểm toán dữ liệu khuyết
+- 03_LITERATURE_REVIEW_TEMPLATE.md (24697 B): ## 1. Thông tin đề tài | ## 2. Chiến lược tìm kiếm và sàng lọc tài liệu | ## 3. Quy trình sử dụng AI có kiểm soát và xác minh toàn văn | ## 4. Ma trận bằng chứng của 22 nghiên cứu độc lập
+- 04_REPRODUCIBILITY_PLAN_TEMPLATE.md (21880 B): ## 1. Mục tiêu và phạm vi | ## 2. Kiến trúc kho lưu trữ GitHub | ## 3. Môi trường tính toán và khả năng tái lập | ## 4. Quản trị dữ liệu và từ điển biến | ## 5. Quy trình thực thi tuần tự | ## 6. Kết quả tham chiếu
+- 05_STATISTICAL_ANALYSIS_PLAN.md (51747 B): ## 1. Mục tiêu và phạm vi phân tích | ## 2. Thiết kế phân tích và đơn vị quan sát | ## 3. Định nghĩa và mã hóa biến số | ## 4. Quản lý và kiểm tra dữ liệu | ## 5. Nguyên tắc suy luận thống kê | ## 6. Phân tích tầng 1 — So sánh giữa các nghiên cứu
+- 06_MODEL_EVALUATION_TEMPLATE.md (25349 B): ## 1. Mục tiêu đánh giá | ## 2. Dữ liệu và thiết kế đánh giá | ## 3. Đánh giá hồi quy ngoài mẫu | ## 3. Phân biệt giá trị suy luận và giá trị dự báo | ## 4. Đánh giá khả năng phân loại ngưỡng 3-log | ## 5. Đánh giá hiệu chuẩn xác suất
+- 07_ETHICAL_REVIEW_TEMPLATE.md (21417 B): ## 1. Phạm vi đánh giá đạo đức | ## 2. Quyền riêng tư và bảo mật dữ liệu | ## 3. Đơn vị phân tích và nguyên tắc đánh giá công bằng | ## 4. Kiểm tra thiên kiến theo phân nhóm | ## 5. Dữ liệu thiếu và nguy cơ thiên lệch chọn mẫu | ## 6. Xu hướng theo năm công bố và số điều kiện
+- 08_PROJECT_REFLECTION_TEMPLATE.md (20112 B): ## 1. Nhìn lại mục tiêu nghiên cứu | ## 2. Bài học từ quá trình đối chiếu tài liệu gốc | ## 3. Bài học về đơn vị phân tích và lặp giả | ## 4. Bài học về giới hạn phát hiện và dữ liệu kiểm duyệt | ## 5. Bài học về lựa chọn mô hình và kiểm chứng ngoài mẫu | ## 6. Bài học về tính đại diện và khả năng khái quát hóa
+- AI_USAGE_DECLARATION.md (16261 B): ## 1. Phạm vi sử dụng trí tuệ nhân tạo | ## 2. Công cụ và mục đích sử dụng | ## 3. Quy trình kiểm chứng dữ liệu và kết quả | ## 4. Những sai sót đã phát hiện và khắc phục | ## 5. Các quyết định phương pháp do sinh viên chịu trách nhiệm | ## 6. Kiểm chứng tài liệu tham khảo
+
+=== 4. ĐỀ MỤC `README.md` (19,8 KB) ===
+## 1. Mục tiêu dự án (Objectives)
+### 1.1. Bài toán nghiên cứu
+### 1.2. Câu hỏi nghiên cứu theo khung PECO
+### 1.3. Ba mục tiêu cụ thể
+## 2. Mô tả dữ liệu (Dataset Description)
+### 2.1. Nguồn gốc và phạm vi
+### 2.2. Các bảng dữ liệu
+### 2.3. Dữ liệu thiếu và chất lượng dữ liệu
+### 2.4. Bản quyền và cấp phép
+## 3. Quy trình làm việc (Workflow)
+### 3.1. Cấu trúc kho lưu trữ
+### 3.2. Luồng phân tích và kiểm chứng
+### 3.3. Quản lý công việc trên GitHub
+### 3.4. Truy xuất luận điểm khoa học
+## 4. Hướng dẫn cài đặt & Thực thi (Setup Instructions)
+### 4.1. Môi trường tham chiếu
+### 4.2. Khởi tạo môi trường
+### 4.3. Kiểm tra dữ liệu đầu vào
+### 4.4. Chạy phân tích thống kê
+### 4.5. Tái thực thi ba notebook
+### 4.6. Xuất báo cáo và bài thuyết trình
+### 4.7. Đối chiếu kết quả tái lập
+## 5. Giới hạn của nghiên cứu (Limitations)
+### 5.1. Cỡ mẫu và độ chính xác của ước lượng
+### 5.2. Dữ liệu thiếu có cấu trúc
+### 5.3. Đồng biến giữa nền mẫu và chế độ xử lý
+### 5.4. Thiếu thông tin hóa học và giới hạn đo lường
+### 5.5. Khả năng khái quát hóa ngoài mẫu
+### 5.6. Rủi ro quyết định và yêu cầu giám sát của con người
+
+=== 5. `claims/CLAIM_REGISTER.md` (trích 45 dòng đầu) ===
+# SỔ ĐĂNG KÝ TUYÊN BỐ KHOA HỌC
+
+**Đề tài:** Phân tích thứ cấp hiệu quả giảm vi sinh vật của nước hoạt hóa plasma (PAW) trên các nhóm nền khác nhau  
+**Sinh viên thực hiện:** <Họ và tên sinh viên>  
+**Mã số sinh viên:** <MSSV>  
+**Giảng viên hướng dẫn:** <Giảng viên hướng dẫn: ...>
+
+## 1. Mục đích và quy ước
+
+Sổ đăng ký tập hợp 20 tuyên bố khoa học chính của dự án. Mỗi tuyên bố được liên kết với bằng chứng định lượng, nguồn dữ liệu hoặc tài liệu phương pháp tương ứng, đồng thời xác định phạm vi diễn giải được hỗ trợ bởi bằng chứng hiện có.
+
+### 1.1. Đơn vị phân tích
+
+| Tập phân tích | Quy mô | Mục đích |
+|---|---:|---|
+| Tài liệu nguồn được rà soát | 40 PDF | Sàng lọc và kiểm chứng dữ liệu gốc |
+| Toàn bộ điều kiện thực nghiệm | 120 điều kiện thuộc 22 nghiên cứu | Mô tả phân nhóm và phân tích nội bài |
+| Tập so sánh nhị phân cấp nghiên cứu | 22 nghiên cứu | Đánh giá tỷ lệ đạt mức giảm ≥ 3,0 log₁₀ CFU |
+| Tập so sánh liên tục không bị kiểm duyệt | 20 nghiên cứu | So sánh mức giảm giữa hai nhóm nền |
+| Tập hồi quy OLS | 14 nghiên cứu | Ước lượng liên hệ có điều chỉnh trên kết quả không bị kiểm duyệt |
+| Tập hồi quy Tobit MLE | 16 nghiên cứu | Ước lượng liên hệ có điều chỉnh, bao gồm hai kết quả bị kiểm duyệt phải |
+| Tập đánh giá hồi quy LOOCV | 14 nghiên cứu | So sánh dự báo ngoài mẫu trên kết quả có giá trị quan sát được |
+| Tập đánh giá phân loại LOOCV | 16 nghiên cứu | Đánh giá khả năng phân biệt, hiệu chuẩn và sai số phân loại |
+
+### 1.2. Ký hiệu và hướng so sánh
+
+- **G1** là `Planktonic_or_Insitu`, gồm nghiên cứu trên huyền phù vi sinh vật hoặc xử lý tại chỗ theo quy tắc phân nhóm của dự án.
+- **G2** là `Solid_Food_Offsite`, gồm nghiên cứu trên thực phẩm rắn sử dụng PAW tạo ngoài hệ.
+- **Mức giảm** được biểu diễn bằng log₁₀ CFU. Các kết quả bị kiểm duyệt phải được mô tả bằng cận dưới khi không thể xác định chính xác mức giảm thực.
+- **Đạt ngưỡng** được định nghĩa là mức giảm ≥ 3,0 log₁₀ CFU. Đây là tiêu chí phân tích của dự án. Việc xác nhận an toàn xuất lô cần dựa trên kiểm nghiệm vi sinh và tiêu chuẩn áp dụng cho sản phẩm cụ thể.
+- Chênh lệch trung bình và chênh lệch tỷ lệ được tính theo hướng G1 − G2. Hệ số `is_solid_offsite` trong hồi quy biểu diễn G2 so với G1 sau điều chỉnh.
+- **KTC 95%** là khoảng tin cậy 95%. **HC3** là phương pháp ước lượng phương sai vững đối với phương sai thay đổi. **LOSO** đánh giá độ nhạy của ước lượng khi loại từng nghiên cứu. **LOOCV** đánh giá dự báo trên nghiên cứu được giữ lại ngoài tập huấn luyện.
+- Các đường dẫn dạng `a.b.c` trong bảng là khóa phân cấp của kết quả JSON. Mã `Pxx` định danh tài liệu nguồn trong dự án.
+
+### 1.3. Quy ước mức chứng cứ
+
+| Mức chứng cứ | Cách diễn giải |
+|---|---|
+| Truy xuất dữ liệu | Bằng chứng từ tài liệu gốc, cấu trúc tập dữ liệu hoặc kết quả kiểm tra tính nhất quán |
+| Mô tả | Thống kê quan sát được trong tập dữ liệu, có giới hạn về tính đại diện |
+| Suy luận có điều kiện | Kết quả kiểm định hoặc hồi quy phụ thuộc vào giả định mô hình, đơn vị phân tích và cơ chế lựa chọn mẫu |
+| Phân tích độ nhạy | Đánh giá mức thay đổi của kết quả khi thay đổi giả định, cách mã hóa hoặc thành phần mẫu |
+| Dự báo thăm dò | Kết quả đánh giá chéo nội bộ, cần được xác nhận trên dữ liệu độc lập trước khi cân nhắc ứng dụng |
+
+Các mức trên mô tả loại bằng chứng của từng tuyên bố trong phạm vi dự án. Chúng không cấu thành hệ thống phân hạng chất lượng bằng chứng lâm sàng GRADE.
+
+=== 6. `prompts/00_PROMPT_LOG_INDEX.md` (trích) ===
+# Danh mục Nhật ký Prompt và Kiểm chứng (Prompt Log Archive)
+
+Thư mục `prompts/` lưu trữ có cấu trúc toàn bộ các phiên hỏi–đáp chính giữa kiến trúc sư/người nghiên cứu (Antigravity điều phối + kiểm chứng) và mô hình lập luận chính (`Codex / gpt-6.3-astra`, `model_reasoning_effort=xhigh`), kèm lý do sử dụng (*justification*), biện pháp kiểm chứng độc lập bằng mã nguồn và các lỗi đã phát hiện/khắc phục qua từng vòng phản biện.
+
+| Tệp nhật ký | Giai đoạn | Tác vụ chính & Đầu ra được kiểm chứng | Văn bản nguồn gốc |
+|---|---|---|---|
+| `01_stage1_stats_prompt_log.md` | Stage 1 | Thiết kế & phản biện thuật toán thống kê mở rộng (`run_extended_biomed_stats.py`, `biomed_stats_v2.json`, `fig8_calibration_risk_v2.png`) | `archive/loop_stage1_*` |
+| `02_stage2_docs_claims_notebooks_log.md` | Stage 2 | Hoàn thiện `docs/01..08`, `AI_USAGE_DECLARATION.md`, `DATA_DICTIONARY.md`, `claims/CLAIM_REGISTER.md` (20 claims) và 3 Jupyter notebooks (`seed=42`) | `archive/loop_stage2_*` |
+| `03_stage3_paper_v4_and_casestudy_log.md` | Stage 3 | Biên soạn & phản biện bài báo IMRaD `paper_standard_v4.md`, xuất `research_paper_final.docx` và `reports/CASE_STUDY.md` | `archive/prompt_stage3*`, `archive/loop_stage3_*` |
+| `04_stage4_pptx_hust_lato_log.md` | Stage 4 | Thiết kế, kiểm định glyph/bố cục trực quan và phản biện 23 slide HUST Red 2026 font Lato (`presentation_HUST_final_Lato.pptx`) | `archive/prompt_stage4*`, `archive/loop_stage4_*` |
+| `05_stage5_readme_release_audit_log.md` | Stage 5 | Soạn thảo `README.md`, `RELEASE_NOTES_v1.0.0.md`, đóng gói `releases/v1.0.0/` + SHA-256 và đánh giá độc lập cuối kỳ theo thang điểm 5 tiêu chí | `archive/prompt_stage5*`, `archive/loop_stage5_final_grader_audit.md` |
+
+## Nguyên tắc Minh bạch và Bảo mật
+- Mọi kết quả định lượng đều được đối chiếu lại bằng Python (`.venv\Scripts\python.exe`) trên `data/processed/` và `output/biomed_stats_v2.json`; không suy diễn hay bịa số liệu từ bộ nhớ mô hình.
+- Toàn bộ nhật ký không chứa dữ liệu nhạy cảm cá nhân (PII/PHI) hoặc khóa API. Danh tính tác giả dự án giữ dưới dạng thẻ chờ ẩn danh (`<Họ và tên sinh viên>`, `<MSSV>`).
+- Thư mục dữ liệu gốc (`00_sources/`) được giữ nguyên trạng chỉ đọc trong suốt toàn bộ quy trình.
+
+=== 7. `releases/v1.0.0/RELEASE_NOTES_v1.0.0.md` & `MANIFEST_SHA256.txt` ===
+# Release Notes — v1.0.0
+
+**Dự án:** Đánh giá hiệu quả bất hoạt vi khuẩn của nước hoạt hóa bằng plasma (PAW) trong an toàn thực phẩm  
+**Học phần:** Y sinh 2026  
+**Phiên bản:** `v1.0.0`
+
+Phiên bản v1.0.0 tập hợp bộ dữ liệu phân tích, kết quả thống kê, hồ sơ phương pháp và sản phẩm báo cáo của dự án tổng hợp 22 nghiên cứu với 120 điều kiện thực nghiệm từ các công bố truy cập mở giai đoạn 2016–2026.
+
+## 1. Danh mục sản phẩm đóng băng
+
+| Sản phẩm | Tệp |
+|---|---|
+| Báo cáo khoa học | [reports/research_paper_final.docx](reports/research_paper_final.docx) |
+| Bài thuyết trình HUST 2026 | [reports/presentation_HUST_final_Lato.pptx](reports/presentation_HUST_final_Lato.pptx) |
+| Nghiên cứu tình huống | [reports/CASE_STUDY.md](reports/CASE_STUDY.md) |
+| Kết quả thống kê | [data/processed/biomed_stats_v2.json](data/processed/biomed_stats_v2.json) |
+| Từ điển dữ liệu | [data/DATA_DICTIONARY.md](data/DATA_DICTIONARY.md) |
+| Sổ đăng ký 20 luận điểm | [claims/CLAIM_REGISTER.md](claims/CLAIM_REGISTER.md) |
+
+Tám hồ sơ học thuật đi kèm trong `docs/` gồm:
+
+1. [01_CLINICAL_QUESTION_TEMPLATE.md](docs/01_CLINICAL_QUESTION_TEMPLATE.md)
+2. [02_DATA_AUDIT_TEMPLATE.md](docs/02_DATA_AUDIT_TEMPLATE.md)
+3. [03_LITERATURE_REVIEW_TEMPLATE.md](docs/03_LITERATURE_REVIEW_TEMPLATE.md)
+4. [04_REPRODUCIBILITY_PLAN_TEMPLATE.md](docs/04_REPRODUCIBILITY_PLAN_TEMPLATE.md)
+5. [05_STATISTICAL_ANALYSIS_PLAN.md](docs/05_STATISTICAL_ANALYSIS_PLAN.md)
+6. [06_MODEL_EVALUATION_TEMPLATE.md](docs/06_MODEL_EVALUATION_TEMPLATE.md)
+7. [07_ETHICAL_REVIEW_TEMPLATE.md](docs/07_ETHICAL_REVIEW_TEMPLATE.md)
+8. [08_PROJECT_REFLECTION_TEMPLATE.md](docs/08_PROJECT_REFLECTION_TEMPLATE.md)
+
+## 2. Kết quả chính
+
+| Hạng mục | Kết quả v1.0.0 |
+|---|---|
+| Sàng lọc | 40 công bố → 22 nghiên cứu → 120 điều kiện thực nghiệm. |
+| MT1 — Kiểm toán và suy luận | Thiếu pH ở 6/22 nghiên cứu, gồm 3/3 nghiên cứu thuộc tầng đạm động vật. Fisher so sánh 2/11 với 4/11 cho p = 0,6351. Đánh giá bằng Welch, Fisher, LOD và phân tích công suất. |
+| MT2 — Hồi quy | Tobit MLE với N = 16 và OLS-HC3 với N = 14, giữ pH và thời gian xử lý trong đặc tả. |
+| MT3 — Dự báo ngoài mẫu | LOOCV cho R² = −0,472. Điểm Brier của mô hình là 0,2003, cao hơn mức tham chiếu phân nhóm 0,1918. |
+| Rủi ro phân loại | Tầng thực phẩm rắn ghi nhận TP = 0 và FN = 2. |
+| Truy xuất bằng chứng | 20 luận điểm từ `CLM-01` đến `CLM-20`. |
+
+**Kết luận:** Khả năng dự báo ngoài mẫu còn hạn chế. Dữ liệu thiếu theo tầng, sự đồng biến giữa nền mẫu và chế độ xử lý cùng tỷ lệ thiếu RONS từ 45,0% đến 85,8% giới hạn phạm vi suy luận. Mọi ứng dụng CDSS cần có chuyên gia giám sát theo nguyên tắc Human-in-the-loop và được thẩm định độc lập.
+
+## 3. Tái lập kết quả
+
+Môi trường tham chiếu sử dụng Windows PowerShell, Python 3.12, `.venv`, các phiên bản thư viện trong `requirements.txt` và `seed = 42`.
+
+Trình tự thực thi được mô tả tại [README.md — Hướng dẫn cài đặt & Thực thi](README.md#4-hướng-dẫn-cài-đặt--thực-thi-setup-instructions).
+
+## 4. Xác minh tính toàn vẹn SHA-256
+
+Tệp đối chiếu của bản phát hành là `MANIFEST_SHA256.txt`. Mỗi sản phẩm đóng băng cần có đường dẫn tương đối và mã SHA-256 tương ứng trong manifest.
+
+Chạy các lệnh sau từ thư mục gốc dự án để tính mã SHA-256 của 14 sản phẩm trong danh mục.
+
+```powershell
+Set-Location '.'
+
+$releaseFiles = @(
+    'reports\research_paper_final.docx'
+    'reports\presentation_HUST_final_Lato.pptx'
+    'reports\CASE_STUDY.md'
+    'data\processed\biomed_stats_v2.json'
+    'data\DATA_DICTIONARY.md'
+    'claims\CLAIM_REGISTER.md'
+    'docs\01_CLINICAL_QUESTION_TEMPLATE.md'
+    'docs\02_DATA_AUDIT_TEMPLATE.md'
+    'docs\03_LITERATURE_REVIEW_TEMPLATE.md'
+    'docs\04_REPRODUCIBILITY_PLAN_TEMPLATE.md'
+    'docs\05_STATISTICAL_ANALYSIS_PLAN.md'
+    'docs\06_MODEL_EVALUATION_TEMPLATE.md'
+    'docs\07_ETHICAL_REVIEW_TEMPLATE.md'
+    'docs\08_PROJECT_REFLECTION_TEMPLATE.md'
+)
+
+Get-FileHash -LiteralPath $releaseFiles -Algorithm SHA256 -ErrorAction Stop |
+    Format-List Path, Hash
+```
+
+Đối chiếu từng giá trị `Hash` với mục có cùng đường dẫn trong `MANIFEST_SHA256.txt`.
+
+**Tiêu chí nghiệm thu:** Đủ 14 sản phẩm, mỗi tệp có đúng một mục đối chiếu và toàn bộ 64 ký tự thập lục phân của từng mã SHA-256 trùng khớp với manifest.
+
+**Trạng thái xác minh:** Đã tạo `MANIFEST_SHA256.txt` cho toàn bộ tệp đóng băng trong `releases/v1.0.0/` (kèm `README.md`, `requirements.txt`, `claim_register.csv` và `RELEASE_NOTES_v1.0.0.md`) và kiểm tra đối chiếu mã băm khớp 100%.
+
+--- MANIFEST_SHA256.txt ---
+499c1a873b33d5f23c070fd7400e60690fbcc814649ff885122fc72562203342  CASE_STUDY.md
+a97fbf984970129ebe6abebe4b14098fe3206e748ccc23f436c86a4976759cec  CLAIM_REGISTER.md
+6ec6c51e2ab24f3c8614f84501f4ad9de7ac6af5a9758ee67c6761d503960b69  DATA_DICTIONARY.md
+e1c78a654d320691268e977b7faeb13298c9ac3bcd4ea31f7fb6ecc7dab6c8c3  README.md
+102ab3f24e755202e0130a3783d51a5d68a82270b05cc322493014fb71c045ae  RELEASE_NOTES_v1.0.0.md
+ad76305652fbdd31fb3613ed9dab4916053f5eb83fa075e3a729a7ec8c3388fb  biomed_stats_v2.json
+3a6d05f7a7969bae0bfeed9665ff193e663a346cfefa5e277318eaaa4a3cdc83  claim_register.csv
+654b7617aab1b7c526579a67d71755080a973d0e74909b51dd6cef5b0862334c  presentation_HUST_final_Lato.pptx
+7171d481555d1d1895a0ca827e7f58b3e534646f4170bd4eb45082bf1ddc4e7c  requirements.txt
+fc860e5f4d9f7a594e7547e983856e32cf2d77fbaef9c5591b0060b3ae745951  research_paper_final.docx
+

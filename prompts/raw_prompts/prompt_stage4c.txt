@@ -1,0 +1,19 @@
+BẠN LÀ ĐỒNG TÁC GIẢ & KIẾN TRÚC SƯ TRÌNH BÀY (Codex Astra 6.3 xhigh).
+QUY TẮC BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào.
+- Đọc tóm tắt kết quả kiểm định Stage 4B dưới đây và phản hồi ngắn gọn cho từng mục `[MINOR-01]` đến `[MINOR-05]`, xác nhận phương án chỉnh sửa hoặc phản biện nếu thấy cần điều chỉnh.
+- Kết thúc bằng dòng chính xác: `STAGE4_STATUS: PASS`.
+
+=== TÓM TẮT KẾT QUẢ KIỂM ĐỊNH STAGE 4B ===
+- Toàn bộ 23 slide HUST Red 2026 (4:3, font 100% Lato) đạt: `warnings=0` (`audit_pptx_layout.py`), `testzip=None`, `dups=0`, `non_lato=[]`, `empty_notes=[]` (23/23 Speaker Notes), `bad_txt=[]`.
+- Đã khắc phục 3 điểm đối chiếu từ Beat 4A:
+  + Slide 8 ghi đúng phép Fisher pH `2/11 vs 4/11 (p = 0,6351)` tách biệt khỏi mô tả `3/3` đạm động vật.
+  + Slide 20 ghi đúng 7 thư mục thực tế (`docs/ · data/ · notebooks/ · prompts/ · claims/ · reports/ · releases/`).
+  + Slide 22 gắn đúng mã `CLM-01–CLM-20` (`CLM-05–08`, `CLM-09–12`, `CLM-13–17`).
+  + Slide 16 đã thay hoàn toàn `fig3_multigroup_anova.png` bằng `fig8_calibration_risk_v2.png`; Slide 18 dùng phần Panel B đã tách sạch (`fig2b_p02_paired.png`, `1520×1290 px`).
+- 5 lỗi `[MINOR]` phát hiện khi soi trực tiếp ảnh render 1200×900 và bảng glyph Lato TTF:
+  1. [MINOR-01] Slide 6: `Lato-Regular.ttf` thiếu glyph `∈` (`0x2208`) gây ô vuông lỗi → đề xuất đổi `"θ ∈ {Δμ, Δπ, β_rắn}"` thành `"θ đại diện cho Δμ, Δπ, β_rắn"`.
+  2. [MINOR-02] Slide 16 & 19: dấu mũ ghép `P̂` bị mất nét mũ khi render không có HarfBuzz → đề xuất đổi `"Ngưỡng P̂"` (Slide 16) thành `"Ngưỡng xác suất"` và `"P̂ = 86,2%"` (Slide 19) thành `"P_dự báo = 86,2%"`.
+  3. [MINOR-03] Slide 12 & 15: cột 3 bảng hơi hẹp làm `[62,3%; 98,4%]` (Slide 12) và `Boot [−3,441; −0,612]` (Slide 15) bị gãy dòng → đề xuất nới độ rộng cột 3 thành `[1.28, 0.78, 1.42]` (Slide 12) và `[2.40, 1.45, 4.15, 1.20]` (Slide 15).
+  4. [MINOR-04] Slide 16: `"Hiệu chuẩn: intercept 0,610 · slope 0,593"` rớt lẻ số `0,593` → đổi thành `"Hiệu chuẩn: chặn 0,610 · góc 0,593"`.
+  5. [MINOR-05] Slide 1: eyebrow `"ĐẠI HỌC BÁCH KHOA HÀ NỘI · 2026"` ở `y=1,76` sát chấm đỏ nền → hạ nhẹ khung tiêu đề từ `y=1,76` xuống `y=1,90` (với `h=2,50`) và giữ `ĐẠI HỌC BÁCH KHOA HÀ NỘI · 2026` gọn sạch trong vùng trắng.

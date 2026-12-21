@@ -1,0 +1,16 @@
+Đóng vai phản biện độc lập (Red Team / Independent Auditor). Đọc kỹ `01_brief_and_rubric.md`, `00_sources/papers_catalog.csv`, `archive/round0_corpus_summary.md` và đối chiếu trực tiếp với các file bằng chứng trong `00_sources/extracted_tables/` (có thể kiểm tra thêm PDF trong `00_sources/pdfs/` nếu cần xác minh bảng).
+
+Nhiệm vụ: Kiểm toán toàn bộ kho 26 bài báo đã tải và ghi toàn bộ báo cáo kiểm toán vào file `archive/round0_corpus_audit.md`.
+
+Quy tắc cứng (Anti-Sycophancy):
+- TUYỆT ĐỐI KHÔNG khen ngợi hay viết lời xã giao.
+- Với TỪNG bài trong 26 bài (`P01` đến `P26`), đối chiếu trực tiếp `00_sources/extracted_tables/Pxx_evidence.md` để phân loại dứt khoát: `KEEP` hoặc `DROP` (nếu có bài lưỡng lự hãy chỉ rõ số liệu gì còn thiếu và vẫn ra phán quyết rõ ràng KEEP hay DROP).
+- Tiêu chuẩn đánh dấu `KEEP`:
+  1. Nghiên cứu thực nghiệm sơ cấp về **plasma vật lý / Plasma-Activated Water (PAW)** (tuyệt đối loại bỏ huyết tương/huyết thanh máu `blood plasma/serum`, bài review, hoặc bài không diệt khuẩn trực tiếp như kích kháng cây trồng, màng nanocomposite AgNPs, lành vết thương, nảy mầm hạt, cải tạo đất).
+  2. Có **số liệu định lượng thực nghiệm trích xuất trực tiếp được** từ bảng hoặc văn bản (phải có cả thông số đầu ra khử khuẩn như `log10 CFU reduction` hoặc `% reduction` quy đổi được, CÙNG thông số quy trình/lý hóa PAW như pH, ORP, RONS, thời gian hoạt hóa/tiếp xúc — không chấp nhận bài chỉ có số liệu mơ hồ trong biểu đồ mà không có con số ghép cặp cụ thể).
+  3. Xem xét nghiêm ngặt bài preprint (`P04`, `P22`) và các bài có tác nhân phụ (`P02` PAW+US, `P11` PAW+PEF, `P16` PAW+AA, `P18` màng alginate, `P25` AgNPs): chỉ giữ lại nếu có nhóm PAW thuần túy tách bạch được hoặc đủ số liệu sạch không bị nhiễu.
+- Kiểm tra xem tập `KEEP` cuối cùng có đủ dữ liệu để chạy các kiểm định bắt buộc trong `01_brief_and_rubric.md` (thống kê mô tả, t-test/Mann-Whitney, ANOVA/Kruskal-Wallis, hồi quy tuyến tính/đa biến, Chi-square) hay không.
+- Đánh mã từng lỗ hổng/vấn đề phát hiện theo định dạng: `[CRITICAL-n]`, `[MAJOR-n]`, `[MINOR-n]`. Với mỗi `[CRITICAL]` và `[MAJOR]`, ghi rõ 3 ý: (1) Trích đoạn/bài bị lỗi, (2) Lý do sai/yếu, (3) Yêu cầu cần bổ sung hoặc loại bỏ.
+- Ở cuối file `archive/round0_corpus_audit.md`, BẮT BUỘC ghi đúng 2 dòng tổng kết sau (để bước sau đọc tự động):
+  `CRITICAL: X | MAJOR: Y | MINOR: Z`
+  `KEEP_COUNT: N` (với N là đúng số lượng bài được chốt `KEEP`).
