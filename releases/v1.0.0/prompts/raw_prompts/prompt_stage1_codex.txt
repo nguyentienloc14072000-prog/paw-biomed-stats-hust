@@ -1,0 +1,42 @@
+Bạn đóng vai **Nhà nghiên cứu chính kiêm Kiến trúc sư Thống kê Y sinh (Primary Researcher & Biostatistician)** cho dự án học phần *Phương pháp Thống kê và Nền tảng Khoa học Dữ liệu Y sinh*.
+
+## Bối cảnh & Yêu cầu nhiệm vụ (Giai đoạn 1 — Nâng cấp Động cơ Thống kê)
+Chúng ta đang hoàn thiện một nghiên cứu thứ cấp chuẩn bài báo Q1 về **hiệu quả khử khuẩn của nước hoạt hóa plasma (PAW) đối với các mầm bệnh trên thực phẩm rắn so với huyền phù lỏng/rửa tại chỗ** từ **22 nghiên cứu độc lập sạch (120 điều kiện PAW đơn thuần)**.
+Kho dữ liệu thực tế ĐÃ ĐƯỢC KIỂM TOÁN từ PDF gốc và lưu chỉ-đọc tại:
+- `data/processed/paw_master_dataset.csv` (`120` dòng, `43` cột)
+- `data/processed/paw_study_level.csv` (`22` dòng, `14` cột)
+- `data/processed/papers_catalog.csv` (`40` dòng, `26` cột)
+- Kết quả nền đã tính trước đó: `output/stats_results.json` và script gốc `scripts/run_statistical_analysis.py`.
+
+## Nhiệm vụ của bạn trong Bước 1A (KHÔNG sửa `00_sources/`):
+1. **Đọc kỹ** `scripts/run_statistical_analysis.py`, `data/processed/paw_study_level.csv`, `data/processed/paw_master_dataset.csv`, và `output/stats_results.json`.
+2. **Viết script mới hoàn chỉnh** tại `scripts/run_extended_biomed_stats.py` (sử dụng Python `.venv`, cố định `RANDOM_SEED = 42`, đọc từ `data/processed/*.csv`), tự chạy kiểm tra để xuất:
+   - `output/extended_stats_results.json`
+   - `output/figures/fig8_model_calibration_and_risk.png` (300 DPI, nhãn tiếng Việt chuẩn dấu phẩy thập phân, phong cách học thuật sạch như các biểu đồ `fig1..fig7`).
+   - Đồng bộ toàn bộ PNG trong `output/figures/*.png` sang `reports/figures/`.
+
+3. **Các phân tích bắt buộc phải có trong `scripts/run_extended_biomed_stats.py`** (tất cả phải tính bằng code thực từ CSV thật, không tự bịa số, giữ nhất quán 100% với `output/stats_results.json`):
+   - **(a) Kiểm toán dữ liệu khuyết & Ngoại lai (Missingness & Outlier Audit):**
+     - Thống kê chính xác số lượng NA và tỷ lệ % khuyết của toàn bộ `43` cột ở `paw_master_dataset.csv` và `14` cột ở `paw_study_level.csv`.
+     - Kiểm định thực nghiệm cơ chế khuyết (MCAR vs MAR vs MNAR) cho biến quan trọng bị khuyết như `ph` (6/22 bài khuyết ở cấp bài; 48/120 điều kiện khuyết ở cấp dòng) và `activation_time_min` (3/22 bài khuyết): kiểm tra xem việc khuyết `ph` có liên hệ với `matrix_binary` (Fisher's Exact) hoặc `primary_log_reduction` (Mann–Whitney U) hay không để phân loại cơ chế khuyết một cách trung thực.
+     - Phát hiện ngoại lai (Outliers) theo quy tắc `1.5 × IQR` ở cấp bài (`N=20` và `N=22`) và nội nhóm (kiểm tra rõ các điểm cực trị như `P33`, `P02`, `P11`, `P04`, `P21` — giữ lại hay không và lý do).
+   - **(b) Tính toán Cỡ mẫu & Lực kiểm định (Sample Size & Statistical Power — SAP):**
+     - Với `alpha = 0.05` (2 phía), tính **Achieved Power (`1 - beta`)** cho phép kiểm định 2 nhóm chính (`n1 = 9`, `n2 = 11`, quan sát `d = 1.78`, và ước lượng gần đúng Welch/non-central t) + **Minimum Detectable Effect Size (MDES)** tại ngưỡng `power = 0.80`.
+     - Tính **Monte Carlo Exact Power** (`B = 10000`, `seed = 42`) cho kiểm định Fisher's Exact tỷ lệ đạt `>= 3.0 log10` (`10/11 = 90.9%` vs `2/11 = 18.2%`).
+     - Tính & bình luận thẳng thắn **lực kiểm định / giới hạn bậc tự do (EPV / df)** cho mô hình đa biến `N = 16` (`3` biến dự báo: `ph`, `contact_time`, `is_solid`), giải thích vì sao hệ số `is_solid` đủ mạnh còn các hệ số phụ `pH` và `contact_time` không đạt `p < 0.05` một phần do cỡ mẫu đa biến `N = 16`.
+   - **(c) Khoảng tin cậy 95% (Parametric & Bootstrap 95% CI, `B = 10000, seed = 42`):**
+     - Nhóm 1 Mean, Nhóm 2 Mean, Chênh lệch trung bình (`+2.313`), Chênh lệch trung vị, Cohen's *d*, Rank-biserial *r*.
+     - Tỷ lệ đạt `>= 3.0 log10` (Wilson 95% CI cho `90.9%` và `18.2%`), Risk Difference (Newcombe/Bootstrap 95% CI), Odds Ratio (kèm 95% CI).
+     - Hệ số `beta_solid` của **Tobit MLE (N=16)** (Wald 95% CI + Bootstrap 95% CI) và **OLS (N=14)** (HC3 95% CI + Bootstrap 95% CI).
+   - **(d) Đánh giá Mô hình Ngoài mẫu (Strict LOOCV), Hiệu chuẩn (Calibration) & Rủi ro An toàn Sinh học (FP vs FN):**
+     - Chạy **Leave-One-Study-Out Cross-Validation (LOOCV)** thật (không rò rỉ dữ liệu!) cho OLS (`N=14`) và Gaussian Tobit MLE (`N=16`, đánh giá lỗi dự báo trên `14` bài không bị chặn LOD): báo cáo in-sample vs LOOCV `RMSE`, `MAE`, `R²`.
+     - Chuyển bài toán sang **Phân loại đạt chuẩn khử khuẩn an toàn `Y >= 3.0 log10 CFU`** sử dụng xác suất dự báo ngoài mẫu (LOOCV) từ mô hình Tobit: `P(Y* >= 3.0 | X_i) = 1 - Phi((3.0 - mu_hat_(-i)) / sigma_hat_(-i))` trên cả `N = 16` bài (cả 2 bài LOD `P15 >= 4` và `P21 > 6` đều chắc chắn đạt `>= 3.0` nên nhãn thật `y_true = 1` hoàn toàn xác định!).
+     - Tính đầy đủ: **AUROC** (kèm Bootstrap 95% CI), **AUPRC**, **Brier Score**, **Calibration metrics** (Mean Predicted Probability vs Observed Rate = 10/16 = 62.5%, calibration slope/intercept hoặc binned reliability), **Sensitivity, Specificity, PPV, NPV, F1-score**, và **Confusion Matrix (`TP, FP, TN, FN`)** ở ngưỡng `0.5` và phân tích ngưỡng bảo thủ (ví dụ `>= 0.70`) dưới góc độ **Rủi ro Lâm sàng / An toàn Sinh học** (False Positive = đánh giá nhầm lô thực phẩm rắn là an toàn `>= 3 log` khiến mầm bệnh *Salmonella/E. coli/S. aureus* còn sống lọt ra thị trường; False Negative = cảnh báo bảo thủ bắt xử lý bổ sung tại chỗ).
+     - Vẽ `output/figures/fig8_model_calibration_and_risk.png` gồm 2 panel: (A) LOOCV Predicted vs Observed log10 reduction kèm đường 45° và đánh dấu 2 ca LOD; (B) LOOCV Calibration curve & tóm tắt chỉ số AUROC / Brier / FP-FN Risk.
+   - **(e) Kiểm toán Phân nhóm & Công bằng/Thiên kiến (Subgroup & Bias Audit):**
+     - Thống kê chi tiết hiệu lực theo `organism_group` (`Gram_negative`, `Gram_positive`, `Mixed_aerobic`, `Fungi_yeast`, `Mixed_bacteria` trên `paw_master_dataset.csv`), `matrix_stratum`, `control_type` (`vs_water_control` / `vs_pbs_control` / `vs_untreated`), `is_preprint` (`0` vs `1`), và kiểm tra thiên kiến xuất bản / hiệu ứng nghiên cứu nhỏ ở cấp bài (`Spearman` giữa `|log_reduction|` và năm xuất bản / cỡ mẫu nội bài `n_conditions`).
+
+4. **Chạy thử `.venv\Scripts\python.exe scripts\run_extended_biomed_stats.py`** cho tới khi sạch lỗi 100%, kiểm tra ảnh `fig8_model_calibration_and_risk.png` vừa tạo.
+5. **Viết báo cáo lập luận chuyên sâu (Bước 1A)** vào `archive/loop_stage1_codex_v1.md`:
+   - Trình bày toàn bộ lựa chọn thiết kế thống kê, diễn giải từng kết quả mới (Power, 95% CI, Missingness MAR/MNAR, LOOCV AUROC/Calibration, FP/FN Biosafety Risk, Subgroup/Bias), và chỉ rõ **các điểm còn yếu hoặc cần Antigravity phản biện kỹ**.
+   - TUYỆT ĐỐI giữ nguyên `00_sources/` không sửa đổi. Mọi con số ghi trong markdown phải khớp 100% với `output/extended_stats_results.json`.

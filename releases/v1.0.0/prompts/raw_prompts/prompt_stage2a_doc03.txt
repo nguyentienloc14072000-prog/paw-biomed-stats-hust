@@ -1,0 +1,56 @@
+QUY TẮC THỰC THI BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào. Không chép lại toàn bộ 22 dòng bảng — thay vào đó chèn đúng thẻ giữ chỗ `{EVIDENCE_MATRIX_22}` và `{EXCLUSION_TABLE_18}` vào đúng vị trí trong tài liệu (script của Antigravity sẽ tự nhúng 2 bảng đã xác minh 100% từ CSV vào đúng hai thẻ đó!).
+- Văn phong tiếng Việt học thuật tự nhiên, súc tích, chuẩn tạp chí Q1.
+
+Hãy viết nội dung chuyên sâu cho `docs/03_LITERATURE_REVIEW_TEMPLATE.md` mở đầu bằng đúng dòng `=== FILE: docs/03_LITERATURE_REVIEW_TEMPLATE.md ===` gồm đầy đủ các mục theo Sổ tay:
+1. Thông tin đề tài & placeholder sạch (`<Họ và tên sinh viên>` | `<MSSV>` | `<Giảng viên hướng dẫn: ...>`).
+2. Chiến lược tìm kiếm OpenAlex Open Access 2 đợt (Đợt 1: 26 bài PAW tổng quát P01–P26; Đợt 2: 14 bài thực phẩm rắn P27–P40), từ khóa Boolean và tiêu chí sàng lọc 4 bước.
+3. Quy trình sử dụng AI có kiểm soát & Xác minh thủ công 100% toàn văn PDF (chống ảo giác AI, phát hiện 8 ô in trùng P02, 20 phút P08, mâu thuẫn pH P23, loại 15 bài & tách nền 3 bài P03, P13, P23) — kèm `{EXCLUSION_TABLE_18}`.
+4. Ma trận bằng chứng 22 nghiên cứu độc lập — kèm `{EVIDENCE_MATRIX_22}` và 1 đoạn tổng hợp xu hướng phương pháp/mẫu vật xuyên suốt 22 công bố (huyền phù lỏng & vỏ trứng tại chỗ vs thực phẩm rắn giàu đạm & nông sản).
+
+--- BẢNG DỮ LIỆU ĐÃ KIỂM TOÁN ĐỂ ĐỐI CHIẾU KHI VIẾT ---
+| Mã bài | Tác giả / Năm | DOI chính xác | Thiết kế & Nền mẫu | Vi sinh vật đích | Mức giảm đại diện (`log10 CFU`) | Ghi chú lựa chọn & Giới hạn |
+|---|---|---|---|---|---:|---|
+| P01 | Shen (2016) | https://doi.org/10.1038/srep28505 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus; P. aeruginosa; B. subtilis/cereus; Biofilm; Fungi/Yeast | ≈ 5 | Fresh PAW (20 min act, 20 min contact), S. aureus (vs_untreated; off_site_fresh) |
+| P02 | Royintarat (2020) | https://doi.org/10.1038/s41598-020-58199-w | Food_animal_protein (`Solid_Food_Offsite`) | E. coli; S. aureus; L. monocytogenes; Salmonella; Virus/Phage | 0.1789 | Mean of 9 clean L9 muscle E. coli PAW cells (chicken meat) (vs_water_control; off_site_fresh) |
+| P04 | Wang (2024) | https://doi.org/10.1016/j.watres.2024.122541 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus; L. monocytogenes; Biofilm; Virus/Phage | ≈ 6 | Off-site fresh PAW (3 min act, 3 min contact), E. coli [arXiv preprint] (vs_untreated; off_site_fresh) |
+| P05 | Lin (2019) | https://doi.org/10.3390/foods8100520 | Food_eggshell_insitu (`Planktonic_or_Insitu`) | E. coli; S. aureus; L. monocytogenes; Salmonella; Biofilm | 3.63 | On-site eggshell PAW washing 60s (vs sterile water 60s = 3.63 log) (vs_water_control; in_situ_washing) |
+| P06 | Vaka (2019) | https://doi.org/10.3390/foods8120692 | Food_produce_plant (`Solid_Food_Offsite`) | E. coli; S. aureus; L. monocytogenes; Salmonella; B. subtilis/cereus; Virus/Phage | ≈ 1 | Off-site PAW rinse on baby spinach (~1.0 log) (vs_untreated; off_site_stored) |
+| P08 | Rotondo (2025) | https://doi.org/10.1038/s41598-025-88369-7 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; L. monocytogenes; B. subtilis/cereus; Fungi/Yeast | 5.1 | Surface DBD PAW 1 min act / 20 min contact (p.16), X. campestris (5.1 log vs water) (vs_water_control; off_site_fresh) |
+| P10 | Lin (2020) | https://doi.org/10.3390/foods9101491 | Food_eggshell_insitu (`Planktonic_or_Insitu`) | E. coli; S. aureus; L. monocytogenes; Salmonella; B. subtilis/cereus; Fungi/Yeast | 3.7 | 2-jet on-site eggshell PAW 60s 1000 mL 6 slm (vs sterile water = 3.70 log) (vs_water_control; in_situ_washing) |
+| P11 | Mentheour (2022) | https://doi.org/10.3389/fphy.2022.895813 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus | 0.8 | Open-air TS-ES pure PAW 10 min contact, E. coli (0.8 log vs water) (vs_water_control; off_site_fresh) |
+| P14 | Lee (2022) | https://doi.org/10.1038/s41598-022-10009-1 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus; Salmonella; P. aeruginosa; B. subtilis/cereus; Biofilm; Virus/Phage | ≈ 3 | Microwave PAW 5 min contact across 5 bacterial strains (3.0 log vs PBS) (vs_pbs_control; off_site_fresh) |
+| P15 | Miranda (2023) | https://doi.org/10.3390/w15234045 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus; Fungi/Yeast | ≥ 4 | Coaxial DBD optimal PAW 10 min, E. coli (99.99% right-censored >=4.0 log) (vs_untreated; off_site_fresh) |
+| P20 | Tsoukou (2021) | https://doi.org/10.3390/app11031178 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus; L. monocytogenes; Virus/Phage; Fungi/Yeast | ≈ 4 | Glow discharge PAW 15 min act / 15 min contact, E. coli (~4.0 log vs water) (vs_water_control; off_site_fresh) |
+| P21 | Simon (2021) | https://doi.org/10.1007/s11090-021-10221-3 | Planktonic_suspension (`Planktonic_or_Insitu`) | E. coli; S. aureus; Biofilm; Virus/Phage; Fungi/Yeast | > 6 | Surface DBD UK potable water 20 min, E. coli & S. aureus (>6.0 log right-censored vs filtered water) (vs_water_control; off_site_fresh) |
+| P24 | Zhai (2019) | https://doi.org/10.3390/app9204223 | Food_produce_plant (`Solid_Food_Offsite`) | E. coli; S. aureus; B. subtilis/cereus; Fungi/Yeast | ≈ 1.26 | Off-site PAW90 30 min on thin bean curd sheets (1.26 log CFU/g vs untreated) (vs_untreated; off_site_fresh) |
+| P26 | Yao (2023) | https://doi.org/10.3390/foods12132490 | Planktonic_suspension (`Planktonic_or_Insitu`) | S. aureus; B. subtilis/cereus; Virus/Phage; Fungi/Yeast | 3.22 | Fresh CAP jet PAW 2 min act / 60 min contact, A. flavus spores (3.22 log vs water) (vs_water_control; off_site_fresh) |
+| P27 | Joe (2026) | https://doi.org/10.13050/foodengprog.260008 | Food_produce_plant (`Solid_Food_Offsite`) | radish, sprouts | 1.2 | Off-site DBD PAW 10 min on radish sprouts (1.20 log net vs DW) (vs_water_control; off_site_fresh) |
+| P28 | Bakla (2025) | https://doi.org/10.29329/ijiaar.2025.1321.1 | Food_produce_plant (`Solid_Food_Offsite`) | strawberry, strawberries | 3.13 | Authors' p.12 optimal 15 min GAD PAW1 on E. coli strawberries vs matched sterile water p.5 (3.13 log) (vs_water_control_unreported_baseline; off_site_fresh) |
+| P29 | Yoon (2026) | https://doi.org/10.13050/foodengprog.260009 | Food_produce_plant (`Solid_Food_Offsite`) | sprouts | 1.6 | Off-site pilot DBD PAW 30 min on mung bean sprouts (1.60 log CFU/g) (vs_untreated; off_site_fresh) |
+| P30 | Evran (2024) | https://doi.org/10.1007/s11947-024-03355-7 | Food_produce_plant (`Solid_Food_Offsite`) | lettuce, produce | 3.46 | Off-site plasma-jet PAW 10 min on lettuce, S. Typhimurium (3.46 log; p.5 SDW 0-reduction self-control) (vs_water_control; off_site_fresh) |
+| P33 | Du (2024) | https://doi.org/10.3390/coatings14101306 | Food_animal_protein (`Solid_Food_Offsite`) | fillet | -0.01 | Off-site PAW120 8 min on carp fillets, Day 0 TVC (-0.01 log CFU/g vs SDW) (vs_water_control; off_site_fresh) |
+| P35 | Phanumong (2022) | https://doi.org/10.14416/j.kmutnb.2022.09.003 | Food_animal_protein (`Solid_Food_Offsite`) | shrimp | 2.49 | Off-site Ar/O2 jet PAW 10 min on whiteleg shrimp (2.49 log CFU/g vs initial untreated control p.2/p.8) (vs_untreated; off_site_fresh) |
+| P37 | Dhungana (2025) | https://doi.org/10.3126/arj.v6i1.87533 | Food_produce_plant (`Solid_Food_Offsite`) | strawberry, strawberries | 1.51 | Off-site AC-GAD PAW 2 min on strawberries (1.510 log10 vs DW) (vs_water_control; off_site_fresh) |
+| P38 | Aihaiti (2023) | https://doi.org/10.3390/foods12122285 | Food_produce_plant (`Solid_Food_Offsite`) | fresh-cut, produce | 0.84 | Off-site 200 Hz DBD PAW 2 min on fresh-cut potato (0.84 log CFU/g) (vs_untreated; off_site_fresh) |
+
+| Mã bài | Tác giả / Năm | DOI | Trạng thái & Lý do loại / Tách nền |
+|---|---|---|---|
+| P03 | Xu (2020) | https://doi.org/10.3390/microorganisms8071091 | `KEEP` |
+| P07 | Prez (2019) | https://doi.org/10.1371/journal.pone.0217788 | `DROP` |
+| P09 | imekov (2020) | https://doi.org/10.3390/w12092357 | `DROP` |
+| P12 | Jireov (2022) | https://doi.org/10.3390/plants11111471 | `DROP` |
+| P13 | Terebun (2021) | https://doi.org/10.3390/app11136164 | `KEEP` |
+| P16 | Charoux (2020) | https://doi.org/10.1038/s41598-020-74504-z | `DROP` |
+| P17 | Zhou (2019) | https://doi.org/10.1007/s00253-019-10106-8 | `DROP` |
+| P18 | Dysjaland (2022) | https://doi.org/10.3390/molecules27238356 | `DROP` |
+| P19 | Wang (2021) | https://doi.org/10.3390/biophysica1030022 | `DROP` |
+| P22 | Rathore (2023) | https://doi.org/10.1007/s11090-023-10356-5 | `DROP` |
+| P23 | Ki (2020) | https://doi.org/10.3390/app10186378 | `KEEP` |
+| P25 | Sharmin (2021) | https://doi.org/10.3390/nano11092306 | `DROP` |
+| P31 | Locatelli (2025) | https://doi.org/10.3390/agronomy15010209 | `DROP` |
+| P32 | Vichiansan (2023) | https://doi.org/10.1007/s11947-023-03282-z | `DROP` |
+| P34 | Hu (2025) | https://doi.org/10.3390/foods14132216 | `DROP` |
+| P36 | GroePeclum (2023) | https://doi.org/10.3390/foods12051113 | `DROP` |
+| P39 | Savi (2024) | https://doi.org/10.1007/s10340-024-01791-0 | `DROP` |
+| P40 | Moonsub (2024) | https://doi.org/10.3390/pr12030567 | `DROP` |

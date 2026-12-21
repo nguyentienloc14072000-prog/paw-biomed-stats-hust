@@ -1,0 +1,986 @@
+QUY TẮC THỰC THI BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào (toàn bộ dữ liệu & kết quả đã nhúng bên dưới).
+- Văn phong sư phạm khoa học súc tích, chuẩn xác, không bịa số, giữ nguyên `<Họ và tên sinh viên>` nếu cần ghi tác giả dự án.
+
+Theo Sổ tay Hướng dẫn Mục **4.3. Chuyển đổi thành Nghiên cứu Tình huống Giáo dục (Case Study Conversion)**, hãy viết hoàn chỉnh tệp `reports/CASE_STUDY.md` dùng làm tài liệu học tập chuẩn cho các khóa sinh viên tiếp theo của môn *Phương pháp Thống kê và Nền tảng Khoa học Dữ liệu Y sinh*.
+
+Tệp bắt buộc có đủ 4 phần chuẩn của Sổ tay (kèm mục tiêu học tập & tài liệu đối chiếu):
+1. **Bối cảnh bài toán (Case Background & Biosafety Dilemma):** Câu chuyện nghịch lý thực nghiệm PAW (huyền phù/tại chỗ diệt 3–6 log vs thực phẩm rắn tụt về −0,01–1,60 log) và 3 bẫy phương pháp thống kê sinh viên hay mắc (pseudoreplication từ 36 ô P02, cắt cụt LOD ở P15/P21 và gán nhầm `ND = 0`, ngộ nhận `R²` trong mẫu so với LOOCV).
+2. **Mô tả Bộ dữ liệu Mẫu Công khai (`data/processed/paw_study_level.csv` & `paw_master_dataset.csv`):** Bảng tóm tắt cấu trúc, nguồn gốc OpenAlex OA (22 nghiên cứu, 120 điều kiện), hướng dẫn đọc `DATA_DICTIONARY.md` và những điểm kiểm toán dữ liệu thực tế (`P02`, `P08`, `P23`, `ph` khuyết trên 3/3 bài động vật).
+3. **Năm Câu hỏi Thảo luận Chuyên sâu (Discussion Questions D1–D5):**
+   - D1 (Phòng chống lặp giả & xác định đơn vị phân tích);
+   - D2 (Xử lý dữ liệu bị chặn phải LOD & phân tích sống còn Log-Rank vs Tobit);
+   - D3 (Đọc cơ chế dữ liệu khuyết `ph` MAR/MNAR và giới hạn ngoại suy sang thịt/cá);
+   - D4 (Phân biệt suy luận `p = 0,0032` với dự báo ngoài mẫu `R² LOOCV = −0,472` & `Brier = 0,2003 vs 0,1918`);
+   - D5 (Đánh giá rủi ro an toàn sinh học FP vs FN và nguyên tắc Human-in-the-loop).
+4. **Hướng dẫn Giải chi tiết bằng Mã nguồn Python & Đáp án Kiểm chứng (Verified Python Solution Guide):**
+   - Trích các đoạn code Python ngắn gọn, chạy được ngay trên `data/processed/paw_study_level.csv` (tải dữ liệu, Welch t + Mann–Whitney + Bootstrap 95% CI, Fisher 3-log, Tobit/LOOCV tóm tắt hoặc gọi `scripts/run_extended_biomed_stats.py`) kèm **Đáp án số học chính xác** cho D1–D5 khớp 100% JSON bên dưới.
+
+--- KẾT QUẢ THỐNG KÊ ĐỐI CHIẾU (`biomed_stats_v2.json`) ---
+{
+  "missingness_tests_22": {
+    "ph": {
+      "missing_ids": [
+        "P02",
+        "P04",
+        "P20",
+        "P24",
+        "P33",
+        "P35"
+      ],
+      "fisher_p": 0.6351172047766476,
+      "median_missing": 1.875,
+      "median_reported": 3.175,
+      "mann_whitney_p_exact_permutation": 0.4820205594199402
+    },
+    "activation_time_min": {
+      "missing_ids": [
+        "P11",
+        "P28",
+        "P30"
+      ],
+      "fisher_p": 1.0,
+      "median_missing": 3.13,
+      "median_reported": 3.0,
+      "mann_whitney_p_exact_permutation": 0.637012987012987
+    }
+  },
+  "continuous_ci95": {
+    "mean_g1": {
+      "estimate": 3.827777777777778,
+      "t_ci95": [
+        2.6741879712661145,
+        4.981367584289441
+      ],
+      "bootstrap_ci95": [
+        2.861111111111111,
+        4.7033611111111115
+      ]
+    },
+    "mean_g2": {
+      "estimate": 1.5144454545454544,
+      "t_ci95": [
+        0.7680110839306641,
+        2.2608798251602447
+      ],
+      "bootstrap_ci95": [
+        0.9080793181818181,
+        2.158227272727272
+      ]
+    },
+    "mean_diff": {
+      "estimate": 2.3133323232323235,
+      "welch_ci95": [
+        1.0258583529073448,
+        3.6008062935573024
+      ],
+      "bootstrap_ci95": [
+        1.158767626262626,
+        3.4136454545454553
+      ]
+    },
+    "median_diff": {
+      "estimate": 2.4400000000000004,
+      "gaussian_asymptotic_ci95": [
+        0.9610570136293446,
+        3.918942986370656
+      ],
+      "order_stat_bonferroni_ci95": [
+        -2.33,
+        5.8211
+      ],
+      "bootstrap_ci95": [
+        1.21,
+        4.0
+      ]
+    },
+    "cohen_d": {
+      "estimate": 1.7811452037917244,
+      "pooled_nct_ci95": [
+        0.7104541854072675,
+        2.817236038264834
+      ],
+      "bootstrap_ci95": [
+        0.8290171567389317,
+        3.7618687461929037
+      ]
+    },
+    "rank_biserial_r": {
+      "estimate": 0.7575757575757576,
+      "placement_normal_ci95": [
+        0.3896382492036013,
+        1.0
+      ],
+      "bootstrap_ci95": [
+        0.3333333333333333,
+        1.0
+      ]
+    }
+  },
+  "binary_ci95": {
+    "groups": [
+      {
+        "n": 11,
+        "hits": 10,
+        "estimate": 0.9090909090909091,
+        "wilson_ci95": [
+          0.6226415635484043,
+          0.9837678271141151
+        ],
+        "bootstrap_ci95": [
+          0.7272727272727273,
+          1.0
+        ]
+      },
+      {
+        "n": 11,
+        "hits": 2,
+        "estimate": 0.18181818181818182,
+        "wilson_ci95": [
+          0.05136768974608505,
+          0.47698056196084415
+        ],
+        "bootstrap_ci95": [
+          0.0,
+          0.45454545454545453
+        ]
+      }
+    ],
+    "rows": [
+      "Planktonic_or_Insitu",
+      "Solid_Food_Offsite"
+    ],
+    "columns": [
+      "ge_3log",
+      "lt_3log"
+    ],
+    "observed": [
+      [
+        10,
+        1
+      ],
+      [
+        2,
+        9
+      ]
+    ],
+    "fisher_p": 0.0019052155275065493,
+    "p14_boundary_sensitivity_n22": {
+      "observed_p14_fail": [
+        [
+          9,
+          2
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "fisher_p": 0.008922192358724868
+    },
+    "risk_difference": {
+      "estimate": 0.7272727272727273,
+      "newcombe_ci95": [
+        0.31596498577834353,
+        0.8775856441072323
+      ],
+      "bootstrap_ci95": [
+        0.45454545454545453,
+        1.0
+      ]
+    },
+    "odds_ratio_pass": {
+      "estimate": 45.0,
+      "log_wald_ci95": [
+        3.4654568246178625,
+        584.3385453873881
+      ],
+      "conditional_mle": 33.97682304885983,
+      "conditional_exact_ci95": [
+        2.661695869810911,
+        2159.9376963837167
+      ],
+      "corrected_estimate": 26.599999999999994,
+      "bootstrap_corrected_ci95": [
+        5.8979591836734695,
+        529.0
+      ],
+      "bootstrap_zero_cell_fraction": 0.4204
+    },
+    "odds_ratio_fail_baseline": {
+      "estimate": 0.022222222222222223,
+      "log_wald_ci95": [
+        0.001711336703514995,
+        0.28856224463574737
+      ]
+    }
+  },
+  "power": {
+    "alpha_two_sided": 0.05,
+    "target_power": 0.8,
+    "n1": 9,
+    "n2": 11,
+    "observed_d": 1.7811452037917244,
+    "rounded_d": 1.78,
+    "pooled": {
+      "df": 18,
+      "noncentrality": 3.962797909697365,
+      "achieved_power": 0.9627694022468694,
+      "power_at_rounded_d": 0.9625740794445432,
+      "mdes_d": 1.331622232771225,
+      "mdes_log10": 1.729496700688241
+    },
+    "welch_approx": {
+      "df": 14.45799821385099,
+      "noncentrality": 3.842329662076536,
+      "achieved_power": 0.9470323566980734,
+      "power_at_rounded_d": 0.9467849984576683,
+      "mdes_d": 1.393421879302471,
+      "mdes_log10": 1.8097614200276424
+    },
+    "fisher": {
+      "rejections": 9361,
+      "mc_power": 0.9361,
+      "mc_se": 0.0024458694216418775,
+      "mc_wilson_ci95": [
+        0.9311369577078953,
+        0.9407281189132005
+      ],
+      "enumerated_power": 0.9350347368330949
+    },
+    "multivariable": {
+      "n": 16,
+      "slopes": 3,
+      "parameters_including_sigma": 5,
+      "studies_per_slope": 5.333333333333333,
+      "linear_design_df": 12,
+      "n_minus_all_parameters": 11,
+      "binary_context_only": {
+        "events": 10,
+        "non_events": 6,
+        "epv": 3.3333333333333335,
+        "non_events_per_slope": 2.0
+      },
+      "local_wald": {
+        "ph": {
+          "power_at_observed_beta": 0.14340822215337068,
+          "mdes_abs_beta": 1.7580802841596748
+        },
+        "contact_time_min": {
+          "power_at_observed_beta": 0.29764335572294126,
+          "mdes_abs_beta": 0.05283957369146684
+        },
+        "is_solid_offsite": {
+          "power_at_observed_beta": 0.8377323208533238,
+          "mdes_abs_beta": 1.901006952171038
+        }
+      }
+    }
+  },
+  "tobit_coefficients": {
+    "Intercept": {
+      "term": "Intercept",
+      "beta": 5.042572299993418,
+      "se": 1.956949249049181,
+      "wald_z": 2.5767516977987257,
+      "p": 0.009973356500217087,
+      "wald_ci95": [
+        1.2070222522843186,
+        8.878122347702519
+      ]
+    },
+    "ph": {
+      "term": "ph",
+      "beta": -0.5553419838881745,
+      "se": 0.6275313083162466,
+      "wald_z": -0.8849629915330184,
+      "p": 0.3761765919397029,
+      "wald_ci95": [
+        -1.7852807473593182,
+        0.6745967795829694
+      ]
+    },
+    "contact_time_min": {
+      "term": "contact_time_min",
+      "beta": 0.026928365409496263,
+      "se": 0.01886062150189459,
+      "wald_z": 1.427755994509049,
+      "p": 0.15336210299162475,
+      "wald_ci95": [
+        -0.010037773460258876,
+        0.0638945042792514
+      ]
+    },
+    "is_solid_offsite": {
+      "term": "is_solid_offsite",
+      "beta": -1.9984198854926838,
+      "se": 0.6785477264961041,
+      "wald_z": -2.9451427032438193,
+      "p": 0.0032280574075403243,
+      "wald_ci95": [
+        -3.3283489912165827,
+        -0.6684907797687849
+      ],
+      "bootstrap_ci95": [
+        -3.4414540205300033,
+        -0.61173283612255
+      ],
+      "valid": 10000,
+      "attempted": 10003,
+      "rejected": {
+        "rank_deficient_uncensored": 3
+      }
+    }
+  },
+  "tobit_in_sample_vs_loocv": {
+    "in_sample": {
+      "n": 14,
+      "rmse": 1.2086960977424925,
+      "mae": 1.0499345724566949,
+      "r2": 0.2909729502880992
+    },
+    "loocv": {
+      "n": 14,
+      "rmse": 1.7413369320262049,
+      "mae": 1.4655824563100521,
+      "r2": -0.47161493322098336
+    }
+  },
+  "ols_coefficients": {
+    "Intercept": {
+      "term": "Intercept",
+      "beta": 4.529390526815739,
+      "se_ols": 2.3343122699225263,
+      "t_ols": 1.940353304558548,
+      "p_ols": 0.08103351313658745,
+      "se_hc3": 2.1314780071495,
+      "p_hc3": 0.05952042370314491,
+      "vif": null,
+      "hc3_ci95": [
+        -0.2198384330683405,
+        9.278619486699817
+      ]
+    },
+    "ph": {
+      "term": "ph",
+      "beta": -0.3948107074368892,
+      "se_ols": 0.727072142484116,
+      "t_ols": -0.5430144883394628,
+      "p_ols": 0.5990136652077938,
+      "se_hc3": 0.7438314893083929,
+      "p_hc3": 0.6071571897624113,
+      "vif": 1.1166596417476944,
+      "hc3_ci95": [
+        -2.0521705480957326,
+        1.2625491332219543
+      ]
+    },
+    "contact_time_min": {
+      "term": "contact_time_min",
+      "beta": 0.007768818308415204,
+      "se_ols": 0.024626190722211904,
+      "t_ols": 0.3154697531603221,
+      "p_ols": 0.7588900911001836,
+      "se_hc3": 0.03841768182129539,
+      "p_hc3": 0.8437995867472997,
+      "vif": 1.1020284795086743,
+      "hc3_ci95": [
+        -0.07783111116085986,
+        0.09336874777769028
+      ]
+    },
+    "is_solid_offsite": {
+      "term": "is_solid_offsite",
+      "beta": -1.7204711863066877,
+      "se_ols": 0.7658997037401302,
+      "t_ols": -2.2463400598082015,
+      "p_ols": 0.04847987539034563,
+      "se_hc3": 0.7325085529081115,
+      "p_hc3": 0.040728151852520406,
+      "vif": 1.1314485013728819,
+      "hc3_ci95": [
+        -3.3526019524534942,
+        -0.0883404201598812
+      ],
+      "bootstrap_ci95": [
+        -3.1771621507644547,
+        -0.17479998791472237
+      ],
+      "valid": 10000,
+      "attempted": 10000,
+      "rejected": {}
+    }
+  },
+  "ols_in_sample_vs_loocv": {
+    "in_sample": {
+      "n": 14,
+      "rmse": 1.1384776523787774,
+      "mae": 0.9691550631316935,
+      "r2": 0.3709609826319299
+    },
+    "loocv": {
+      "n": 14,
+      "rmse": 1.5960422265229255,
+      "mae": 1.3872722468195826,
+      "r2": -0.23628135266099104
+    }
+  },
+  "classification_and_calibration": {
+    "n": 16,
+    "hits": 10,
+    "auroc": 0.7333333333333333,
+    "auroc_bootstrap_ci95": [
+      0.4166666666666667,
+      1.0
+    ],
+    "auroc_bootstrap_method": "Stratified resampling of fixed out-of-fold predictions, conditional on fits",
+    "auprc_trapezoid": 0.7810836385836386,
+    "average_precision": 0.8030006105006104,
+    "brier": 0.20028210759062956,
+    "brier_loo_prevalence": 0.26666666666666666,
+    "brier_loo_matrix_only": 0.1918402777777778,
+    "matches_matrix_only_at_half": true,
+    "calibration": {
+      "mean_predicted": 0.5115376612626451,
+      "observed_rate": 0.625,
+      "gap": -0.1134623387373549,
+      "intercept": 0.6096232029379939,
+      "intercept_se": 0.5955671443225184,
+      "intercept_ci95": [
+        -0.5576669503095107,
+        1.7769133561854984
+      ],
+      "slope": 0.592834668812358,
+      "slope_se": 0.39573925378884955,
+      "slope_ci95": [
+        -0.18280001588254324,
+        1.3684693535072592
+      ],
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.25,
+          "n": 5,
+          "hits": 2,
+          "predicted": 0.13842017283861158,
+          "observed": 0.4,
+          "wilson_ci95": [
+            0.11762077423264794,
+            0.769275718723987
+          ]
+        },
+        {
+          "low": 0.25,
+          "high": 0.5,
+          "n": 2,
+          "hits": 0,
+          "predicted": 0.35263405163902173,
+          "observed": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.6576197724933469
+          ]
+        },
+        {
+          "low": 0.5,
+          "high": 0.75,
+          "n": 4,
+          "hits": 4,
+          "predicted": 0.6320804006447303,
+          "observed": 1.0,
+          "wilson_ci95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        {
+          "low": 0.75,
+          "high": 1.0,
+          "n": 5,
+          "hits": 4,
+          "predicted": 0.85178240203046,
+          "observed": 0.8,
+          "wilson_ci95": [
+            0.3755346297625253,
+            0.9637758913675698
+          ]
+        }
+      ]
+    },
+    "p14_boundary_sensitivity": {
+      "note": "Recoding P14 (approx 3.0, PBS control) from pass (1) to fail (0) in N=16 LOOCV",
+      "auroc": 0.6507936507936508,
+      "brier": 0.23787246482249388,
+      "pass_hits": 9
+    },
+    "thresholds": {
+      "0.50": {
+        "cutoff": 0.5,
+        "n": 16,
+        "tp": 8,
+        "fp": 1,
+        "tn": 5,
+        "fn": 2,
+        "sensitivity": 0.8,
+        "specificity": 0.8333333333333334,
+        "ppv": 0.8888888888888888,
+        "npv": 0.7142857142857143,
+        "f1": 0.8421052631578947,
+        "fp_ids": [
+          "P11"
+        ],
+        "fn_ids": [
+          "P28",
+          "P30"
+        ],
+        "by_matrix": {
+          "Planktonic_or_Insitu": {
+            "cutoff": 0.5,
+            "n": 9,
+            "tp": 8,
+            "fp": 1,
+            "tn": 0,
+            "fn": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.0,
+            "ppv": 0.8888888888888888,
+            "npv": null,
+            "f1": 0.9411764705882353,
+            "fp_ids": [
+              "P11"
+            ],
+            "fn_ids": []
+          },
+          "Solid_Food_Offsite": {
+            "cutoff": 0.5,
+            "n": 7,
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 2,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "ppv": null,
+            "npv": 0.7142857142857143,
+            "f1": 0.0,
+            "fp_ids": [],
+            "fn_ids": [
+              "P28",
+              "P30"
+            ]
+          }
+        }
+      },
+      "0.70": {
+        "cutoff": 0.7,
+        "n": 16,
+        "tp": 5,
+        "fp": 1,
+        "tn": 5,
+        "fn": 5,
+        "sensitivity": 0.5,
+        "specificity": 0.8333333333333334,
+        "ppv": 0.8333333333333334,
+        "npv": 0.5,
+        "f1": 0.625,
+        "fp_ids": [
+          "P11"
+        ],
+        "fn_ids": [
+          "P05",
+          "P08",
+          "P10",
+          "P28",
+          "P30"
+        ],
+        "by_matrix": {
+          "Planktonic_or_Insitu": {
+            "cutoff": 0.7,
+            "n": 9,
+            "tp": 5,
+            "fp": 1,
+            "tn": 0,
+            "fn": 3,
+            "sensitivity": 0.625,
+            "specificity": 0.0,
+            "ppv": 0.8333333333333334,
+            "npv": 0.0,
+            "f1": 0.7142857142857143,
+            "fp_ids": [
+              "P11"
+            ],
+            "fn_ids": [
+              "P05",
+              "P08",
+              "P10"
+            ]
+          },
+          "Solid_Food_Offsite": {
+            "cutoff": 0.7,
+            "n": 7,
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 2,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "ppv": null,
+            "npv": 0.7142857142857143,
+            "f1": 0.0,
+            "fp_ids": [],
+            "fn_ids": [
+              "P28",
+              "P30"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "subgroups_study_stratum": {
+    "Food_animal_protein": {
+      "n": 3,
+      "n_studies": 3,
+      "study_ids": [
+        "P02",
+        "P33",
+        "P35"
+      ],
+      "n_lod": 0,
+      "mean": 0.8863,
+      "sd": 1.3920528258654556,
+      "q1": 0.08445,
+      "median": 0.1789,
+      "q3": 1.3344500000000001,
+      "min": -0.01,
+      "max": 2.49,
+      "hits": 0,
+      "rate": 0.0,
+      "equal_study_mean": 0.8863,
+      "equal_study_rate": 0.0
+    },
+    "Food_eggshell_insitu": {
+      "n": 2,
+      "n_studies": 2,
+      "study_ids": [
+        "P05",
+        "P10"
+      ],
+      "n_lod": 0,
+      "mean": 3.665,
+      "sd": 0.049497474683058526,
+      "q1": 3.6475,
+      "median": 3.665,
+      "q3": 3.6825,
+      "min": 3.63,
+      "max": 3.7,
+      "hits": 2,
+      "rate": 1.0,
+      "equal_study_mean": 3.665,
+      "equal_study_rate": 1.0
+    },
+    "Food_produce_plant": {
+      "n": 8,
+      "n_studies": 8,
+      "study_ids": [
+        "P06",
+        "P24",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P37",
+        "P38"
+      ],
+      "n_lod": 0,
+      "mean": 1.75,
+      "sd": 0.9886354231970448,
+      "q1": 1.15,
+      "median": 1.385,
+      "q3": 1.9825,
+      "min": 0.84,
+      "max": 3.46,
+      "hits": 2,
+      "rate": 0.25,
+      "equal_study_mean": 1.75,
+      "equal_study_rate": 0.25
+    },
+    "Planktonic_suspension": {
+      "n": 9,
+      "n_studies": 9,
+      "study_ids": [
+        "P01",
+        "P04",
+        "P08",
+        "P11",
+        "P14",
+        "P15",
+        "P20",
+        "P21",
+        "P26"
+      ],
+      "n_lod": 2,
+      "mean": 4.124444444444444,
+      "sd": 1.655257616740602,
+      "q1": 3.22,
+      "median": 4.0,
+      "q3": 5.1,
+      "min": 0.8,
+      "max": 6.0,
+      "hits": 8,
+      "rate": 0.8888888888888888,
+      "equal_study_mean": 4.124444444444444,
+      "equal_study_rate": 0.8888888888888888
+    }
+  },
+  "subgroups_all_conditions_stratum": {
+    "Food_animal_protein": {
+      "n": 38,
+      "n_studies": 3,
+      "study_ids": [
+        "P02",
+        "P33",
+        "P35"
+      ],
+      "n_lod": 0,
+      "mean": 0.2971052631578947,
+      "sd": 0.38945497533012513,
+      "q1": 0.15,
+      "median": 0.215,
+      "q3": 0.3475,
+      "min": -0.01,
+      "max": 2.49,
+      "hits": 0,
+      "rate": 0.0,
+      "equal_study_mean": 0.9082407407407408,
+      "equal_study_rate": 0.0
+    },
+    "Food_eggshell_insitu": {
+      "n": 31,
+      "n_studies": 2,
+      "study_ids": [
+        "P05",
+        "P10"
+      ],
+      "n_lod": 0,
+      "mean": 2.440645161290323,
+      "sd": 1.301929172379386,
+      "q1": 1.9249999999999998,
+      "median": 2.51,
+      "q3": 3.0949999999999998,
+      "min": -0.05,
+      "max": 5.51,
+      "hits": 10,
+      "rate": 0.3225806451612903,
+      "equal_study_mean": 3.1346296296296297,
+      "equal_study_rate": 0.5046296296296297
+    },
+    "Food_produce_plant": {
+      "n": 21,
+      "n_studies": 8,
+      "study_ids": [
+        "P06",
+        "P24",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P37",
+        "P38"
+      ],
+      "n_lod": 0,
+      "mean": 1.5914285714285714,
+      "sd": 1.0669127692285143,
+      "q1": 0.84,
+      "median": 1.26,
+      "q3": 2.25,
+      "min": 0.1,
+      "max": 3.6,
+      "hits": 3,
+      "rate": 0.14285714285714285,
+      "equal_study_mean": 1.43640625,
+      "equal_study_rate": 0.09375
+    },
+    "Planktonic_suspension": {
+      "n": 30,
+      "n_studies": 10,
+      "study_ids": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P11",
+        "P14",
+        "P15",
+        "P20",
+        "P21",
+        "P26"
+      ],
+      "n_lod": 4,
+      "mean": 2.8371333333333335,
+      "sd": 2.0196017827580617,
+      "q1": 0.9624999999999999,
+      "median": 2.5700000000000003,
+      "q3": 4.375,
+      "min": 0.204,
+      "max": 6.0,
+      "hits": 15,
+      "rate": 0.5,
+      "equal_study_mean": 3.123091666666667,
+      "equal_study_rate": 0.6058333333333333
+    }
+  },
+  "subgroups_all_conditions_organism": {
+    "Fungi_yeast": {
+      "n": 8,
+      "n_studies": 4,
+      "study_ids": [
+        "P15",
+        "P24",
+        "P26",
+        "P28"
+      ],
+      "n_lod": 0,
+      "mean": 1.5405000000000002,
+      "sd": 1.1057831097074535,
+      "q1": 0.6475,
+      "median": 1.45,
+      "q3": 2.3275,
+      "min": 0.204,
+      "max": 3.22,
+      "hits": 1,
+      "rate": 0.125,
+      "equal_study_mean": 1.224125,
+      "equal_study_rate": 0.125
+    },
+    "Gram_negative": {
+      "n": 70,
+      "n_studies": 10,
+      "study_ids": [
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P10",
+        "P11",
+        "P15",
+        "P20",
+        "P28",
+        "P30"
+      ],
+      "n_lod": 1,
+      "mean": 1.9187142857142858,
+      "sd": 1.5976440275992005,
+      "q1": 0.3775,
+      "median": 1.9249999999999998,
+      "q3": 3.0775,
+      "min": -0.05,
+      "max": 6.0,
+      "hits": 19,
+      "rate": 0.2714285714285714,
+      "equal_study_mean": 2.9326759259259263,
+      "equal_study_rate": 0.5425925925925926
+    },
+    "Gram_positive": {
+      "n": 26,
+      "n_studies": 6,
+      "study_ids": [
+        "P01",
+        "P02",
+        "P04",
+        "P08",
+        "P15",
+        "P20"
+      ],
+      "n_lod": 2,
+      "mean": 1.3680769230769232,
+      "sd": 2.0314212152692885,
+      "q1": 0.16,
+      "median": 0.295,
+      "q3": 1.55,
+      "min": 0.02,
+      "max": 6.0,
+      "hits": 6,
+      "rate": 0.23076923076923078,
+      "equal_study_mean": 3.726574074074074,
+      "equal_study_rate": 0.6944444444444443
+    },
+    "Mixed_aerobic": {
+      "n": 13,
+      "n_studies": 9,
+      "study_ids": [
+        "P06",
+        "P24",
+        "P27",
+        "P28",
+        "P29",
+        "P33",
+        "P35",
+        "P37",
+        "P38"
+      ],
+      "n_lod": 0,
+      "mean": 1.0676923076923077,
+      "sd": 0.7646584623886433,
+      "q1": 0.51,
+      "median": 1.0,
+      "q3": 1.51,
+      "min": -0.01,
+      "max": 2.49,
+      "hits": 0,
+      "rate": 0.0,
+      "equal_study_mean": 1.2255555555555557,
+      "equal_study_rate": 0.0
+    },
+    "Mixed_bacteria": {
+      "n": 3,
+      "n_studies": 2,
+      "study_ids": [
+        "P14",
+        "P21"
+      ],
+      "n_lod": 1,
+      "mean": 3.1333333333333333,
+      "sd": 2.8023799409311603,
+      "q1": 1.7,
+      "median": 3.0,
+      "q3": 4.5,
+      "min": 0.4,
+      "max": 6.0,
+      "hits": 2,
+      "rate": 0.6666666666666666,
+      "equal_study_mean": 3.1,
+      "equal_study_rate": 0.75
+    }
+  },
+  "bias_spearman": {
+    "all_lower_bounds": {
+      "year": {
+        "n": 22,
+        "rho": -0.07165325344756779,
+        "asymptotic_p": 0.7513398208251998,
+        "permutation_p": 0.7472252774722528
+      },
+      "n_conditions": {
+        "n": 22,
+        "rho": 0.3352873504374577,
+        "asymptotic_p": 0.12716252006091874,
+        "permutation_p": 0.12998700129987
+      }
+    },
+    "uncensored": {
+      "year": {
+        "n": 20,
+        "rho": -0.04695312725036205,
+        "asymptotic_p": 0.8441656495257082,
+        "permutation_p": 0.8366163383661633
+      },
+      "n_conditions": {
+        "n": 20,
+        "rho": 0.35444587217362505,
+        "asymptotic_p": 0.12519077023359956,
+        "permutation_p": 0.13018698130186981
+      }
+    }
+  }
+}

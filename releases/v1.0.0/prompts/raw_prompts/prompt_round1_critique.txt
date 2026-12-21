@@ -1,0 +1,18 @@
+Đóng vai phản biện độc lập (Red Team / Critic). Đọc kỹ `01_brief_and_rubric.md`, `archive/round0_corpus_audit.md`, đối chiếu với tài liệu trong `00_sources/extracted_tables/` (và PDF gốc trong `00_sources/pdfs/` nếu cần kiểm chứng bảng/con số), và đánh giá bản đề xuất tại `archive/round1_proposal.md`.
+
+Ghi toàn bộ bài phản biện vào file `archive/round1_critique.md`.
+
+Quy tắc cứng (Anti-Sycophancy):
+- TUYỆT ĐỐI KHÔNG khen ngợi hay viết lời xã giao.
+- Kiểm tra nghiêm ngặt:
+  1. Đề xuất `round1_proposal.md` có tuân thủ tuyệt đối danh sách 17 bài `KEEP` không (có lọt bài `DROP` hoặc trích dẫn nhầm nhánh phối hợp/preprint/nghiên cứu trước không)?
+  2. Mọi con số, đơn vị, tên biến, quy mô quan sát ước lượng (`P02`, `P05`, `P08`, `P10`, v.v.) trong `round1_proposal.md` có khớp với bằng chứng thực tế trong `00_sources/` và `round0_corpus_audit.md` không?
+  3. Thiết kế kiểm định thống kê (Welch t-test / Mann-Whitney / ANOVA / Kruskal-Wallis / OLS hồi quy đa biến / Chi-square / Fisher exact) có lỗ hổng nào về: giả định độc lập (within-study clustering, ghép cặp lặp `P02` hay `P10`), đồng nhất đơn vị (`CFU/mL` vs `CFU/g` vs `CFU/egg` vs `%`), đa cộng tuyến, kích thước mẫu tối thiểu cho hồi quy & bảng chéo, xử lý dữ liệu thiếu / LOD censoring, hoặc nguy cơ tạo quan sát giả khi chuyển sang Chặng 2?
+  4. Có lệch tiêu chí trong `01_brief_and_rubric.md` (thiếu phương pháp, thiếu quy tắc dữ liệu, thiếu ràng buộc ngôn ngữ/đầu ra)?
+- Đánh mã từng lỗi theo định dạng: `[CRITICAL-1]`, `[MAJOR-1]`, `[MINOR-1]`...
+- Với mỗi lỗi `CRITICAL` và `MAJOR`, ghi rõ 3 ý:
+  (1) Trích đoạn bị lỗi trong `archive/round1_proposal.md`,
+  (2) Lý do sai/yếu (kèm đối chiếu nguồn cụ thể),
+  (3) Yêu cầu cần sửa hoặc chứng minh trước khi sang Chặng 2.
+- Cuối file `archive/round1_critique.md`, bắt buộc tổng kết số lượng lỗi theo đúng dòng định dạng:
+  `CRITICAL: X | MAJOR: Y | MINOR: Z`

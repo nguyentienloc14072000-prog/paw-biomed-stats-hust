@@ -1,0 +1,8 @@
+# Nhật ký Prompt Stage 4 — Bản trình chiếu 23 Slide HUST Red 2026 Font Lato
+
+- **Mô hình & Vai trò:** `Codex / gpt-6.3-astra` (`xhigh`) đề xuất cấu trúc nội dung 23 slide ([prompt_stage4a.txt](raw_prompts/prompt_stage4a.txt), [prompt_stage4c.txt](raw_prompts/prompt_stage4c.txt)); sinh viên và quy trình kiểm định đối chiếu từng số liệu, ghi chú thuyết trình và ảnh kết xuất ([loop_stage4_review.md](raw_prompts/loop_stage4_review.md)).
+- **Mục tiêu & Lý do (Justification):** Giữ nguyên cấu trúc 23 slide template HUST Red 2026 (4:3, font 100% Lato, 5 slide chia đề mục, phong cách Swiss-Minimal không khung hồng đại trà, đủ 23/23 Speaker Notes tiếng Việt) trong khi thay thế MT3 cũ bằng LOOCV hiệu chuẩn & rủi ro FP/FN (`fig8_calibration_risk_v2.png`), bổ sung khung PECO, kiểm toán FAIR/Missingness, Power, KTC 95%, đạo đức CDSS và cấu trúc 7 thư mục gắn mã Claim `CLM-01–CLM-20`.
+- **Kiểm chứng & Sửa lỗi (`loop_stage4_review.md` → `loop_stage4_feedback_v2.md`):**
+  1. Kiểm định chính xác phép Fisher dữ liệu khuyết (`2/11 vs 4/11`, `p = 0,6351`) tách khỏi mô tả `3/3` đạm động vật (Slide 8); đồng bộ tên 7 thư mục thực tế (Slide 20) và mã `CLM-01–CLM-20` (Slide 22); cắt sạch Panel B `fig2b_p02_paired.png` tại `x = 1300` cho Slide 18.
+  2. Kiểm định trực quan ảnh kết xuất `1200×900 px` (`audit_pptx_layout.py`, `warnings=0`) và bảng `cmap` của `Lato-Regular.ttf`: phát hiện glyph `∈` bị ô vuông lỗi trên Slide 6, dấu mũ ghép `P̂` mất mũ trên Slide 16 & 19, ngắt dòng hẹp ở bảng Slide 12 & 15, và chữ eyebrow Slide 1 sát chấm đỏ nền.
+  3. Khắc phục trọn vẹn 5 điểm `[MINOR]`, biên dịch `-W error::UserWarning`, kiểm định `testzip=None`, `dups=0`, `non_lato=[]`, `empty_notes=[]`, `missing_glyphs=[]` (`STAGE4_STATUS: PASS`).
