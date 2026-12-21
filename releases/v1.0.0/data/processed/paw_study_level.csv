@@ -1,0 +1,23 @@
+﻿study_id,is_preprint,matrix_stratum,matrix_binary,paw_mode,control_type,censor_flag,primary_log_reduction,p02_all36_mean,effective_3log,ph,activation_time_min,contact_time_min,selection_note
+P01,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_untreated,approx,5.0,,1,2.3,20.0,20.0,"Fresh PAW (20 min act, 20 min contact), S. aureus"
+P02,0,Food_animal_protein,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,0.1789,0.2447,0,,6.5,45.0,Mean of 9 clean L9 muscle E. coli PAW cells (chicken meat)
+P04,1,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_untreated,approx,6.0,,1,,3.0,3.0,"Off-site fresh PAW (3 min act, 3 min contact), E. coli [arXiv preprint]"
+P05,0,Food_eggshell_insitu,Planktonic_or_Insitu,in_situ_washing,vs_water_control,exact,3.63,,1,3.13,20.0,1.0,On-site eggshell PAW washing 60s (vs sterile water 60s = 3.63 log)
+P06,0,Food_produce_plant,Solid_Food_Offsite,off_site_stored,vs_untreated,approx,1.0,,0,2.4,20.0,4.0,Off-site PAW rinse on baby spinach (~1.0 log)
+P08,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,exact,5.1,,1,3.3,1.0,20.0,"Surface DBD PAW 1 min act / 20 min contact (p.16), X. campestris (5.1 log vs water)"
+P10,0,Food_eggshell_insitu,Planktonic_or_Insitu,in_situ_washing,vs_water_control,exact,3.7,,1,3.2,20.0,1.0,2-jet on-site eggshell PAW 60s 1000 mL 6 slm (vs sterile water = 3.70 log)
+P11,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,exact,0.8,,0,3.5,,10.0,"Open-air TS-ES pure PAW 10 min contact, E. coli (0.8 log vs water)"
+P14,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_pbs_control,approx,3.0,,1,2.45,180.0,5.0,Microwave PAW 5 min contact across 5 bacterial strains (3.0 log vs PBS)
+P15,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_untreated,right_censored,4.0,,1,2.05,10.0,10.0,"Coaxial DBD optimal PAW 10 min, E. coli (99.99% right-censored >=4.0 log)"
+P20,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,approx,4.0,,1,,15.0,15.0,"Glow discharge PAW 15 min act / 15 min contact, E. coli (~4.0 log vs water)"
+P21,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,right_censored,6.0,,1,2.8,20.0,60.0,"Surface DBD UK potable water 20 min, E. coli & S. aureus (>6.0 log right-censored vs filtered water)"
+P24,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_untreated,approx,1.26,,0,,1.5,30.0,Off-site PAW90 30 min on thin bean curd sheets (1.26 log CFU/g vs untreated)
+P26,0,Planktonic_suspension,Planktonic_or_Insitu,off_site_fresh,vs_water_control,exact,3.22,,1,2.8,2.0,60.0,"Fresh CAP jet PAW 2 min act / 60 min contact, A. flavus spores (3.22 log vs water)"
+P27,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,1.2,,0,2.15,60.0,10.0,Off-site DBD PAW 10 min on radish sprouts (1.20 log net vs DW)
+P28,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control_unreported_baseline,exact,3.13,,1,2.32,,15.0,Authors' p.12 optimal 15 min GAD PAW1 on E. coli strawberries vs matched sterile water p.5 (3.13 log)
+P29,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_untreated,exact,1.6,,0,2.6,30.0,30.0,Off-site pilot DBD PAW 30 min on mung bean sprouts (1.60 log CFU/g)
+P30,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,3.46,,1,2.8,,10.0,"Off-site plasma-jet PAW 10 min on lettuce, S. Typhimurium (3.46 log; p.5 SDW 0-reduction self-control)"
+P33,0,Food_animal_protein,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,-0.01,,0,,2.0,8.0,"Off-site PAW120 8 min on carp fillets, Day 0 TVC (-0.01 log CFU/g vs SDW)"
+P35,0,Food_animal_protein,Solid_Food_Offsite,off_site_fresh,vs_untreated,exact,2.49,,0,,120.0,10.0,Off-site Ar/O2 jet PAW 10 min on whiteleg shrimp (2.49 log CFU/g vs initial untreated control p.2/p.8)
+P37,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_water_control,exact,1.51,,0,4.06,10.0,2.0,Off-site AC-GAD PAW 2 min on strawberries (1.510 log10 vs DW)
+P38,0,Food_produce_plant,Solid_Food_Offsite,off_site_fresh,vs_untreated,exact,0.84,,0,2.64,10.0,2.0,Off-site 200 Hz DBD PAW 2 min on fresh-cut potato (0.84 log CFU/g)

@@ -1,0 +1,57 @@
+BẠN LÀ ĐỒNG TÁC GIẢ & KIẾN TRÚC SƯ DỰ ÁN (Codex Astra 6.3 xhigh).
+QUY TẮC BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào. Toàn bộ thông tin dự án thực tế được cung cấp bên dưới.
+- Nhiệm vụ (Stage 5 Beat 5A): Soạn thảo trọn vẹn 2 tệp markdown chất lượng Q1 & đạt 100% tiêu chuẩn Sổ tay Học phần Y sinh 2026:
+  1) `README.md` (đặt ở gốc kho lưu trữ) phải có ĐẦY ĐỦ 5 MỤC BẮT BUỘC theo Sổ tay:
+     1. **Mục tiêu dự án (Objectives):** Tóm tắt bài toán an toàn sinh học PAW (E. coli, Salmonella spp., S. aureus), khung PECO (P: 22 nghiên cứu / 120 điều kiện, E: thực phẩm rắn PAW tạo sẵn, C: huyền phù/rửa tại chỗ, O: mức giảm log10 CFU & đạt mốc >= 3,0 log10) và 3 mục tiêu MT1 (Welch/Fisher/LOD & Power), MT2 (Tobit MLE N=16 / OLS-HC3 N=14 giữ pH & thời gian), MT3 (LOOCV ngoài mẫu, AUROC/AUPRC, hiệu chuẩn xác suất & rủi ro FP/FN).
+     2. **Mô tả dữ liệu (Dataset Description):** Nguồn OpenAlex Open Access (2016–2026, sàng lọc 40 → 22 bài / 120 điều kiện, tách riêng thư mục gốc `00_sources/` chỉ đọc), kích thước hai bảng (`data/processed/paw_study_level.csv` 22×14; `data/processed/paw_master_dataset.csv` 120×43; `data/processed/papers_catalog.csv` 40×26; từ điển biến `data/DATA_DICTIONARY.md`), tình trạng khuyết (`ph` thiếu 6/22 bài, 3/3 đạm động vật, kiểm định Fisher 2/11 vs 4/11 `p = 0,6351`) và bản quyền/cấp phép dữ liệu (dữ liệu tổng hợp thứ cấp từ công bố truy cập mở CC-BY/OA, mã nguồn & tài liệu học thuật dự án).
+     3. **Quy trình làm việc (Workflow):** Sơ đồ cấu trúc 7 thư mục chuẩn (`docs/`, `data/`, `notebooks/`, `prompts/`, `claims/`, `reports/`, `releases/`) + quy trình GitHub (Issues, Kanban, Pull Requests review, Releases) và luồng xử lý từ sàng lọc → kiểm toán dữ liệu → SAP & thống kê (`biomed_stats_v2.json`) → đánh giá LOOCV/rủi ro → Claim Register (`CLM-01..CLM-20`).
+     4. **Hướng dẫn cài đặt & Thực thi (Setup Instructions):** Dùng ĐÚNG môi trường thực tế trên Windows PowerShell (`Python 3.12`, `.venv`, `requirements.txt`, `seed = 42`). TUYỆT ĐỐI KHÔNG dùng `conda`, `pptk-py312` hay `nbconvert` (chưa cài); hãy hướng dẫn chạy bằng `python -m venv .venv`, `pip install -r requirements.txt`, chạy script thống kê `scripts/run_extended_biomed_stats.py`, chạy lại 3 notebook bằng `scripts/build_and_run_notebooks.py` (sử dụng `nbclient`), xuất báo cáo Word `scripts/generate_standard_docx.py` và thuyết trình `scripts/build_hust_template_2026_lato.py`.
+     5. **Giới hạn của nghiên cứu (Limitations):** Cỡ mẫu cấp bài nhỏ (`N = 22`, hồi quy `N = 16`), thiếu `pH` lệch tầng (`6/22` và `3/3` đạm động vật, không phân tách được MAR/MNAR), đồng biến nền mẫu–chế độ xử lý, thiếu nồng độ RONS (`45%–85,8%`), LOOCV `R²` âm (`−0,472`), Brier kém hơn baseline phân nhóm (`0,2003 vs 0,1918`), bỏ sót tầng rắn (`TP=0, FN=2`) và yêu cầu CDSS Human-in-the-loop.
+  2) `RELEASE_NOTES_v1.0.0.md`: Ngắn gọn, liệt kê phiên bản `v1.0.0`, các sản phẩm đóng băng (`reports/research_paper_final.docx`, `reports/presentation_HUST_final_Lato.pptx`, `reports/CASE_STUDY.md`, `data/processed/biomed_stats_v2.json`, `data/DATA_DICTIONARY.md`, `claims/CLAIM_REGISTER.md`, `docs/01..08`), tóm tắt kết quả chính và xác minh SHA-256 (`MANIFEST_SHA256.txt`).
+
+QUY CÁCH ĐẦU RA:
+Tách 2 tệp bằng đúng hai thẻ sau để ghép tự động chính xác:
+===FILE:README.md===
+(nội dung README.md hoàn chỉnh)
+===END_FILE===
+===FILE:RELEASE_NOTES_v1.0.0.md===
+(nội dung RELEASE_NOTES_v1.0.0.md hoàn chỉnh)
+===END_FILE===
+
+=== DANH MỤC TỆP THỰC TẾ TRÊN ĐĨA ===
+[docs/]: docs/01_CLINICAL_QUESTION_TEMPLATE.md, docs/02_DATA_AUDIT_TEMPLATE.md, docs/03_LITERATURE_REVIEW_TEMPLATE.md, docs/04_REPRODUCIBILITY_PLAN_TEMPLATE.md, docs/05_STATISTICAL_ANALYSIS_PLAN.md, docs/06_MODEL_EVALUATION_TEMPLATE.md, docs/07_ETHICAL_REVIEW_TEMPLATE.md, docs/08_PROJECT_REFLECTION_TEMPLATE.md, docs/AI_USAGE_DECLARATION.md
+[data/]: data/DATA_DICTIONARY.md, data/processed/biomed_stats_v2.json, data/processed/papers_catalog.csv, data/processed/paw_master_dataset.csv, data/processed/paw_study_level.csv, data/raw/raw_metadata.json
+[notebooks/]: notebooks/01_data_audit_and_cleaning.ipynb, notebooks/02_eda_and_power.ipynb, notebooks/03_inference_tobit_and_model_eval.ipynb
+[claims/]: claims/CLAIM_REGISTER.md, claims/claim_register.csv
+[reports/]: reports/CASE_STUDY.md, reports/figures/fig1_study_overview.png, reports/figures/fig2_two_group_comparisons.png, reports/figures/fig2b_p02_paired.png, reports/figures/fig3_multigroup_anova.png, reports/figures/fig4_p02_regression_diagnostics.png, reports/figures/fig5_chemistry_correlations.png, reports/figures/fig6_threshold_3log_rates.png, reports/figures/fig7_censored_tobit_and_multivar.png, reports/figures/fig8_calibration_risk_v2.png, reports/figures/fig8_model_calibration_and_risk.png, reports/presentation_HUST_final_Lato.pptx, reports/research_paper_final.docx
+[scripts/]: scripts/__pycache__/audit_pptx_layout.cpython-311.pyc, scripts/__pycache__/audit_pptx_layout.cpython-312.pyc, scripts/__pycache__/fetch_plasma_papers.cpython-312.pyc, scripts/__pycache__/run_extended_biomed_stats.cpython-312.pyc, scripts/__pycache__/run_statistical_analysis.cpython-312.pyc, scripts/audit_pptx_layout.py, scripts/build_and_run_notebooks.py, scripts/build_hust_template_2026_lato.py, scripts/build_master_dataset.py, scripts/build_ppt_master_deck.py, scripts/call_codex_astra.ps1, scripts/extract_corpus_evidence.py, scripts/fetch_plasma_papers.py, scripts/fetch_solid_food_paw.py, scripts/generate_docx.py, scripts/generate_hust_official_pptx.py, scripts/generate_hust_pptx.py, scripts/generate_pptx.py, scripts/generate_standard_docx.py, scripts/run_extended_biomed_stats.py, scripts/run_statistical_analysis.py
+[prompts/]: 
+[releases/]: 
+
+=== MỘT SỐ THƯ VIỆN CHÍNH TRONG requirements.txt ===
+﻿asttokens==3.0.2
+attrs==26.1.0
+colorama==0.4.6
+comm==0.2.3
+contourpy==1.4.0
+cycler==0.12.1
+debugpy==1.8.22
+executing==2.3.0
+fastjsonschema==2.22.3
+fonttools==4.69.1
+ipykernel==7.4.0
+ipython==9.19.1
+ipython_pygments_lexers==1.2.0
+jedi==0.20.2
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+jupyter_client==8.10.0
+jupyter_core==5.9.1
+kiwisolver==1.5.1
+lxml==6.2.1
+matplotlib==3.11.2
+matplotlib-inline==0.2.2
+nbclient==0.11.0
+nbformat==5.11.1
+nest-asyncio2==1.7.4

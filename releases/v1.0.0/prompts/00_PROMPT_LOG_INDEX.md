@@ -1,0 +1,16 @@
+# Danh mục Nhật ký Prompt và Kiểm chứng (Prompt Log Archive)
+
+Thư mục `prompts/` lưu trữ có cấu trúc nhật ký các phiên làm việc với công cụ AI hỗ trợ quá trình thực hiện đồ án, kèm lý do sử dụng (*justification*), bản lưu nguyên văn đã loại bỏ đường dẫn máy cục bộ tại `prompts/raw_prompts/`, biện pháp kiểm chứng độc lập của sinh viên bằng mã nguồn Python (`seed = 42`), và các sai sót được phát hiện–chỉnh sửa trước khi đưa kết quả vào báo cáo.
+
+| Tệp nhật ký | Giai đoạn | Nội dung thực hiện & Kết quả kiểm chứng | Hồ sơ lưu trữ liên quan (`raw_prompts/`) |
+|---|---|---|---|
+| `01_stage1_stats_prompt_log.md` | Stage 1 | Thiết kế & kiểm chứng mã phân tích thống kê mở rộng (`scripts/run_extended_biomed_stats.py` xuất `output/biomed_stats_v2.json` đồng bộ sang `data/processed/biomed_stats_v2.json`, và `fig8_calibration_risk_v2.png`) | [prompt_stage1_codex.txt](raw_prompts/prompt_stage1_codex.txt), [loop_stage1_review.md](raw_prompts/loop_stage1_review.md) |
+| `02_stage2_docs_claims_notebooks_log.md` | Stage 2 | Hoàn thiện `docs/01..08`, `DATA_DICTIONARY.md`, `claims/CLAIM_REGISTER.md` (20 tuyên bố) và 3 Jupyter notebooks; sinh viên trực tiếp kiểm toán và chốt `AI_USAGE_DECLARATION.md` | [prompt_stage2a1.txt](raw_prompts/prompt_stage2a1.txt), [prompt_stage2a2.txt](raw_prompts/prompt_stage2a2.txt), [prompt_stage2a_doc03.txt](raw_prompts/prompt_stage2a_doc03.txt), [loop_stage2_review.md](raw_prompts/loop_stage2_review.md) |
+| `03_stage3_paper_v4_and_casestudy_log.md` | Stage 3 | Biên soạn & đối chiếu bài báo IMRaD (`reports/paper_source.md` → `research_paper_final.docx`) và Nghiên cứu tình huống (`reports/CASE_STUDY.md`) | [prompt_stage3a_paper.txt](raw_prompts/prompt_stage3a_paper.txt), [prompt_stage3a_part2.txt](raw_prompts/prompt_stage3a_part2.txt), [prompt_stage3a_casestudy.txt](raw_prompts/prompt_stage3a_casestudy.txt), [loop_stage3_review.md](raw_prompts/loop_stage3_review.md) |
+| `04_stage4_pptx_hust_lato_log.md` | Stage 4 | Thiết kế, kiểm định glyph Lato và bố cục trực quan 23 slide HUST Red 2026 (`presentation_HUST_final_Lato.pptx`) | [prompt_stage4a.txt](raw_prompts/prompt_stage4a.txt), [prompt_stage4c.txt](raw_prompts/prompt_stage4c.txt), [loop_stage4_review.md](raw_prompts/loop_stage4_review.md) |
+| `05_stage5_readme_release_audit_log.md` | Stage 5–6 | Soạn thảo `README.md`, `RELEASE_NOTES_v1.0.0.md`, đóng gói `releases/v1.0.0/` kèm `MANIFEST_SHA256.txt`, phản biện độc lập & khắc phục hậu kiểm | [prompt_stage5a.txt](raw_prompts/prompt_stage5a.txt), [prompt_stage5_grader.txt](raw_prompts/prompt_stage5_grader.txt), [loop_stage5_final_grader_audit.md](raw_prompts/loop_stage5_final_grader_audit.md) |
+
+## Nguyên tắc Minh bạch và Quyền chủ động Học thuật
+- Công cụ AI (`Codex / gpt-6.3-astra`) đóng vai trò trợ lý tổng hợp phương pháp và soạn thảo nháp có kiểm soát; mọi công thức thống kê, khoảng tin cậy, tài liệu tham khảo (DOI) và số liệu đầu ra đều do sinh viên tự kiểm chứng lại bằng mã nguồn Python trên `data/processed/` và bản PDF gốc.
+- Toàn bộ tệp nhật ký và bản lưu trong `raw_prompts/` không chứa thông tin nhạy cảm cá nhân (PII/PHI), đường dẫn nội bộ máy tính hay khóa API. Nhóm thực hiện: Phạm Trường Giang (202414495), Nguyễn Tiến Lộc (202414537) | Giảng viên hướng dẫn: TS. Trần Anh Vũ.
+- Thư mục dữ liệu gốc (`00_sources/`) được giữ nguyên trạng chỉ đọc trong suốt quá trình nghiên cứu.

@@ -1,0 +1,1389 @@
+BẠN LÀ ĐỒNG TÁC GIẢ & KIẾN TRÚC SƯ TRÌNH BÀY KHOA HỌC (Codex Astra 6.3 xhigh).
+QUY TẮC BẮT BUỘC:
+- KHÔNG gọi bất kỳ công cụ nào. Toàn bộ tóm tắt 23 slide hiện tại và kết quả `biomed_stats_v2.json` được cung cấp đầy đủ bên dưới.
+- Nhiệm vụ (Stage 4 Beat 4A): Nâng cấp bản thuyết trình 23 slide HUST Red 2026 (4:3, font 100% Lato, cấu trúc 5 đề mục lớn + 5 slide chia mục giữ nguyên, ZERO khung hồng/bo góc đại trà, giữ phong cách Swiss-Minimal: nền trắng sạch, đỏ HUST `#A40000` chỉ dùng làm điểm nhấn tiêu đề/đường kẻ/số liệu chính, chữ thân tối thiểu 13–14 pt, mật độ chữ hiển thị 30–55 từ/slide, khoảng trắng >= 30%) sao cho đạt 100% tiêu chuẩn Q1 & Sổ tay Học phần Y sinh 2026.
+
+YÊU CẦU NÂNG CẤP TỪNG SLIDE (trả lời rõ theo từng Slide `SLIDE 1` .. `SLIDE 23`):
+- Slide nào giữ nguyên chỉ sửa nhẹ (như Slide 2, 3, 7, 11, 17, 21, 23), ghi ngắn gọn thay đổi (nếu có).
+- Với các slide cần nâng cấp nội dung/bố cục:
+  + Slide 1 (Cover): Bổ sung tên môn học *Phương pháp Thống kê và Nền tảng Khoa học Dữ liệu Y sinh* + khung năm 2026, giữ placeholder sạch (`<Họ và tên sinh viên>`, `<MSSV>`, `<Giảng viên hướng dẫn: ...>`).
+  + Slide 4 (1.1): Định khung Kiểm soát vi sinh Y sinh & An toàn sinh học (*E. coli*, *Salmonella* spp., *S. aureus*).
+  + Slide 5 (1.2): 3 khoảng trống nghiên cứu gồm khoảng trống dữ liệu khuyết/FAIR & khoảng trống hiệu chuẩn dự báo ngoài mẫu.
+  + Slide 6 (1.3): Khung PICO/PECO tường minh + 3 Mục tiêu (MT1 So sánh 2 nhóm & Power; MT2 Tobit/OLS hiệu chỉnh; MT3 LOOCV Hiệu chuẩn & Rủi ro FP/FN) + H0/Ha.
+  + Slide 8 (2.1): Bổ sung kiểm toán FAIR & Missingness (`ph` khuyết 6/22 bài, 3/3 protein động vật khuyết pH, Fisher `p = 0,6351`, không phân tách được MAR vs MNAR).
+  + Slide 9 (2.2): Khớp `DATA_DICTIONARY.md` (cấp bài `22×14`, cấp điều kiện `120×43`) & kiểm duyệt phải LOD (`P15 ≥ 4,0`, `P21 > 6,0`).
+  + Slide 10 (2.3): SAP hoàn chỉnh gồm Power (`94,7%`, `93,6%`, `83,8%`), Tobit/HC3, LOOCV Hiệu chuẩn & Rủi ro FP/FN.
+  + Slide 12 (3.1): `fig1_study_overview.png` + thống kê mô tả + tỷ lệ đạt và KTC 95% theo phân tầng.
+  + Slide 13 (3.2 MT1): `fig2_two_group_comparisons.png` + chênh lệch Welch `+2,313 log₁₀`, Welch 95% CI `[1,026; 3,601]`, Boot `[1,159; 3,414]`, `d = 1,781 [0,710; 2,817]`, Power `94,7%`.
+  + Slide 14 (3.2 MT1 tiếp): `fig6_threshold_3log_rates.png` + `90,9%` Wilson `[62,3%; 98,4%]` vs `18,2%` `[5,1%; 47,7%]`, Newcombe RD `+72,7 điểm % [31,6; 87,8]`, Power MC `93,6%`, nhạy `P14`-as-fail (`9/11` vs `2/11`, `p = 0,0089`).
+  + Slide 15 (3.3 MT2): `fig7_censored_tobit_and_multivar.png` + Tobit `β_rắn = −1,998`, Wald `95% CI [−3,328; −0,668]` (`p = 0,0032`, Power cục bộ `83,8%`), OLS HC3 `−1,720 [−3,353; −0,088]`, pH `p = 0,3762` (Power `14,3%`).
+  + Slide 16 (3.4 MT3): **Thay `fig3_multigroup_anova.png` bằng `fig8_calibration_risk_v2.png`**! Trình bày: LOOCV `R² = −0,472`, `AUROC = 0,733 [0,417; 1,000]`, `Brier = 0,2003` vs baseline nền mẫu `0,1918`, Hiệu chuẩn `intercept = 0,610; slope = 0,593`, ngưỡng `0,50` (`FP = 1 [P11]`, `FN = 2 [P28, P30]`) & `0,70` (`FN = 5`), tầng thực phẩm rắn `TP = 0, FN = 2`.
+  + Slide 18 (4.1): Phân tầng thực phẩm rắn (`0,886` cấp bài vs `0,908` TB đều bài vs `0,297` gộp thô), ghép cặp `P02` (`18/18`, `p = 0,0002`) & cơ chế xử lý tại chỗ `P05`/`P10`, kiểm tra thiên kiến Spearman (`p = 0,747`; `p = 0,130`).
+  + Slide 19 (4.2): Rủi ro an toàn sinh học FP/FN, nhạy `P14`-as-fail (`AUROC 0,733 -> 0,651, Brier 0,2379`), công bằng phân nhóm & Đạo đức CDSS (Human-in-the-loop, không thay thế kiểm nghiệm trực tiếp).
+  + Slide 20 (4.3): Giới hạn dữ liệu, Tái lập (`random_seed = 42`) & Kiến trúc Kho GitHub 7 thư mục (`docs/01..08`, `claims/CLAIM_REGISTER.md` 20 claims, `AI_USAGE_DECLARATION.md`).
+  + Slide 22 (5.1): Tổng kết 3 Mục tiêu gắn mã Claim (`C01–C20`) + khuyến nghị hành động rõ ràng.
+  + Slide 23 (Thank You): Giữ sạch Layout 12, bổ sung ghi chú kho lưu trữ `releases/v1.0.0`.
+
+ĐẦU RA BẮT BUỘC CHO MỖI SLIDE ĐƯỢC NÂNG CẤP:
+1) `Tiêu đề khẳng định (Assertion)` (ngắn gọn, <= 14 từ, dạng kết luận).
+2) `Nội dung hiển thị (30–55 từ)` (bố cục cụ thể: KPI / bảng nhỏ / 2–3 cụm súc tích, không bịa số, giữ khoảng trắng).
+3) `Hình ảnh`: ghi rõ tên file PNG (nếu có) hoặc "Không hình — bố cục bảng/KPI".
+4) `Speaker Notes (tiếng Việt tự nhiên, 60–110 từ)` cho thuyết trình viên nói trực tiếp.
+
+=== TÓM TẮT 23 SLIDE HIỆN TẠI (build_hust_template_2026_lato.py) ===
+===      ===
+Images: []
+Visible literals: []
+Notes chars: ~0
+
+=== # ── SLIDE 1: Cover (Layout 2 — white left/center, red dotted ring on right) ── ===
+Images: []
+Visible literals: ['BÁO CÁO NGHIÊN CỨU  •  PHƯƠNG PHÁP THỐNG KÊ', 'Hiệu quả khử khuẩn của nước hoạt hóa\\nplasma (PAW) trên thực phẩm rắn so với môi trường lỏng', 'Phân tích thứ cấp từ 22 nghiên cứu thực nghiệm độc lập (2016–2026)\\nvà mô hình hồi quy kiểm duyệt ngưỡng phát hiện (Tobit MLE)', 'space_after', 'line_spacing', 'Sinh viên thực hiện: ', '[Điền Họ và tên — MSSV — Lớp]', 'space_after', 'line_spacing', 'Giảng viên hướng dẫn: ', '[Điền Học vị, Họ tên Giảng viên]', 'space_after', 'line_spacing', 'Đơn vị: ', 'Đại học Bách khoa Hà Nội (HUST)  |  Hà Nội, 2026']
+Notes chars: ~0
+
+=== # ── SLIDE 2: TOC / Lộ trình 5 phần chuẩn IMRaD ── ===
+Images: []
+Visible literals: ['Cấu trúc bài báo nghiên cứu', 'Tổng quan', 'Lộ trình 5 phần chuẩn IMRaD bám sát 3 mục tiêu nghiên cứu (23 slide).', 'Giới thiệu', 'Bối cảnh PAW, nghịch lý ống nghiệm vs thực phẩm rắn, 3 lỗ hổng thống kê và 3 mục tiêu (MT1–MT3).', 'Slide 03–06', 'Đối tượng & Phương pháp', 'Sàng lọc 40 → 22 nghiên cứu (11 vs 11), hệ biến Y–X và kiến trúc kiểm định thống kê 2 tầng.', 'Slide 07–10', 'Kết quả nghiên cứu', 'Bức tranh phân bố, chênh lệch 2,313 log₁₀ (MT1), Tobit −1,998 log₁₀ (MT2) và cơ chế nội bài (MT3).', 'Slide 11–16', 'Thảo luận', 'Lý giải sự phân hóa trên thực phẩm rắn, ý nghĩa chống cắt cụt LOD và 6 kịch bản độ nhạy.', 'Slide 17–20', 'Kết luận & Khuyến nghị', 'Ba kết luận định lượng trả lời trọn vẹn MT1–MT3 cùng định hướng thực nghiệm PAW tại chỗ.', 'Slide 21–23']
+Notes chars: ~0
+
+=== # ── SLIDE 3: Section 01 Divider ── ===
+Images: []
+Visible literals: ['GIỚI THIỆU', '1.1. Bối cảnh và cơ chế khử khuẩn của nước hoạt hóa plasma (PAW)', '1.2. Thực trạng mâu thuẫn và khoảng trống nghiên cứu', '1.3. Ba mục tiêu và giả thuyết kiểm định (MT1–MT3)']
+Notes chars: ~0
+
+=== # ── SLIDE 4: 1.1 Bối cảnh & Cơ chế PAW ── ===
+Images: []
+Visible literals: ['1.1 Bối cảnh và cơ chế khử khuẩn của PAW', '01 · Giới thiệu', 'PAW diệt khuẩn bằng gốc RONS và độ axit, hiệu lực đo theo thang log₁₀ CFU.', 'Cơ chế hình thành và hai chế độ sử dụng PAW', 'Nước sạch + Plasma', 'Jet / DBD / Hồ quang trượt', 'PAW: pH 2,0–3,5 + RONS + ORP cao', 'H₂O₂, O₃, NO₂⁻, NO₃⁻, ONOOH — không dư clo', 'Chế độ Tại chỗ (In-situ)', 'Vừa bật máy phóng điện vừa rửa mẫu; gốc sống siêu ngắn được bổ sung liên tục.', 'Chế độ Tạo sẵn (Off-site)', 'Tạo bình PAW trước rồi ngâm rửa; dễ mất gốc ngắn hạn khi gặp đạm, mỡ.', 'space_after', 'line_spacing', 'Ý nghĩa công nghệ: ', 'PAW thân thiện môi trường, tự phân rã sau xử lý, nhưng hoạt tính phụ thuộc mạnh vào phương thức cấp gốc oxy hóa.', 'Thang đo diệt khuẩn log₁₀ CFU', 'Mật độ ban đầu thường đạt 10⁶ tế bào', '1 log₁₀', 'Diệt 90% vi khuẩn (còn 1/10)', '2 log₁₀', 'Diệt 99% vi khuẩn (còn 1/100)', '≥ 3 log₁₀', 'Diệt ≥ 99,9% (mốc đạt chuẩn)', '6 log₁₀', 'Diệt 99,9999% (sạch gần hết)', 'Khi vi khuẩn giảm dưới ngưỡng đếm, bài báo chỉ ghi nhận cận dưới (≥ 4 hoặc > 6).']
+Notes chars: ~0
+
+=== # ── SLIDE 5: 1.2 Nghịch lý thực nghiệm & 3 Khoảng trống ── ===
+Images: []
+Visible literals: ['1.2 Khoảng trống nghiên cứu', '01 · Giới thiệu', 'Hiệu quả ống nghiệm đạt 3–6 log₁₀ nhưng thực phẩm rắn tụt còn 0–1,6 log₁₀.', '3,0 – >6,0 log₁₀', 'Trong ống nghiệm lỏng hoặc rửa vỏ trứng tại chỗ [1, 4, 7, 12]', 'Vi khuẩn tiếp xúc trực tiếp với PAW trong môi trường sạch, ít chất cản trở.', '−0,01 – 1,60 log₁₀', 'Trên thực phẩm rắn dùng PAW tạo sẵn [2, 5, 19]', 'Thịt gà, cá chép, rau bina, giá, khoai tây có đạm, mỡ.', 'Ba lỗ hổng phương pháp trong các tổng hợp số liệu thông thường:', '1. Sai lệch lặp giả', 'Một bài báo công bố tới 27–36 dòng thử nghiệm trên cùng lô mẫu. Gộp chung tất cả làm phồng cỡ mẫu và sai giá trị p.', '2. Cắt cụt ngưỡng phát hiện', 'Bỏ hẳn ca diệt hoàn toàn (≥ 4 hay > 6 log) hoặc coi là số đo chính xác đều làm lệch ước lượng và mất lực kiểm định.', '3. Thiếu kiểm soát đa biến', 'Chưa tách được suy giảm hiệu lực là do chính nền thực phẩm rắn hay chỉ do chênh lệch pH và thời gian giữa các bài.']
+Notes chars: ~0
+
+=== # ── SLIDE 6: 1.3 Mục tiêu & Giả thuyết ── ===
+Images: []
+Visible literals: ['1.3 Mục tiêu nghiên cứu', '01 · Giới thiệu', 'Ba mục tiêu cốt lõi dẫn dắt toàn bộ thiết kế thống kê của đề tài.', 'So sánh tầng nền mẫu', 'Lượng hóa chênh lệch mức giảm log₁₀ và tỷ lệ đạt ≥ 3,0 log₁₀ giữa nhóm Lỏng/Tại chỗ và Thực phẩm rắn, kể cả khi giữ 2 bài bị chặn LOD.', 'H₁: Nhóm huyền phù lỏng và rửa tại chỗ đạt hiệu quả cao hơn có ý nghĩa.', 'Kiểm soát pH & thời gian', 'Kiểm chứng nền thực phẩm rắn có còn làm giảm hiệu lực khi giữ cố định pH và thời gian trong hồi quy Tobit MLE cấp bài hay không.', 'H₂: Hệ số nền thực phẩm rắn vẫn âm và giữ vững qua kiểm định LOSO.', 'Cơ chế vận hành nội bài', 'Đánh giá vai trò thời gian rửa, số đầu phun, thể tích nước, nồng độ H₂O₂, loại mô và chủng vi khuẩn trên các thiết kế hoàn chỉnh.', 'H₃: Thời gian, 2 đầu phun và cấu trúc mô tạo khác biệt rõ ngay trong từng bài.']
+Notes chars: ~0
+
+=== # ── SLIDE 7: Section 02 Divider ── ===
+Images: []
+Visible literals: ['ĐỐI TƯỢNG VÀ PHƯƠNG PHÁP', '2.1. Nguồn dữ liệu OpenAlex và quy trình sàng lọc 40 → 22 bài', '2.2. Thiết kế 2 nhóm so sánh cân bằng và hệ thống biến số', '2.3. Kiến trúc phân tích thống kê 2 tầng']
+Notes chars: ~0
+
+=== # ── SLIDE 8: 2.1 Sàng lọc 40 -> 22 ── ===
+Images: []
+Visible literals: ['2.1 Chiến lược sàng lọc và kho dữ liệu định lượng', '02 · Phương pháp', 'Sàng lọc 40 công bố OpenAlex (2016–2026) còn 22 nghiên cứu độc lập sạch.', '40 PDF', 'OpenAlex (2016–2026)', '−15 bài', 'Ngoài phạm vi / phối hợp', '−3 bài', 'Chỉ dùng làm nền hóa học', '22 bài', '120 điều kiện PAW sạch', 'Bước sàng lọc', 'Số bài', 'Tiêu chí áp dụng trực tiếp trên toàn văn PDF', '1. Thu thập ban đầu', '40 bài', 'Truy xuất OpenAlex Open Access (26 PAW tổng quát; 14 bài thực phẩm rắn).', '2. Loại trừ trực tiếp', '−15 bài', 'Dùng nhánh phối hợp hóa/lý, đệm TRIS pH 7,3, nông học không vi sinh, trùng hoặc thiếu bảng CFU.', '3. Giữ làm nền tham khảo', '−3 bài', 'Chỉ có cận chung mô động vật, chỉ số nảy mầm hạt ngày 7 hoặc mâu thuẫn pH nội bộ.', '4. Kho định lượng cuối cùng', '22 bài', '120 điều kiện PAW đơn thuần; cân bằng 11 vs 11 bài; 16 bài đủ cả pH và thời gian.']
+Notes chars: ~0
+
+=== # ── SLIDE 9: 2.2 Nhóm so sánh & Hệ biến số ── ===
+Images: []
+Visible literals: ['2.2 Phân loại nền mẫu và đặc điểm kho dữ liệu', '02 · Phương pháp', 'Thiết kế cân bằng 11 so với 11 nghiên cứu cùng hệ biến Y – X – Nội bài.', 'Nhóm 1: Huyền phù lỏng / Rửa tại chỗ (n = 11)', '• 9 bài vi khuẩn tự do trong nước sạch [1, 3, 6, 8–12, 14].', '• 2 bài rửa vỏ trứng ngay trong bồn phóng điện [4, 7].', '• Gồm 2 bài đạt trần phát hiện LOD (≥ 4,0 [10] và > 6,0 [12]).', 'Nhóm 2: Thực phẩm rắn tạo sẵn (n = 11)', '• 3 bài giàu đạm: thịt gà [2], cá chép [19], tôm [20].', '• 6 bài nông sản tự nhiên: rau, giá, mầm, khoai [5, 13–22].', '• 2 bài bề mặt trơn gây nhiễm: dâu [16], xà lách [18].', 'Hệ thống biến số & Nguyên tắc chống lặp giả (1 đại diện / bài)', 'Biến đầu ra (Y)', 'Mức giảm log₁₀ CFU/mL hoặc g;', 'cờ đạt mốc ≥ 3,0 log₁₀;', 'cờ bị chặn phải LOD (δ = 0).', 'Biến giải thích cấp bài (X)', 'Phân nhóm nền/chế độ xử lý;', 'độ axit PAW (pH), thời gian (phút);', 'tách đối chứng nước vs chưa rửa.', 'Biến thiết kế nội bài', 'H₂O₂, NO₂⁻, NO₃⁻, O₃, ORP (mV);', 'số đầu phun, thể tích nước;', 'độ dày mô & chủng vi khuẩn.']
+Notes chars: ~0
+
+=== # ── SLIDE 10: 2.3 Kiến trúc phân tích thống kê ── ===
+Images: []
+Visible literals: ['2.3 Thiết kế phân tích thống kê 2 tầng', '02 · Phương pháp', 'Quy trình kiểm định 2 tầng gắn trực tiếp với ba mục tiêu nghiên cứu (α = 0,05).', 'BƯỚC 1 · NỀN THỐNG KÊ', 'Mô tả & Độ chuẩn', 'Mean, SD, Trung vị, IQR; kiểm định Shapiro–Wilk và Levene trên tập N = 20.', 'BƯỚC 2 · TRẢ LỜI MT1', 'So sánh & LOD', 'Welch t, Mann–Whitney, Kruskal–Wallis; Log-Rank, Peto–Prentice và Fisher ≥ 3 log₁₀.', 'BƯỚC 3 · TRẢ LỜI MT2', 'Tobit MLE & OLS', 'Tobit MLE (N = 16) vs OLS bỏ LOD (N = 14) giữ cố định pH, thời gian + LOSO 16 vòng.', 'BƯỚC 4 · TRẢ LỜI MT3', 'Phân tích nội bài', 'Ghép cặp Wilcoxon, ANOVA 1–2 chiều và hồi quy hóa lý trong bài hoàn chỉnh.', 'Tại sao phải tách hai tầng cấp bài (Tầng 1) và nội bài (Tầng 2)?', '• Tầng 1 mỗi bài báo chỉ góp đúng 1 quan sát độc lập → tránh bài có 27–36 dòng chi phối kết quả chung.', '• Tầng 2 chạy riêng trên từng bài thiết kế yếu tố đầy đủ (thịt gà [2], vỏ trứng [4, 7]) để làm rõ cơ chế lý–hóa.']
+Notes chars: ~0
+
+=== # ── SLIDE 11: Section 03 Divider ── ===
+Images: []
+Visible literals: ['KẾT QUẢ NGHIÊN CỨU', '3.1. Phân bố hiệu quả khử khuẩn trên 22 nghiên cứu độc lập', '3.2. So sánh 2 nhóm và tỷ lệ đạt mốc ≥ 3,0 log₁₀ (MT1)', '3.3. Hồi quy đa biến giữ cố định pH và thời gian (MT2)', '3.4. Yếu tố vận hành và cấu trúc mô nội bài (MT3)']
+Notes chars: ~0
+
+=== # ── SLIDE 12: 3.1 Tổng quan N=22 (Fig 1 left + 3 KPIs right) ── ===
+Images: ['fig1_study_overview.png']
+Visible literals: ['3.1 Bức tranh mô tả toàn kho (N = 22)', '03 · Kết quả', 'Trên 22 nghiên cứu độc lập, 9/11 bài thực phẩm rắn nằm dưới mốc 3,0 log₁₀.', 'fig1_study_overview.png', '2,745 log₁₀', 'Trung vị toàn kho không bị chặn (N = 20)', 'Trung bình 2,555 ± 1,730 (IQR = 2,498; biên độ từ −0,01 đến 6,00 log₁₀ CFU).', 'p = 0,400', 'Kiểm định chuẩn Shapiro–Wilk (Levene 0,563)', 'Chưa vi phạm chuẩn; khi gộp 2 bài LOD (N = 22), trung vị đạt 3,065 log₁₀.', '9 / 11 bài', 'Thực phẩm rắn nằm dưới mốc 3,0 log₁₀', 'Nhóm đỏ tụm ở nửa dưới đồ thị với trung bình chỉ 1,514 ± 1,111 log₁₀ CFU/g.']
+Notes chars: ~0
+
+=== # ── SLIDE 13: 3.2 (MT1) So sánh 2 nhóm (Fig 2 top/left-friendly wide layout) ── ===
+Images: ['fig2_two_group_comparisons.png']
+Visible literals: ['3.2 Kết quả mục tiêu 1: So sánh hai nhóm', '03 · Kết quả', 'Huyền phù và rửa tại chỗ vượt thực phẩm rắn 2,313 log₁₀ (p = 0,0017).', 'fig2_two_group_comparisons.png', 'CHÊNH LỆCH TB', '+2,313 log₁₀', '3,828 vs 1,514 log₁₀\\n(nhóm Lỏng/Tại chỗ so với Thực phẩm rắn)', 'Hình 2: (A) Phân bố cấp bài (N = 20); (B) E. coli > S. aureus trên cả 18 cặp thịt gà [2].', 'Phép kiểm định (Mục tiêu 1)', 'Thống kê kiểm định', 'Giá trị p / Ý nghĩa', "Welch's t (tập chính N = 20)", 't = 3,842 (Cohen d = 1,78)', 'p = 0,0017 (rất lớn)', 'Mann–Whitney U (N = 20)', 'U = 87,0 (r = 0,76)', 'p = 0,0049 (bền vững)', 'Log-Rank (cả 22 bài tính LOD)', 'χ² = 14,90', 'p = 0,0001 (vượt trội)', 'Tobit 2 nhóm (N = 22)', 'β = −2,687 log₁₀', 'p = 3,44 × 10⁻⁶', 'Kruskal–Wallis 3 tầng nền mẫu', 'H = 8,168 (N = 20)', 'p = 0,0168 (có khác biệt)']
+Notes chars: ~0
+
+=== # ── SLIDE 14: 3.2 (MT1 tiếp) Tỷ lệ đạt mốc >= 3,0 log10 ── ===
+Images: ['fig6_threshold_3log_rates.png']
+Visible literals: ['3.2 Kết quả mục tiêu 1 (tiếp): Tỷ lệ đạt ngưỡng ≥ 3 log', '03 · Kết quả', 'Tỷ lệ đạt mốc diệt ≥ 99,9% (3,0 log₁₀) chênh lệch 90,9% so với 18,2%.', 'fig6_threshold_3log_rates.png', 'Lỏng / Tại chỗ (10 / 11 bài)', 'Rắn tạo sẵn (2 / 11 bài)', 'Hình 3: Tỷ lệ đạt mốc ≥ 3,0 log₁₀ cấp bài (N = 22) và cấp điều kiện (N = 117).', "Fisher's Exact p = 0,0019  |  V = 0,730", 'χ² = 11,73 (p = 0,0006); kỳ vọng tối thiểu = 5,00; phân hóa nhất quán ở cả cấp bài và điều kiện.', 'Giải mã 2 ngoại lệ hiếm hoi ở nhóm thực phẩm rắn', '• Chỉ dâu tây (3,13 [16]) và xà lách (3,46 [18]) đạt mốc: bề mặt trơn, cấy thuần + pH ≤ 2,8.', '• 0 / 9 bài thực phẩm rắn còn lại (thịt, cá, tôm, rau củ tự nhiên) chạm ngưỡng 3,0 log₁₀.']
+Notes chars: ~0
+
+=== # ── SLIDE 15: 3.3 (MT2) Hồi quy Tobit MLE & OLS ── ===
+Images: ['fig7_censored_tobit_and_multivar.png']
+Visible literals: ['3.3 Kết quả mục tiêu 2: Hồi quy Tobit và kiểm chứng pH, thời gian', '03 · Kết quả', 'Giữ cố định pH và thời gian, nền thực phẩm rắn vẫn giảm −1,998 log₁₀.', 'fig7_censored_tobit_and_multivar.png', 'HỆ SỐ NỀN RẮN (TOBIT)', '−1,998 log₁₀', 'Tobit MLE (N = 16):\\nLR χ²(3) = 11,01, p = 0,0117', 'Hình 4: (A) Đường cong vượt ngưỡng Kaplan–Meier; (B) Hồi quy Tobit đa biến (N = 16).', 'Mô hình hồi quy cấp bài (MT2)', 'Hệ số β (nền thực phẩm rắn)', 'Giá trị p / Khoảng LOSO', 'Tobit MLE (N = 16, giữ đủ ca LOD)', '−1,998 log₁₀', 'p = 0,0032', 'Tobit bỏ bài rửa trứng [4] (N = 15)', '−1,949 log₁₀', 'p = 0,0081', 'OLS bỏ ca bị chặn LOD (N = 14)', '−1,720 log₁₀', 'p = 0,0485 (giảm lực)', 'OLS sai số chuẩn vững HC3 (N = 14)', '−1,720 log₁₀', 'p = 0,0407', 'Kiểm chứng rút từng bài LOSO (16 vòng)', '[−2,33; −1,79]', 'Mọi vòng p ≤ 0,0148']
+Notes chars: ~0
+
+=== # ── SLIDE 16: 3.4 (MT3) Cơ chế vận hành nội bài ── ===
+Images: ['fig3_multigroup_anova.png']
+Visible literals: ['3.4 Kết quả mục tiêu 3: Cơ chế vận hành nội bài', '03 · Kết quả', 'Phóng điện tại chỗ 2 đầu phun và cấu trúc mô quyết định hiệu quả nội bài.', 'fig3_multigroup_anova.png', 'ĐỘNG LỰC NỘI BÀI', 'F = 27,78', 'p = 3,74 × 10⁻⁶', 'R² = 0,908\\n(thịt gà 36 ô [2])', 'Hình 5: (A) Thời gian rửa vỏ trứng [4]; (B) Tương tác đầu phun × thể tích [7].', '1. Rửa vỏ trứng tại chỗ [4, 7]', '• Thời gian 30–120 s [4]: F(3, 20) = 244,61, p = 6,32×10⁻¹⁶ (n = 3 vẫn p = 5,06×10⁻⁷).', '• Đầu phun × Thể tích [7]: 1 đầu phun tụt về 0,037 log₁₀ ở 1 L; 2 đầu phun giữ H₂O₂ (p = 0,0029) & thời gian (p < 0,0001; R² = 0,846).', '2. Cấu trúc mô & chủng trên thịt gà [2]', '• E. coli > S. aureus ở 18/18 cặp (+0,071; Wilcoxon p = 0,00019).', '• Da thô > Cơ gà (+0,181; p = 7,63 × 10⁻⁶).', '• Hồi quy trực giao 36 ô: R² = 0,908, VIF = 1,000.']
+Notes chars: ~0
+
+=== # ── SLIDE 17: Section 04 Divider ── ===
+Images: []
+Visible literals: ['THẢO LUẬN', '4.1. Bản chất sự phân hóa hiệu lực trên thực phẩm rắn', '4.2. Ý nghĩa phương pháp luận thống kê & Kiểm định độ nhạy', '4.3. Hạn chế nghiên cứu và khuyến nghị ứng dụng thực tế']
+Notes chars: ~0
+
+=== # ── SLIDE 18: 4.1 Cơ chế phân tầng thực phẩm rắn ── ===
+Images: []
+Visible literals: ['4.1 Cơ chế rào cản nền mẫu và phân tầng hiệu lực', '04 · Thảo luận', 'Thực phẩm giàu đạm và vi sinh tự nhiên tiêu thụ RONS nhanh hơn bề mặt trơn.', 'TẦNG THẤP · RẮN TỰ NHIÊN / ĐẠM', '−0,01 – 2,49', 'log₁₀ CFU/g (9 bài [2, 5, 13, 15, 17, 19–22])', 'Thịt gà, cá chép, tôm, rau mầm, giá đỗ: axit amin, protein và màng sinh học tự nhiên trung hòa nhanh gốc RONS của PAW tạo sẵn trước khi thấm vào khe nhám vi mô.', 'TẦNG TRUNG · NÔNG SẢN TRƠN', '3,13 – 3,46', 'log₁₀ CFU/g (2 bài [16, 18])', 'Dâu tây và xà lách cấy vi khuẩn thuần: PAW tạo sẵn rất axit (pH ≤ 2,8) ngâm 10–15 phút vẫn đạt trên 3 log₁₀ do vi khuẩn nằm nông trên lớp biểu bì trơn.', 'TẦNG CAO · TẠI CHỖ & HUYỀN PHÙ', '3,63 – >6,00', 'log₁₀ CFU (11 bài [1, 3, 4, 6–12, 14])', 'Ống nghiệm nước sạch và vỏ trứng đặt tại bồn phóng điện: gốc hoạt tính đời sống ngắn được cấp mới liên tục nên duy trì hiệu lực diệt khuẩn rất cao.']
+Notes chars: ~0
+
+=== # ── SLIDE 19: 4.2 Ý nghĩa phương pháp luận & 6 kịch bản độ nhạy ── ===
+Images: []
+Visible literals: ['4.2 Ý nghĩa phương pháp luận & Kiểm định độ nhạy', '04 · Thảo luận', 'Kiến trúc 2 tầng và hồi quy Tobit giữ vững kết luận qua 6 kịch bản độ nhạy.', 'Kịch bản độ nhạy (Phụ lục A)', 'So sánh 2 nhóm / Hồi quy', 'Fisher ≥ 3,0 log₁₀', 'Loại bản thảo preprint [3] (N = 19)', 'Welch 0,0037 | MW 0,0068', '0,0055 (7/8 vs 2/11)', 'Đổi đại diện ở 4 bài (N = 20)', 'Welch 0,0027 | MW 0,0049', '0,0045 (7/9 vs 1/11)', 'Đổi mở rộng ở 6 bài (N = 20)', 'Welch 0,0046 | MW 0,0078', '0,0216 (7/9 vs 2/11)', 'Chỉ đối chứng nước/PBS (7 vs 6)', 'Welch 0,0444 | MW 0,0513', '0,1026 (6/7 vs 2/6)', 'Nước/PBS nghiêm ngặt (7 vs 5)', 'Welch 0,0292 | MW 0,0480', '0,0720 (6/7 vs 1/5)', 'LOSO toàn kho Tobit & OLS', 'Tobit β: [−2,33; −1,79]', 'OLS [−2,08; −1,41]', '1. Chống lặp giả hiệu quả', 'Mỗi bài báo chỉ giữ 1 quan sát đại diện ở Tầng 1, ngăn hai bài lớn (36 ô và 27 ô) lấn át phép kiểm định toàn kho.', '2. Tránh cắt cụt ngưỡng LOD', 'Bỏ 2 ca đạt trần ≥ 4–6 log₁₀ khiến OLS đánh giá thấp hệ số (−1,720 vs −1,998) và giảm mạnh ý nghĩa thống kê.']
+Notes chars: ~0
+
+=== # ── SLIDE 20: 4.3 Hạn chế & Khuyến nghị ── ===
+Images: []
+Visible literals: ['4.3 Hạn chế nghiên cứu và định hướng phát triển', '04 · Thảo luận', 'Bốn giới hạn của phân tích thứ cấp và 3 định hướng cho thực nghiệm tiếp theo.', '1. Đồng biến nền – chế độ: ', 'Hầu hết bài thực phẩm rắn dùng PAW tạo sẵn nên chưa tách tuyệt đối hai yếu tố.', '2. Khác biệt đối chứng: ', 'Tập N = 22 gồm 2 kiểu đối chứng, dù tập con nước/PBS vẫn giữ Welch p = 0,0292–0,0444.', '3. Thiếu dữ liệu RONS đồng bộ: ', 'Nhiều bài thực phẩm rắn không công bố đủ nồng độ H₂O₂, O₃, NO₂⁻ bằng số.', '4. Một bản thảo tiền công bố: ', 'Có 1 bài arXiv [3], nhưng loại trừ bài này không đổi bất kỳ kết luận định lượng nào.', 'Hạn chế cần lưu ý', 'space_after', 'line_spacing', 'Khuyến nghị cho thực nghiệm PAW', '1. Ưu tiên phóng điện tại chỗ (2 đầu phun)', 'Với thịt, thủy sản và rau củ tự nhiên, nên cấp gốc hoạt tính liên tục tại bồn rửa thay vì ngâm PAW tạo sẵn.', '2. Kết hợp biện pháp hỗ trợ vật lý', 'Phối hợp siêu âm nhẹ hoặc kiểm soát pH ≤ 2,8 giúp đưa gốc oxy hóa tiếp cận khe nhám bề mặt tốt hơn.', '3. Chuẩn hóa báo cáo đối chứng nước & RONS', 'Cần tách riêng đối chứng rửa nước vô trùng và công bố đủ pH, ORP, H₂O₂, NO₂⁻ để phục vụ tổng hợp sau này.']
+Notes chars: ~0
+
+=== # ── SLIDE 21: Section 05 Divider ── ===
+Images: []
+Visible literals: ['KẾT LUẬN', '5.1. Tổng kết ba phát hiện định lượng trả lời trọn vẹn MT1, MT2 và MT3.']
+Notes chars: ~0
+
+=== # ── SLIDE 22: 5.1 Tổng kết 3 mục tiêu ── ===
+Images: []
+Visible literals: ['5.1 Kết luận chính và đóng góp của nghiên cứu', '05 · Kết luận', 'Ba phát hiện định lượng cốt lõi từ 22 nghiên cứu thực nghiệm PAW.', 'MỤC TIÊU 1 · CHÊNH LỆCH', '+2,313 log₁₀', 'Nhóm Lỏng/Tại chỗ (3,828 log₁₀; 90,9% đạt mốc 3 log) vượt hẳn thực phẩm rắn tạo sẵn (1,514 log₁₀; chỉ 18,2% đạt mốc; Welch p = 0,0017; Fisher p = 0,0019).', 'MỤC TIÊU 2 · ĐỘC LẬP pH & TG', '−1,998 log₁₀', 'Khi giữ cố định pH và thời gian tiếp xúc, hồi quy kiểm duyệt Tobit MLE (N = 16) xác nhận nền thực phẩm rắn vẫn làm giảm hiệu lực (p = 0,0032; ổn định qua 16 vòng LOSO).', 'MỤC TIÊU 3 · CƠ CHẾ NỘI BÀI', 'F = 27,78 | R² = 0,908', 'Thời gian rửa, 2 đầu phun bù pha loãng (p = 3,74 × 10⁻⁶), H₂O₂ (p = 0,0029) cùng loại mô (da > cơ) và chủng vi khuẩn quyết định hiệu quả thực tế.']
+Notes chars: ~0
+
+=== # ── SLIDE 23: Thank You & Q&A on Layout 12 (1_Content with Caption / image9.png) ── ===
+Images: []
+Visible literals: ['ĐẠI HỌC BÁCH KHOA HÀ NỘI  ·  HỎI & ĐÁP', 'TRÂN TRỌNG CẢM ƠN!', 'Kính mong nhận được câu hỏi và ý kiến đóng góp của thầy/cô và các bạn.', 'Học phần: Phương pháp Thống kê — Đại học Bách khoa Hà Nội', 'Báo cáo toàn văn chuẩn IMRaD: d:\\\\PPTK\\\\output\\\\research_paper_v3_chuan.docx', 'Kho dữ liệu sạch: 22 nghiên cứu độc lập (120 điều kiện PAW, 2016–2026)', '23 / 23', 'Saved {OUT_PPTX} ({OUT_PPTX.stat().st_size:,} bytes) with {len(prs.slides)} slides.', '__main__']
+Notes chars: ~0
+
+
+=== SỐ LIỆU CHÍNH THỨC (biomed_stats_v2.json) ===
+{
+ "missingness": {
+  "ph_missing_n": 6,
+  "ph_missing_total": 22,
+  "animal_protein_missing_ph": "3/3",
+  "fisher_p": null,
+  "note": "Insufficient evidence for MCAR; MAR vs MNAR unidentifiable"
+ },
+ "continuous": {
+  "comparison": {
+   "group1": "Planktonic_or_Insitu",
+   "group2": "Solid_Food_Offsite",
+   "desc1": {
+    "n": 9,
+    "mean": 3.827777777777778,
+    "sd": 1.5007646199336004,
+    "median": 3.7,
+    "iqr": 1.7799999999999998,
+    "q1": 3.22,
+    "q3": 5.0,
+    "min": 0.8,
+    "max": 6.0,
+    "shapiro_W": 0.946623936339305,
+    "shapiro_p": 0.653072387511493
+   },
+   "desc2": {
+    "n": 11,
+    "mean": 1.5144454545454544,
+    "sd": 1.1110809973747515,
+    "median": 1.26,
+    "iqr": 1.125,
+    "q1": 0.9199999999999999,
+    "q3": 2.045,
+    "min": -0.01,
+    "max": 3.46,
+    "shapiro_W": 0.9375642534871087,
+    "shapiro_p": 0.4923003906877577
+   },
+   "levene_F": 0.34791749750421236,
+   "levene_p": 0.5626262435983539,
+   "welch_t": 3.8423296620765353,
+   "welch_p": 0.001699826531880367,
+   "cohen_d": 1.7811452037917244,
+   "mann_whitney_U": 87.0,
+   "mann_whitney_p": 0.004938355678644229,
+   "rank_biserial_r": 0.7575757575757576
+  },
+  "pooled_sd": 1.2987892948355206,
+  "welch_df": 14.45799821385099,
+  "welch_se": 0.602065029990715,
+  "mean_group1": {
+   "estimate": 3.827777777777778,
+   "t_ci95": [
+    2.6741879712661145,
+    4.981367584289441
+   ],
+   "bootstrap_ci95": [
+    2.861111111111111,
+    4.7033611111111115
+   ]
+  },
+  "mean_group2": {
+   "estimate": 1.5144454545454544,
+   "t_ci95": [
+    0.7680110839306641,
+    2.2608798251602447
+   ],
+   "bootstrap_ci95": [
+    0.9080793181818181,
+    2.158227272727272
+   ]
+  },
+  "mean_difference": {
+   "estimate": 2.3133323232323235,
+   "welch_ci95": [
+    1.0258583529073448,
+    3.6008062935573024
+   ],
+   "bootstrap_ci95": [
+    1.158767626262626,
+    3.4136454545454553
+   ]
+  },
+  "median_difference": {
+   "estimate": 2.4400000000000004,
+   "gaussian_asymptotic_ci95": [
+    0.9610570136293446,
+    3.918942986370656
+   ],
+   "order_stat_bonferroni_ci95": [
+    -2.33,
+    5.8211
+   ],
+   "bootstrap_ci95": [
+    1.21,
+    4.0
+   ]
+  },
+  "cohen_d": {
+   "estimate": 1.7811452037917244,
+   "pooled_nct_ci95": [
+    0.7104541854072675,
+    2.817236038264834
+   ],
+   "bootstrap_ci95": [
+    0.8290171567389317,
+    3.7618687461929037
+   ]
+  },
+  "rank_biserial_r": {
+   "estimate": 0.7575757575757576,
+   "placement_normal_ci95": [
+    0.3896382492036013,
+    1.0
+   ],
+   "bootstrap_ci95": [
+    0.3333333333333333,
+    1.0
+   ]
+  }
+ },
+ "binary": {
+  "groups": [
+   {
+    "n": 11,
+    "hits": 10,
+    "estimate": 0.9090909090909091,
+    "wilson_ci95": [
+     0.6226415635484043,
+     0.9837678271141151
+    ],
+    "bootstrap_ci95": [
+     0.7272727272727273,
+     1.0
+    ]
+   },
+   {
+    "n": 11,
+    "hits": 2,
+    "estimate": 0.18181818181818182,
+    "wilson_ci95": [
+     0.05136768974608505,
+     0.47698056196084415
+    ],
+    "bootstrap_ci95": [
+     0.0,
+     0.45454545454545453
+    ]
+   }
+  ],
+  "rows": [
+   "Planktonic_or_Insitu",
+   "Solid_Food_Offsite"
+  ],
+  "columns": [
+   "ge_3log",
+   "lt_3log"
+  ],
+  "observed": [
+   [
+    10,
+    1
+   ],
+   [
+    2,
+    9
+   ]
+  ],
+  "fisher_p": 0.0019052155275065493,
+  "p14_boundary_sensitivity_n22": {
+   "observed_p14_fail": [
+    [
+     9,
+     2
+    ],
+    [
+     2,
+     9
+    ]
+   ],
+   "fisher_p": 0.008922192358724868
+  },
+  "risk_difference": {
+   "estimate": 0.7272727272727273,
+   "newcombe_ci95": [
+    0.31596498577834353,
+    0.8775856441072323
+   ],
+   "bootstrap_ci95": [
+    0.45454545454545453,
+    1.0
+   ]
+  },
+  "odds_ratio_pass": {
+   "estimate": 45.0,
+   "log_wald_ci95": [
+    3.4654568246178625,
+    584.3385453873881
+   ],
+   "conditional_mle": 33.97682304885983,
+   "conditional_exact_ci95": [
+    2.661695869810911,
+    2159.9376963837167
+   ],
+   "corrected_estimate": 26.599999999999994,
+   "bootstrap_corrected_ci95": [
+    5.8979591836734695,
+    529.0
+   ],
+   "bootstrap_zero_cell_fraction": 0.4204
+  },
+  "odds_ratio_fail_baseline": {
+   "estimate": 0.022222222222222223,
+   "log_wald_ci95": [
+    0.001711336703514995,
+    0.28856224463574737
+   ]
+  }
+ },
+ "power": {
+  "alpha_two_sided": 0.05,
+  "target_power": 0.8,
+  "n1": 9,
+  "n2": 11,
+  "observed_d": 1.7811452037917244,
+  "rounded_d": 1.78,
+  "pooled": {
+   "df": 18,
+   "noncentrality": 3.962797909697365,
+   "achieved_power": 0.9627694022468694,
+   "power_at_rounded_d": 0.9625740794445432,
+   "mdes_d": 1.331622232771225,
+   "mdes_log10": 1.729496700688241
+  },
+  "welch_approx": {
+   "df": 14.45799821385099,
+   "noncentrality": 3.842329662076536,
+   "achieved_power": 0.9470323566980734,
+   "power_at_rounded_d": 0.9467849984576683,
+   "mdes_d": 1.393421879302471,
+   "mdes_log10": 1.8097614200276424
+  },
+  "fisher": {
+   "rejections": 9361,
+   "mc_power": 0.9361,
+   "mc_se": 0.0024458694216418775,
+   "mc_wilson_ci95": [
+    0.9311369577078953,
+    0.9407281189132005
+   ],
+   "enumerated_power": 0.9350347368330949
+  },
+  "multivariable": {
+   "n": 16,
+   "slopes": 3,
+   "parameters_including_sigma": 5,
+   "studies_per_slope": 5.333333333333333,
+   "linear_design_df": 12,
+   "n_minus_all_parameters": 11,
+   "binary_context_only": {
+    "events": 10,
+    "non_events": 6,
+    "epv": 3.3333333333333335,
+    "non_events_per_slope": 2.0
+   },
+   "local_wald": {
+    "ph": {
+     "power_at_observed_beta": 0.14340822215337068,
+     "mdes_abs_beta": 1.7580802841596748
+    },
+    "contact_time_min": {
+     "power_at_observed_beta": 0.29764335572294126,
+     "mdes_abs_beta": 0.05283957369146684
+    },
+    "is_solid_offsite": {
+     "power_at_observed_beta": 0.8377323208533238,
+     "mdes_abs_beta": 1.901006952171038
+    }
+   }
+  }
+ },
+ "models": {
+  "ols": {
+   "n": 14,
+   "n_censored": 0,
+   "coefficients": {
+    "Intercept": {
+     "term": "Intercept",
+     "beta": 4.529390526815739,
+     "se_ols": 2.3343122699225263,
+     "t_ols": 1.940353304558548,
+     "p_ols": 0.08103351313658745,
+     "se_hc3": 2.1314780071495,
+     "p_hc3": 0.05952042370314491,
+     "vif": null,
+     "hc3_ci95": [
+      -0.2198384330683405,
+      9.278619486699817
+     ]
+    },
+    "ph": {
+     "term": "ph",
+     "beta": -0.3948107074368892,
+     "se_ols": 0.727072142484116,
+     "t_ols": -0.5430144883394628,
+     "p_ols": 0.5990136652077938,
+     "se_hc3": 0.7438314893083929,
+     "p_hc3": 0.6071571897624113,
+     "vif": 1.1166596417476944,
+     "hc3_ci95": [
+      -2.0521705480957326,
+      1.2625491332219543
+     ]
+    },
+    "contact_time_min": {
+     "term": "contact_time_min",
+     "beta": 0.007768818308415204,
+     "se_ols": 0.024626190722211904,
+     "t_ols": 0.3154697531603221,
+     "p_ols": 0.7588900911001836,
+     "se_hc3": 0.03841768182129539,
+     "p_hc3": 0.8437995867472997,
+     "vif": 1.1020284795086743,
+     "hc3_ci95": [
+      -0.07783111116085986,
+      0.09336874777769028
+     ]
+    },
+    "is_solid_offsite": {
+     "term": "is_solid_offsite",
+     "beta": -1.7204711863066877,
+     "se_ols": 0.7658997037401302,
+     "t_ols": -2.2463400598082015,
+     "p_ols": 0.04847987539034563,
+     "se_hc3": 0.7325085529081115,
+     "p_hc3": 0.040728151852520406,
+     "vif": 1.1314485013728819,
+     "hc3_ci95": [
+      -3.3526019524534942,
+      -0.0883404201598812
+     ],
+     "bootstrap_ci95": [
+      -3.1771621507644547,
+      -0.17479998791472237
+     ],
+     "valid": 10000,
+     "attempted": 10000,
+     "rejected": {}
+    }
+   },
+   "in_sample": {
+    "n": 14,
+    "rmse": 1.1384776523787774,
+    "mae": 0.9691550631316935,
+    "r2": 0.3709609826319299
+   },
+   "loocv": {
+    "n": 14,
+    "rmse": 1.5960422265229255,
+    "mae": 1.3872722468195826,
+    "r2": -0.23628135266099104
+   },
+   "folds": [
+    {
+     "study_id": "P01",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "approx",
+     "observed_or_bound": 5.0,
+     "fitted": 3.776702265879198,
+     "mu": 3.343707163407837,
+     "beta_solid": -1.4057304264788766
+    },
+    {
+     "study_id": "P05",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.63,
+     "fitted": 3.3014018308466913,
+     "mu": 3.207717411701771,
+     "beta_solid": -1.6488660246943614
+    },
+    {
+     "study_id": "P06",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "approx",
+     "observed_or_bound": 1.0,
+     "fitted": 1.8924489158941782,
+     "mu": 2.1068548818099004,
+     "beta_solid": -1.6105523099359484
+    },
+    {
+     "study_id": "P08",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 5.1,
+     "fitted": 3.381891558442309,
+     "mu": 2.988165442950669,
+     "beta_solid": -1.499572155004682
+    },
+    {
+     "study_id": "P10",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.7,
+     "fitted": 3.2737650813261086,
+     "mu": 3.1496960401926044,
+     "beta_solid": -1.630448579636809
+    },
+    {
+     "study_id": "P11",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 0.8,
+     "fitted": 3.225241233870779,
+     "mu": 3.9417342172306618,
+     "beta_solid": -2.078831820185033
+    },
+    {
+     "study_id": "P14",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "approx",
+     "observed_or_bound": 3.0,
+     "fitted": 3.6009483851374364,
+     "mu": 3.8459384030524824,
+     "beta_solid": -1.9040713981375235
+    },
+    {
+     "study_id": "P26",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.22,
+     "fitted": 3.8900496444973616,
+     "mu": 5.854678567992896,
+     "beta_solid": -1.828799444750567
+    },
+    {
+     "study_id": "P27",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 1.2,
+     "fitted": 2.037764502603892,
+     "mu": 2.2956426845042905,
+     "beta_solid": -1.6176118594298554
+    },
+    {
+     "study_id": "P28",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.13,
+     "fitted": 2.009490773881696,
+     "mu": 1.7533471955446793,
+     "beta_solid": -1.8879789883623461
+    },
+    {
+     "study_id": "P29",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 1.6,
+     "fitted": 2.0154760504255957,
+     "mu": 2.1649887069954015,
+     "beta_solid": -1.6157103222008922
+    },
+    {
+     "study_id": "P30",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.46,
+     "fitted": 1.781137542769914,
+     "mu": 1.4961810253479655,
+     "beta_solid": -2.0138808919434354
+    },
+    {
+     "study_id": "P37",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 1.51,
+     "fitted": 1.2215255049321114,
+     "mu": 0.695304045488224,
+     "beta_solid": -1.9125812548043684
+    },
+    {
+     "study_id": "P38",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 13,
+     "train_censored": 0,
+     "censor_flag": "exact",
+     "observed_or_bound": 0.84,
+     "fitted": 1.7821567094924942,
+     "mu": 1.9760923185222747,
+     "beta_solid": -1.5903886997306305
+    }
+   ],
+   "df_resid": 10,
+   "residual_standard_error": 1.3470649245497597,
+   "global_p": 0.1831681202490615
+  },
+  "tobit": {
+   "n": 16,
+   "n_censored": 2,
+   "coefficients": {
+    "Intercept": {
+     "term": "Intercept",
+     "beta": 5.042572299993418,
+     "se": 1.956949249049181,
+     "wald_z": 2.5767516977987257,
+     "p": 0.009973356500217087,
+     "wald_ci95": [
+      1.2070222522843186,
+      8.878122347702519
+     ]
+    },
+    "ph": {
+     "term": "ph",
+     "beta": -0.5553419838881745,
+     "se": 0.6275313083162466,
+     "wald_z": -0.8849629915330184,
+     "p": 0.3761765919397029,
+     "wald_ci95": [
+      -1.7852807473593182,
+      0.6745967795829694
+     ]
+    },
+    "contact_time_min": {
+     "term": "contact_time_min",
+     "beta": 0.026928365409496263,
+     "se": 0.01886062150189459,
+     "wald_z": 1.427755994509049,
+     "p": 0.15336210299162475,
+     "wald_ci95": [
+      -0.010037773460258876,
+      0.0638945042792514
+     ]
+    },
+    "is_solid_offsite": {
+     "term": "is_solid_offsite",
+     "beta": -1.9984198854926838,
+     "se": 0.6785477264961041,
+     "wald_z": -2.9451427032438193,
+     "p": 0.0032280574075403243,
+     "wald_ci95": [
+      -3.3283489912165827,
+      -0.6684907797687849
+     ],
+     "bootstrap_ci95": [
+      -3.4414540205300033,
+      -0.61173283612255
+     ],
+     "valid": 10000,
+     "attempted": 10003,
+     "rejected": {
+      "rank_deficient_uncensored": 3
+     }
+    }
+   },
+   "in_sample": {
+    "n": 14,
+    "rmse": 1.2086960977424925,
+    "mae": 1.0499345724566949,
+    "r2": 0.2909729502880992
+   },
+   "loocv": {
+    "n": 14,
+    "rmse": 1.7413369320262049,
+    "mae": 1.4655824563100521,
+    "r2": -0.47161493322098336
+   },
+   "folds": [
+    {
+     "study_id": "P01",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "approx",
+     "observed_or_bound": 5.0,
+     "fitted": 4.303853045240543,
+     "mu": 4.134703702951001,
+     "beta_solid": -1.8718393096929997,
+     "sigma": 1.2675942682909984,
+     "probability": 0.8146500651185267,
+     "y_true": 1
+    },
+    {
+     "study_id": "P05",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.63,
+     "fitted": 3.3312802558329286,
+     "mu": 3.2571829622419526,
+     "beta_solid": -1.9491680807410405,
+     "sigma": 1.2909789076120988,
+     "probability": 0.5789528983745827,
+     "y_true": 1
+    },
+    {
+     "study_id": "P06",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "approx",
+     "observed_or_bound": 1.0,
+     "fitted": 1.8190451148071007,
+     "mu": 2.0017772110491565,
+     "beta_solid": -1.8922586709481628,
+     "sigma": 1.270720155038993,
+     "probability": 0.21606360689935783,
+     "y_true": 0
+    },
+    {
+     "study_id": "P08",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 5.1,
+     "fitted": 3.7485110613523682,
+     "mu": 3.478018337373106,
+     "beta_solid": -1.8368153053800536,
+     "sigma": 1.218289798523579,
+     "probability": 0.6526069597308564,
+     "y_true": 1
+    },
+    {
+     "study_id": "P10",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.7,
+     "fitted": 3.292406316960756,
+     "mu": 3.1847304023523995,
+     "beta_solid": -1.928886828261527,
+     "sigma": 1.2877658048474703,
+     "probability": 0.5570327234425391,
+     "y_true": 1
+    },
+    {
+     "study_id": "P11",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 0.8,
+     "fitted": 3.3681590104797703,
+     "mu": 4.098454726838078,
+     "beta_solid": -2.321556587862747,
+     "sigma": 1.0084154273298949,
+     "probability": 0.8619865273286935,
+     "y_true": 0
+    },
+    {
+     "study_id": "P14",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "approx",
+     "observed_or_bound": 3.0,
+     "fitted": 3.8166262665148722,
+     "mu": 4.077188296286666,
+     "beta_solid": -2.198613398153667,
+     "sigma": 1.2759779664178195,
+     "probability": 0.8007228578549146,
+     "y_true": 1
+    },
+    {
+     "study_id": "P15",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 1,
+     "censor_flag": "right_censored",
+     "observed_or_bound": 4.0,
+     "fitted": 4.1734048871176235,
+     "mu": 3.797585684364401,
+     "beta_solid": -1.7872675234849096,
+     "sigma": 1.2413587578987948,
+     "probability": 0.7397290210309427,
+     "y_true": 1
+    },
+    {
+     "study_id": "P21",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 1,
+     "censor_flag": "right_censored",
+     "observed_or_bound": 6.0,
+     "fitted": 5.103316669676306,
+     "mu": 3.8899833450331625,
+     "beta_solid": -1.915987486338432,
+     "sigma": 1.143680174175054,
+     "probability": 0.7817670801361055,
+     "y_true": 1
+    },
+    {
+     "study_id": "P26",
+     "matrix_binary": "Planktonic_or_Insitu",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.22,
+     "fitted": 5.103316669676306,
+     "mu": 6.979491123870839,
+     "beta_solid": -2.0843251227199624,
+     "sigma": 1.1300413975997692,
+     "probability": 0.999785479714059,
+     "y_true": 1
+    },
+    {
+     "study_id": "P27",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 1.2,
+     "fitted": 2.1194508032361226,
+     "mu": 2.3852606608316633,
+     "beta_solid": -1.870137679447654,
+     "sigma": 1.2652942875085629,
+     "probability": 0.3135378505396358,
+     "y_true": 0
+    },
+    {
+     "study_id": "P28",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.13,
+     "fitted": 2.1596844930226142,
+     "mu": 1.9457263011914492,
+     "beta_solid": -2.157342525451058,
+     "sigma": 1.2559324463023718,
+     "probability": 0.20061261488181648,
+     "y_true": 1
+    },
+    {
+     "study_id": "P29",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 1.6,
+     "fitted": 2.4081142186763684,
+     "mu": 2.65014268125469,
+     "beta_solid": -1.809039932904983,
+     "sigma": 1.273077712868271,
+     "probability": 0.3917302527384077,
+     "y_true": 0
+    },
+    {
+     "study_id": "P30",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 3.46,
+     "fitted": 1.758478513708809,
+     "mu": 1.4713333136664648,
+     "beta_solid": -2.2802082533483516,
+     "sigma": 1.1879498118289828,
+     "probability": 0.09908011517335824,
+     "y_true": 1
+    },
+    {
+     "study_id": "P37",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 1.51,
+     "fitted": 0.8433206907337389,
+     "mu": -0.14337869393153735,
+     "beta_solid": -2.331256724260721,
+     "sigma": 1.2765534209875826,
+     "probability": 0.0069006298587909005,
+     "y_true": 0
+    },
+    {
+     "study_id": "P38",
+     "matrix_binary": "Solid_Food_Offsite",
+     "train_n": 15,
+     "train_censored": 2,
+     "censor_flag": "exact",
+     "observed_or_bound": 0.84,
+     "fitted": 1.6319063078549467,
+     "mu": 1.7841560140544752,
+     "beta_solid": -1.8908469459931108,
+     "sigma": 1.2713177700947254,
+     "probability": 0.16944389737973437,
+     "y_true": 0
+    }
+   ],
+   "sigma": 1.246666476529236,
+   "loglik": -24.56404709415748,
+   "lr_p": 0.011688996141713247
+  }
+ },
+ "classification": {
+  "n": 16,
+  "hits": 10,
+  "auroc": 0.7333333333333333,
+  "auroc_bootstrap_ci95": [
+   0.4166666666666667,
+   1.0
+  ],
+  "auroc_bootstrap_method": "Stratified resampling of fixed out-of-fold predictions, conditional on fits",
+  "auprc_trapezoid": 0.7810836385836386,
+  "average_precision": 0.8030006105006104,
+  "brier": 0.20028210759062956,
+  "brier_loo_prevalence": 0.26666666666666666,
+  "brier_loo_matrix_only": 0.1918402777777778,
+  "matches_matrix_only_at_half": true,
+  "calibration": {
+   "mean_predicted": 0.5115376612626451,
+   "observed_rate": 0.625,
+   "gap": -0.1134623387373549,
+   "intercept": 0.6096232029379939,
+   "intercept_se": 0.5955671443225184,
+   "intercept_ci95": [
+    -0.5576669503095107,
+    1.7769133561854984
+   ],
+   "slope": 0.592834668812358,
+   "slope_se": 0.39573925378884955,
+   "slope_ci95": [
+    -0.18280001588254324,
+    1.3684693535072592
+   ],
+   "bins": [
+    {
+     "low": 0.0,
+     "high": 0.25,
+     "n": 5,
+     "hits": 2,
+     "predicted": 0.13842017283861158,
+     "observed": 0.4,
+     "wilson_ci95": [
+      0.11762077423264794,
+      0.769275718723987
+     ]
+    },
+    {
+     "low": 0.25,
+     "high": 0.5,
+     "n": 2,
+     "hits": 0,
+     "predicted": 0.35263405163902173,
+     "observed": 0.0,
+     "wilson_ci95": [
+      0.0,
+      0.6576197724933469
+     ]
+    },
+    {
+     "low": 0.5,
+     "high": 0.75,
+     "n": 4,
+     "hits": 4,
+     "predicted": 0.6320804006447303,
+     "observed": 1.0,
+     "wilson_ci95": [
+      0.5101091635454027,
+      1.0
+     ]
+    },
+    {
+     "low": 0.75,
+     "high": 1.0,
+     "n": 5,
+     "hits": 4,
+     "predicted": 0.85178240203046,
+     "observed": 0.8,
+     "wilson_ci95": [
+      0.3755346297625253,
+      0.9637758913675698
+     ]
+    }
+   ]
+  },
+  "p14_boundary_sensitivity": {
+   "note": "Recoding P14 (approx 3.0, PBS control) from pass (1) to fail (0) in N=16 LOOCV",
+   "auroc": 0.6507936507936508,
+   "brier": 0.23787246482249388,
+   "pass_hits": 9
+  },
+  "thresholds": {
+   "0.50": {
+    "cutoff": 0.5,
+    "n": 16,
+    "tp": 8,
+    "fp": 1,
+    "tn": 5,
+    "fn": 2,
+    "sensitivity": 0.8,
+    "specificity": 0.8333333333333334,
+    "ppv": 0.8888888888888888,
+    "npv": 0.7142857142857143,
+    "f1": 0.8421052631578947,
+    "fp_ids": [
+     "P11"
+    ],
+    "fn_ids": [
+     "P28",
+     "P30"
+    ],
+    "by_matrix": {
+     "Planktonic_or_Insitu": {
+      "cutoff": 0.5,
+      "n": 9,
+      "tp": 8,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "ppv": 0.8888888888888888,
+      "npv": null,
+      "f1": 0.9411764705882353,
+      "fp_ids": [
+       "P11"
+      ],
+      "fn_ids": []
+     },
+     "Solid_Food_Offsite": {
+      "cutoff": 0.5,
+      "n": 7,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5,
+      "fn": 2,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "ppv": null,
+      "npv": 0.7142857142857143,
+      "f1": 0.0,
+      "fp_ids": [],
+      "fn_ids": [
+       "P28",
+       "P30"
+      ]
+     }
+    }
+   },
+   "0.70": {
+    "cutoff": 0.7,
+    "n": 16,
+    "tp": 5,
+    "fp": 1,
+    "tn": 5,
+    "fn": 5,
+    "sensitivity": 0.5,
+    "specificity": 0.8333333333333334,
+    "ppv": 0.8333333333333334,
+    "npv": 0.5,
+    "f1": 0.625,
+    "fp_ids": [
+     "P11"
+    ],
+    "fn_ids": [
+     "P05",
+     "P08",
+     "P10",
+     "P28",
+     "P30"
+    ],
+    "by_matrix": {
+     "Planktonic_or_Insitu": {
+      "cutoff": 0.7,
+      "n": 9,
+      "tp": 5,
+      "fp": 1,
+      "tn": 0,
+      "fn": 3,
+      "sensitivity": 0.625,
+      "specificity": 0.0,
+      "ppv": 0.8333333333333334,
+      "npv": 0.0,
+      "f1": 0.7142857142857143,
+      "fp_ids": [
+       "P11"
+      ],
+      "fn_ids": [
+       "P05",
+       "P08",
+       "P10"
+      ]
+     },
+     "Solid_Food_Offsite": {
+      "cutoff": 0.7,
+      "n": 7,
+      "tp": 0,
+      "fp": 0,
+      "tn": 5,
+      "fn": 2,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "ppv": null,
+      "npv": 0.7142857142857143,
+      "f1": 0.0,
+      "fp_ids": [],
+      "fn_ids": [
+       "P28",
+       "P30"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "bias": {
+  "study_data": [
+   {
+    "study_id": "P01",
+    "primary_log_reduction": 5.0,
+    "censor_flag": "approx",
+    "year": 2016,
+    "n_conditions": 3
+   },
+   {
+    "study_id": "P02",
+    "primary_log_reduction": 0.1789,
+    "censor_flag": "exact",
+    "year": 2020,
+    "n_conditions": 36
+   },
+   {
+    "study_id": "P04",
+    "primary_log_reduction": 6.0,
+    "censor_flag": "approx",
+    "year": 2024,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P05",
+    "primary_log_reduction": 3.63,
+    "censor_flag": "exact",
+    "year": 2019,
+    "n_conditions": 12
+   },
+   {
+    "study_id": "P06",
+    "primary_log_reduction": 1.0,
+    "censor_flag": "approx",
+    "year": 2019,
+    "n_conditions": 1
+   },
+   {
+    "study_id": "P08",
+    "primary_log_reduction": 5.1,
+    "censor_flag": "exact",
+    "year": 2025,
+    "n_conditions": 5
+   },
+   {
+    "study_id": "P10",
+    "primary_log_reduction": 3.7,
+    "censor_flag": "exact",
+    "year": 2020,
+    "n_conditions": 27
+   },
+   {
+    "study_id": "P11",
+    "primary_log_reduction": 0.8,
+    "censor_flag": "exact",
+    "year": 2022,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P14",
+    "primary_log_reduction": 3.0,
+    "censor_flag": "approx",
+    "year": 2022,
+    "n_conditions": 1
+   },
+   {
+    "study_id": "P15",
+    "primary_log_reduction": 4.0,
+    "censor_flag": "right_censored",
+    "year": 2023,
+    "n_conditions": 3
+   },
+   {
+    "study_id": "P20",
+    "primary_log_reduction": 4.0,
+    "censor_flag": "approx",
+    "year": 2021,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P21",
+    "primary_log_reduction": 6.0,
+    "censor_flag": "right_censored",
+    "year": 2021,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P24",
+    "primary_log_reduction": 1.26,
+    "censor_flag": "approx",
+    "year": 2019,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P26",
+    "primary_log_reduction": 3.22,
+    "censor_flag": "exact",
+    "year": 2023,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P27",
+    "primary_log_reduction": 1.2,
+    "censor_flag": "exact",
+    "year": 2026,
+    "n_conditions": 1
+   },
+   {
+    "study_id": "P28",
+    "primary_log_reduction": 3.13,
+    "censor_flag": "exact",
+    "year": 2025,
+    "n_conditions": 8
+   },
+   {
+    "study_id": "P29",
+    "primary_log_reduction": 1.6,
+    "censor_flag": "exact",
+    "year": 2026,
+    "n_conditions": 4
+   },
+   {
+    "study_id": "P30",
+    "primary_log_reduction": 3.46,
+    "censor_flag": "exact",
+    "year": 2024,
+    "n_conditions": 2
+   },
+   {
+    "study_id": "P33",
+    "primary_log_reduction": -0.01,
+    "censor_flag": "exact",
+    "year": 2024,
+    "n_conditions": 1
+   },
+   {
+    "study_id": "P35",
+    "primary_log_reduction": 2.49,
+    "censor_flag": "exact",
+    "year": 2022,
+    "n_conditions": 1
+   },
+   {
+    "study_id": "P37",
+    "primary_log_reduction": 1.51,
+    "censor_flag": "exact",
+    "year": 2025,
+    "n_conditions": 1
+   },
+   {
+    "study_id": "P38",
+    "primary_log_reduction": 0.84,
+    "censor_flag": "exact",
+    "year": 2023,
+    "n_conditions": 2
+   }
+  ],
+  "spearman_abs_log_reduction": {
+   "all_lower_bounds": {
+    "year": {
+     "n": 22,
+     "rho": -0.07165325344756779,
+     "asymptotic_p": 0.7513398208251998,
+     "permutation_p": 0.7472252774722528
+    },
+    "n_conditions": {
+     "n": 22,
+     "rho": 0.3352873504374577,
+     "asymptotic_p": 0.12716252006091874,
+     "permutation_p": 0.12998700129987
+    }
+   },
+   "uncensored": {
+    "year": {
+     "n": 20,
+     "rho": -0.04695312725036205,
+     "asymptotic_p": 0.8441656495257082,
+     "permutation_p": 0.8366163383661633
+    },
+    "n_conditions": {
+     "n": 20,
+     "rho": 0.35444587217362505,
+     "asymptotic_p": 0.12519077023359956,
+     "permutation_p": 0.13018698130186981
+    }
+   }
+  }
+ },
+ "subgroups_summary": {
+  "study_level_animal_protein": 0.8863,
+  "study_level_plant_solid": 1.75,
+  "study_level_planktonic": 4.124,
+  "study_level_eggshell_insitu": 3.665,
+  "master_equal_animal_protein": 0.908,
+  "master_raw_animal_protein": 0.297,
+  "master_equal_planktonic": 3.123,
+  "master_raw_planktonic": 2.837
+ }
+}
